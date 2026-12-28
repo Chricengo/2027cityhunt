@@ -1,0 +1,27 @@
+{
+  "groupId": "g1",
+  "leaderId": "",
+  "leaderName": "",
+  "leaderUpdatedAt": "2026-12-28T16:37:43.149Z",
+  "unlocked": {
+    "clothes": true,
+    "food": true,
+    "housing": true
+  },
+  "skipped": {
+    "clothes": false,
+    "food": false,
+    "housing": false
+  },
+  "unlockedAt": {
+    "clothes": "2026-12-28T16:10:27.747Z",
+    "food": "2026-12-28T16:11:42.050Z",
+    "housing": "2026-12-28T16:11:51.178Z"
+  },
+  "skippedAt": {
+    "clothes": "2026-12-28T16:10:27.747Z",
+    "food": "2026-12-28T16:11:42.050Z",
+    "housing": "2026-12-28T16:11:51.178Z"
+  },
+  "updatedAt": "2026-12-28T16:37:43.150Z"
+}
