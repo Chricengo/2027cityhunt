@@ -3,9 +3,17 @@
   "leaderId": "u-my7gjioc-ifhde",
   "leaderName": "hi",
   "leaderUpdatedAt": "2026-12-28T16:10:12.027Z",
-  "unlocked": {},
-  "skipped": {},
-  "unlockedAt": {},
-  "skippedAt": {},
-  "updatedAt": "2026-12-28T16:10:14.043Z"
+  "unlocked": {
+    "clothes": true
+  },
+  "skipped": {
+    "clothes": false
+  },
+  "unlockedAt": {
+    "clothes": "2026-12-28T16:10:26.727Z"
+  },
+  "skippedAt": {
+    "clothes": "2026-12-28T16:10:26.727Z"
+  },
+  "updatedAt": "2026-12-28T16:10:26.727Z"
 }
