@@ -189,7 +189,6 @@
 
   <!-- App Root -->
   <div id="app" class="min-h-[100dvh] flex flex-col">
-    <!-- Initial fast shell (replaced immediately on JS bootstrap) -->
     <div id="entry-screen" class="flex-1"></div>
     <div id="player-screen" class="hidden flex-1 flex flex-col"></div>
     <div id="host-screen" class="hidden flex-1 flex flex-col"></div>
@@ -299,7 +298,8 @@
             <button type="button" onclick="pushAllLocalToGithub()" class="touch-btn flex-1 min-h-[44px] py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition">推送本機資料</button>
             <button type="button" onclick="exportLocalBackupJson()" class="touch-btn flex-1 min-h-[44px] py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-800 transition">備份 JSON</button>
           </div>
-          <button type="button" onclick="disconnectGithubDb()" class="touch-btn w-full min-h-[40px] py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700 transition">清除並中斷</button>
+          <button type="button" onclick="confirmResetLocalFromGithub()" class="touch-btn w-full min-h-[42px] py-2 rounded-xl border border-orange-200 bg-orange-50 hover:bg-orange-100 text-xs font-bold text-orange-800 transition">清除本機快取（以 GitHub 覆蓋）</button>
+          <button type="button" onclick="disconnectGithubDb()" class="touch-btn w-full min-h-[40px] py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700 transition">清除設定並中斷</button>
         </div>
       </form>
     </div>
@@ -344,13 +344,13 @@
 
     // Streamlined labels with required arrival locations (no task descriptions)
     const CHECKPOINTS = [
-      { id: 'clothes',   label: '衣',   location: 'GREEN@SAI KUNG TOWN',        icon: '👕', color: 'from-pink-500 to-rose-500',      chip: 'bg-rose-50 text-rose-700 border-rose-200',        hasCost: true },
-      { id: 'food',      label: '食',   location: '隨意食 tea（自選地點）',     icon: '🍜', color: 'from-amber-500 to-orange-500',   chip: 'bg-amber-50 text-amber-800 border-amber-200',     hasCost: true },
-      { id: 'housing',   label: '住',   location: '西貢政府合署',               icon: '🏠', color: 'from-blue-600 to-indigo-600',    chip: 'bg-indigo-50 text-indigo-700 border-indigo-200',  hasCost: true },
-      { id: 'transport', label: '行',   location: '西貢海濱公園',               icon: '🚌', color: 'from-cyan-600 to-teal-600',      chip: 'bg-teal-50 text-teal-700 border-teal-200',        hasCost: true },
-      { id: 'health',    label: '健康', location: '鄧肇堅運動場',               icon: '🏃', color: 'from-emerald-500 to-green-600',  chip: 'bg-emerald-50 text-emerald-700 border-emerald-200', hasCost: false },
-      { id: 'family',    label: '家庭', location: '沙咀遊樂場',                 icon: '👨‍👩‍👧‍👦', color: 'from-orange-500 to-amber-500', chip: 'bg-orange-50 text-orange-700 border-orange-200', hasCost: false },
-      { id: 'faith',     label: '信仰', location: '西貢墟天后古廟及協天宮前空地', icon: '🙏', color: 'from-violet-600 to-purple-600',  chip: 'bg-violet-50 text-violet-700 border-violet-200',  hasCost: false }
+      { id: 'clothes',   label: '衣',   location: 'GREEN@SAI KUNG TOWN',            icon: '👕', color: 'from-pink-500 to-rose-500',      chip: 'bg-rose-50 text-rose-700 border-rose-200',        hasCost: true },
+      { id: 'food',      label: '食',   location: '隨意食 tea（自選地點）',         icon: '🍜', color: 'from-amber-500 to-orange-500',   chip: 'bg-amber-50 text-amber-800 border-amber-200',     hasCost: true },
+      { id: 'housing',   label: '住',   location: '西貢政府合署',                   icon: '🏠', color: 'from-blue-600 to-indigo-600',    chip: 'bg-indigo-50 text-indigo-700 border-indigo-200',  hasCost: true },
+      { id: 'transport', label: '行',   location: '西貢海濱公園',                   icon: '🚌', color: 'from-cyan-600 to-teal-600',      chip: 'bg-teal-50 text-teal-700 border-teal-200',        hasCost: true },
+      { id: 'health',    label: '健康', location: '鄧肇堅運動場',                   icon: '🏃', color: 'from-emerald-500 to-green-600',  chip: 'bg-emerald-50 text-emerald-700 border-emerald-200', hasCost: false },
+      { id: 'family',    label: '家庭', location: '沙咀遊樂場',                     icon: '👨‍👩‍👧‍👦', color: 'from-orange-500 to-amber-500', chip: 'bg-orange-50 text-orange-700 border-orange-200', hasCost: false },
+      { id: 'faith',     label: '信仰', location: '西貢墟天后古廟及協天宮前空地',   icon: '🙏', color: 'from-violet-600 to-purple-600',  chip: 'bg-violet-50 text-violet-700 border-violet-200',  hasCost: false }
     ];
 
     const FOOD_STYLES = [
@@ -494,7 +494,6 @@
       }
     ];
 
-    // Dynamically assign top 33% (high/red), middle 34% (mid/yellow), bottom 33% (low/green)
     const HK_DISTRICTS = (() => {
       const sortedIds = [...HK_DISTRICTS_RAW].sort((a, b) => b.psf - a.psf).map(d => d.id);
       const total = sortedIds.length;
@@ -514,7 +513,6 @@
       nt:  { vb: '44 18 692 496', label: '新界' }
     };
 
-    // Everyday Hong Kong transport scenarios (not limited to Sai Kung)
     const TRANSPORT_SCENARIOS = [
       {
         id: 'commute',
@@ -620,6 +618,8 @@
       ghConfig: null,
       ghShaCache: {},
       ghEtagCache: {},
+      ghKnownPlayers: {},
+      ghKnownGroups: {},
       ghPendingQueue: [],
       ghPollId: null,
       ghSyncing: false,
@@ -734,6 +734,10 @@
     function toMs(iso) {
       const t = Date.parse(iso || '');
       return Number.isFinite(t) ? t : 0;
+    }
+
+    function generateNewUserId() {
+      return `u-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
     }
 
     function getGroupMeta(groupId) {
@@ -1287,6 +1291,8 @@
           allPlayers: state.allPlayers,
           groups: state.groups,
           photos: state.photos,
+          ghKnownPlayers: state.ghKnownPlayers,
+          ghKnownGroups: state.ghKnownGroups,
           currentUserId: state.currentUserId
         };
         localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify(payload));
@@ -1296,6 +1302,8 @@
             allPlayers: state.allPlayers,
             groups: state.groups,
             photos: {},
+            ghKnownPlayers: state.ghKnownPlayers,
+            ghKnownGroups: state.ghKnownGroups,
             currentUserId: state.currentUserId
           };
           localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify(lightPayload));
@@ -1327,10 +1335,49 @@
         if (parsed.photos && typeof parsed.photos === 'object') {
           state.photos = parsed.photos;
         }
+        if (parsed.ghKnownPlayers && typeof parsed.ghKnownPlayers === 'object') {
+          state.ghKnownPlayers = { ...parsed.ghKnownPlayers };
+        }
+        if (parsed.ghKnownGroups && typeof parsed.ghKnownGroups === 'object') {
+          state.ghKnownGroups = { ...parsed.ghKnownGroups };
+        }
         if (parsed.currentUserId) state.currentUserId = String(parsed.currentUserId);
       } catch (err) {
         console.warn('Failed to load local cache:', err);
       }
+    }
+
+    function removePlayerLocally(userId) {
+      const existing = state.allPlayers[userId];
+      delete state.allPlayers[userId];
+      delete state.ghKnownPlayers[userId];
+      delete state.ghShaCache[`${getGhBasePath()}/players/${userId}.json`];
+      removeGhQueueItem('players', userId);
+
+      GROUPS.forEach(g => {
+        const gDoc = state.groups[g.id];
+        if (gDoc && gDoc.leaderId === userId) {
+          gDoc.leaderId = '';
+          gDoc.leaderName = '';
+          gDoc.leaderUpdatedAt = new Date().toISOString();
+        }
+      });
+
+      if (state.player && state.player.userId === userId) {
+        state.player = null;
+      }
+      if (state.currentUserId === userId) {
+        state.currentUserId = generateNewUserId();
+        state.entryIsLeader = false;
+        if (existing && state.entryNameDraft === existing.name) {
+          state.entryNameDraft = '';
+        }
+      }
+      try {
+        if (localStorage.getItem(STORAGE_KEY_LAST_USER) === userId) {
+          localStorage.removeItem(STORAGE_KEY_LAST_USER);
+        }
+      } catch {}
     }
 
     function exportLocalBackupJson() {
@@ -1741,7 +1788,6 @@
       scheduleNextGithubPoll();
     }
 
-    // Light background cooldown only (never blocks manual retries or user actions)
     function applyGhErrorState(err) {
       state.ghError = err.message || '連線異常';
       state.ghLastErrorCode = err.status || 0;
@@ -1784,11 +1830,14 @@
         const data = await res.json();
         if (data?.content?.sha) state.ghShaCache[fullPath] = data.content.sha;
         delete state.ghEtagCache[`${getGhBasePath()}/${subDir}`];
+        if (subDir === 'players') state.ghKnownPlayers[fileName] = true;
+        if (subDir === 'groups') state.ghKnownGroups[fileName] = true;
         state.ghError = '';
         state.ghLastErrorCode = 0;
         state.ghBackoffUntil = 0;
         state.ghLastSyncAt = new Date().toISOString();
         removeGhQueueItem(subDir, fileName);
+        saveLocalCache();
         updateHeaderSyncPill();
         return true;
       }
@@ -1838,6 +1887,9 @@
       if (!sha) {
         const probe = await ghApiFetch(fullPath, { cacheBust: true });
         if (probe.status === 404) {
+          delete state.ghShaCache[fullPath];
+          if (subDir === 'players') delete state.ghKnownPlayers[fileName];
+          if (subDir === 'groups') delete state.ghKnownGroups[fileName];
           removeGhQueueItem(subDir, fileName);
           return true;
         }
@@ -1854,11 +1906,14 @@
       if (res.ok || res.status === 404) {
         delete state.ghShaCache[fullPath];
         delete state.ghEtagCache[`${getGhBasePath()}/${subDir}`];
+        if (subDir === 'players') delete state.ghKnownPlayers[fileName];
+        if (subDir === 'groups') delete state.ghKnownGroups[fileName];
         state.ghError = '';
         state.ghLastErrorCode = 0;
         state.ghBackoffUntil = 0;
         state.ghLastSyncAt = new Date().toISOString();
         removeGhQueueItem(subDir, fileName);
+        saveLocalCache();
         updateHeaderSyncPill();
         return true;
       }
@@ -1988,8 +2043,12 @@
 
     function refreshActiveViewAfterSync() {
       if (state.mode === 'entry') {
-        updateEntryGroupCardsUI();
+        renderEntryView();
       } else if (state.mode === 'player') {
+        if (!state.player) {
+          renderEntryView();
+          return;
+        }
         updatePlayerHeaderStats();
         const activeTag = document.activeElement?.tagName;
         const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
@@ -2024,10 +2083,12 @@
 
         let changed = false;
 
+        // 1. Update players fetched from GitHub
         Object.entries(playersRes.items).forEach(([k, v]) => {
           if (ghActiveWriteKeys.has(`players/${k}`) || hasPendingWriteFor('players', k)) return;
           const norm = normalizePlayerDoc(v);
           if (!norm) return;
+          state.ghKnownPlayers[k] = true;
           const prev = state.allPlayers[k];
           if (prev && toMs(prev.updatedAt) > toMs(norm.updatedAt)) return;
           state.allPlayers[k] = norm;
@@ -2037,8 +2098,23 @@
           changed = true;
         });
 
+        // Reconcile players deleted on GitHub
+        if (!playersRes.notModified && playersRes.seenKeys !== null) {
+          Object.keys(state.allPlayers).forEach(k => {
+            if (ghActiveWriteKeys.has(`players/${k}`) || hasPendingWriteFor('players', k)) return;
+            const fullPath = `${getGhBasePath()}/players/${k}.json`;
+            const wasRemote = Boolean(state.ghKnownPlayers[k] || state.ghShaCache[fullPath]);
+            if (!playersRes.seenKeys.has(k) && wasRemote) {
+              removePlayerLocally(k);
+              changed = true;
+            }
+          });
+        }
+
+        // 2. Update groups fetched from GitHub
         Object.entries(groupsRes.items).forEach(([gid, v]) => {
           if (!GROUPS.some(g => g.id === gid)) return;
+          state.ghKnownGroups[gid] = true;
           const isProtected = ghActiveWriteKeys.has(`groups/${gid}`) || hasPendingWriteFor('groups', gid);
           const merged = isProtected
             ? mergeGroupDocs(v, state.groups[gid])
@@ -2047,6 +2123,23 @@
           changed = true;
         });
 
+        // Reconcile groups deleted on GitHub
+        if (!groupsRes.notModified && groupsRes.seenKeys !== null) {
+          GROUPS.forEach(g => {
+            const gid = g.id;
+            if (ghActiveWriteKeys.has(`groups/${gid}`) || hasPendingWriteFor('groups', gid)) return;
+            const fullPath = `${getGhBasePath()}/groups/${gid}.json`;
+            const wasRemote = Boolean(state.ghKnownGroups[gid] || state.ghShaCache[fullPath]);
+            if (!groupsRes.seenKeys.has(gid) && wasRemote) {
+              state.groups[gid] = normalizeGroupDoc(gid, null);
+              delete state.ghKnownGroups[gid];
+              delete state.ghShaCache[fullPath];
+              changed = true;
+            }
+          });
+        }
+
+        // 3. Update & prune photos
         Object.entries(photosRes.items).forEach(([key, v]) => {
           if (ghActiveWriteKeys.has(`photos/${key}`) || hasPendingWriteFor('photos', key)) return;
           if (v && v.dataUrl) {
@@ -2122,7 +2215,6 @@
     }
 
     async function connectGithubDatabase(cfg, remember = true) {
-      // Do not artificially block based on client-side permissions.push heuristics
       const { cleanCfg } = await probeGithubRepoAccess(cfg);
       state.ghConfig = cleanCfg;
       state.ghShaCache = {};
@@ -2236,12 +2328,54 @@
       }
     }
 
+    function confirmResetLocalFromGithub() {
+      const isGh = state.dbProvider === 'github' && Boolean(state.ghConfig);
+      openConfirmModal({
+        icon: '🧹',
+        title: isGh ? '清除本機快取並從 GitHub 重載？' : '清除本機所有測試資料？',
+        message: isGh
+          ? '將會清除此瀏覽器內所有舊紀錄、待同步隊列及「上次探索紀錄」，然後重新由 GitHub 下載最新資料（你在 GitHub 已刪除的測試帳號不會再出現）。'
+          : '目前為單機模式，將清除此瀏覽器內暫存的全部參加者、組別及相片資料。',
+        confirmText: '確認清除',
+        confirmClass: 'bg-orange-600 hover:bg-orange-700',
+        onConfirm: async () => {
+          state.allPlayers = {};
+          state.groups = createEmptyGroupsMap();
+          state.photos = {};
+          state.player = null;
+          state.ghShaCache = {};
+          state.ghEtagCache = {};
+          state.ghKnownPlayers = {};
+          state.ghKnownGroups = {};
+          state.ghPendingQueue = [];
+          state.entryNameDraft = '';
+          state.entryIsLeader = false;
+          state.currentUserId = generateNewUserId();
+          try {
+            localStorage.removeItem(STORAGE_KEY_LOCAL);
+            localStorage.removeItem(STORAGE_KEY_LAST_USER);
+            localStorage.removeItem(STORAGE_KEY_GH_QUEUE);
+          } catch {}
+
+          if (isGh) {
+            state.ghBackoffUntil = 0;
+            await ghSyncAll(false, true);
+          } else {
+            showToast('已清除本機全部快取資料', 'success');
+          }
+          refreshActiveViewAfterSync();
+        }
+      });
+    }
+
     function disconnectGithubDb() {
       stopGithubPolling();
       clearSavedGithubConfig();
       state.ghConfig = null;
       state.ghShaCache = {};
       state.ghEtagCache = {};
+      state.ghKnownPlayers = {};
+      state.ghKnownGroups = {};
       state.ghPendingQueue = [];
       saveGhQueue();
       state.ghError = '';
@@ -2291,6 +2425,48 @@
         }
       }
       return { ok: true, provider: 'local' };
+    }
+
+    async function deletePlayerRemote(userId) {
+      const existing = state.allPlayers[userId];
+      const displayName = existing?.name || userId;
+      const nowIso = new Date().toISOString();
+
+      // Release group leadership on any group pointing to this player
+      let groupRes = { ok: true, provider: state.dbProvider };
+      for (const g of GROUPS) {
+        const gDoc = getGroupDoc(g.id);
+        if (gDoc.leaderId === userId) {
+          gDoc.leaderId = '';
+          gDoc.leaderName = '';
+          gDoc.leaderUpdatedAt = nowIso;
+          groupRes = await persistGroup(gDoc);
+        }
+      }
+
+      removePlayerLocally(userId);
+      saveLocalCache();
+
+      let playerRes = { ok: true, provider: 'local' };
+      if (state.dbProvider === 'github' && state.ghConfig?.token) {
+        try {
+          await ghDeleteJson('players', userId, `Delete player ${displayName}`);
+          playerRes = { ok: true, provider: 'github' };
+        } catch (err) {
+          enqueueGhWrite({ subDir: 'players', fileName: userId, op: 'delete', message: `Delete player ${displayName}` });
+          applyGhErrorState(err);
+          playerRes = { ok: false, provider: 'github', queued: true, retryable: Boolean(err.retryable), error: err.message };
+        }
+      } else if (state.firebaseReady && firebaseDb && firebaseFsMod) {
+        try {
+          await firebaseFsMod.deleteDoc(firebaseFsMod.doc(firebaseDb, `/artifacts/${firebaseAppId}/public/data/players`, userId));
+          playerRes = { ok: true, provider: 'firebase' };
+        } catch (err) {
+          playerRes = { ok: false, provider: 'firebase', retryable: true, error: err.message };
+        }
+      }
+
+      return !playerRes.ok ? playerRes : groupRes;
     }
 
     async function persistGroup(groupDoc) {
@@ -2399,7 +2575,7 @@
           fsMod.onSnapshot(fsMod.collection(firebaseDb, `/artifacts/${firebaseAppId}/public/data/players`), snap => {
             snap.docChanges().forEach(ch => {
               if (ch.type === 'removed') {
-                delete state.allPlayers[ch.doc.id];
+                removePlayerLocally(ch.doc.id);
               } else {
                 const norm = normalizePlayerDoc(ch.doc.data());
                 if (norm) {
@@ -2492,14 +2668,17 @@
             </div>
 
             ${resumePlayer ? `
-              <button type="button" onclick="resumeSavedPlayer('${escapeHtml(resumePlayer.userId)}')" class="touch-btn w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-left transition shadow-xs">
-                <div class="min-w-0">
-                  <div class="text-[11px] font-bold text-teal-700">偵測到上次探索紀錄</div>
-                  <div class="text-sm font-black text-slate-900 truncate">${escapeHtml(resumePlayer.name)} · ${escapeHtml(getGroupMeta(resumePlayer.groupId).name)}${resumePlayer.isLeader ? '（組長）' : ''}</div>
-                  <div class="mt-0.5 text-[11px] font-black text-amber-800">💰 已使用金額：$${formatNum(resumeStats.totalSpent)}</div>
-                </div>
-                <span class="shrink-0 px-3 py-1.5 rounded-xl bg-teal-700 text-white text-xs font-black">繼續旅程 →</span>
-              </button>
+              <div class="w-full flex items-center gap-2 p-2.5 rounded-2xl bg-teal-50 border border-teal-200 shadow-xs">
+                <button type="button" onclick="resumeSavedPlayer('${escapeHtml(resumePlayer.userId)}')" class="touch-btn flex-1 min-w-0 flex items-center justify-between gap-2 px-1.5 py-1 text-left rounded-xl hover:bg-teal-100/80 transition">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold text-teal-700">偵測到上次探索紀錄</div>
+                    <div class="text-sm font-black text-slate-900 truncate">${escapeHtml(resumePlayer.name)} · ${escapeHtml(getGroupMeta(resumePlayer.groupId).name)}${resumePlayer.isLeader ? '（組長）' : ''}</div>
+                    <div class="mt-0.5 text-[11px] font-black text-amber-800">💰 已使用金額：$${formatNum(resumeStats.totalSpent)}</div>
+                  </div>
+                  <span class="shrink-0 px-2.5 py-1.5 rounded-xl bg-teal-700 text-white text-xs font-black">繼續 →</span>
+                </button>
+                <button type="button" onclick="confirmForgetSavedPlayer('${escapeHtml(resumePlayer.userId)}')" title="刪除此帳號紀錄" class="touch-btn shrink-0 w-9 h-9 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 text-sm font-black flex items-center justify-center transition">✕</button>
+              </div>
             ` : ''}
 
             <!-- Join Form Card -->
@@ -2611,6 +2790,26 @@
       updateEntryGroupCardsUI();
     }
 
+    function confirmForgetSavedPlayer(userId) {
+      const p = state.allPlayers[userId];
+      if (!p) return;
+      const syncDelete = state.dbProvider === 'github' && Boolean(state.ghConfig?.token);
+      openConfirmModal({
+        icon: '🗑️',
+        title: `刪除紀錄「${p.name}」？`,
+        message: syncDelete
+          ? `將會同時從此瀏覽器及 GitHub 資料庫刪除「${p.name}」（並釋放其組長名額），無法復原。`
+          : `將會從此瀏覽器刪除「${p.name}」（並釋放其本機組長名額）。如該帳號仍存於 GitHub，請先連線 GitHub 或到 github.com 手動刪除。`,
+        confirmText: '確認刪除',
+        confirmClass: 'bg-rose-600 hover:bg-rose-700',
+        onConfirm: async () => {
+          const res = await deletePlayerRemote(userId);
+          notifyPersistResult(`已刪除「${p.name}」`, res);
+          renderEntryView();
+        }
+      });
+    }
+
     async function handleEntrySubmit(event) {
       event.preventDefault();
       if (state.joiningBusy) return;
@@ -2638,7 +2837,7 @@
       try {
         const existingSameDevice = state.allPlayers[state.currentUserId];
         const prevGroupId = existingSameDevice?.groupId || '';
-        const uid = state.currentUserId || `p-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+        const uid = state.currentUserId || generateNewUserId();
         state.currentUserId = uid;
 
         const baseDoc = existingSameDevice && existingSameDevice.name === name
@@ -3215,7 +3414,6 @@
         const tier = getTierColors(dist.tier);
 
         return `
-          <!-- 1. Room Type -->
           <div>
             <div class="text-xs font-black text-slate-700 mb-1.5">1. 房型</div>
             <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
@@ -3225,7 +3423,6 @@
             </div>
           </div>
 
-          <!-- 2. Practical Sq.ft. -->
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <label for="housing-sqft-num" class="text-xs font-black text-slate-700">2. 實用面積（呎）</label>
@@ -3242,7 +3439,6 @@
             </div>
           </div>
 
-          <!-- 3. Hong Kong 18-District Interactive Map -->
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="text-xs font-black text-slate-700">3. 香港 18 區互動地圖</div>
@@ -3275,7 +3471,6 @@
             </div>
           </div>
 
-          <!-- Selected Summary Box -->
           <div id="housing-summary-price" class="rounded-2xl bg-slate-900 text-white p-3.5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="text-[11px] font-bold text-slate-300">${escapeHtml(dist.name)} · ${escapeHtml(room.label)} · ${sqft} 呎</div>
@@ -3288,7 +3483,6 @@
             </div>
           </div>
 
-          <!-- 18-District Tap List -->
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5" id="housing-district-list">
             ${[...HK_DISTRICTS].sort((x, y) => y.psf - x.psf).map(d => {
               const tc = getTierColors(d.tier);
@@ -4253,7 +4447,6 @@
 
       let y = PAD;
 
-      // 1. Header Banner
       drawRoundedRectPath(ctx, PAD, y, INNER_W, HEADER_H, 28);
       const hGrad = ctx.createLinearGradient(PAD, y, PAD + INNER_W, y + HEADER_H);
       hGrad.addColorStop(0, '#0f172a');
@@ -4292,7 +4485,6 @@
 
       y += HEADER_H + 24;
 
-      // 2. KPI Summary Cards
       const kpiGap = 16;
       const spentW = 310;
       const statCardW = (INNER_W - spentW - kpiGap * 3) / 3;
@@ -4336,7 +4528,6 @@
 
       y += KPI_H + 26;
 
-      // 3. Personal Insights
       fillRoundedRect(ctx, PAD, y, INNER_W, insightsBoxH, 24, '#ffffff', '#e2e8f0', 1.5);
       ctx.font = `900 22px ${FONT}`;
       ctx.fillStyle = '#0f172a';
@@ -4356,7 +4547,6 @@
 
       y += insightsBoxH + 26;
 
-      // 4. Seven Checkpoints Breakdown + Locations + Reasons
       ctx.font = `900 24px ${FONT}`;
       ctx.fillStyle = '#0f172a';
       ctx.fillText('📋  七大範疇選擇與原因紀錄', PAD + 4, y + 8);
@@ -4418,7 +4608,6 @@
 
       y += 16;
 
-      // 5. Optional Group Photos Grid
       if (loadedPhotos.length > 0) {
         ctx.font = `900 24px ${FONT}`;
         ctx.fillStyle = '#0f172a';
@@ -4460,7 +4649,6 @@
         y += rows * photoCellH + (rows - 1) * photoGap + 24;
       }
 
-      // 6. Post-Journey Faith Reflection
       ctx.font = `900 24px ${FONT}`;
       ctx.fillStyle = '#0f172a';
       ctx.fillText('🙏  事後信仰反思', PAD + 4, y + 8);
@@ -4513,7 +4701,6 @@
 
       y += 20;
 
-      // 7. Footer
       ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
@@ -4656,8 +4843,68 @@
     }
 
     // =========================================================================
-    // 10. HOST DASHBOARD
+    // 10. HOST DASHBOARD (+ DELETE PLAYER & RESET GROUP CONTROLS)
     // =========================================================================
+
+    function confirmDeletePlayer(userId) {
+      const p = state.allPlayers[userId];
+      if (!p) return;
+      const g = getGroupMeta(p.groupId);
+      const syncHint = state.dbProvider === 'github' && state.ghConfig?.token
+        ? '並同步從 GitHub 資料庫刪除。'
+        : '（目前未連線寫入 Token，只會刪除此瀏覽器紀錄。）';
+      openConfirmModal({
+        icon: '🗑️',
+        title: `刪除隊員「${p.name}」？`,
+        message: `將移除 ${g.name} 的「${p.name}」所有答案、反思及組長身分，${syncHint}`,
+        confirmText: '確認刪除',
+        confirmClass: 'bg-rose-600 hover:bg-rose-700',
+        onConfirm: async () => {
+          const res = await deletePlayerRemote(userId);
+          notifyPersistResult(`已刪除隊員「${p.name}」`, res);
+          renderHostDashboardBody();
+        }
+      });
+    }
+
+    function confirmResetGroup(groupId) {
+      const g = getGroupMeta(groupId);
+      openConfirmModal({
+        icon: '↺',
+        title: `重置「${g.name}」進度？`,
+        message: `將清空 ${g.name} 的組長指派、所有站點解鎖狀態及跳過紀錄（保留隊員個人資料，但清除其組長標記）。`,
+        confirmText: '確認重置',
+        confirmClass: 'bg-amber-600 hover:bg-amber-700',
+        onConfirm: async () => {
+          const nowIso = new Date().toISOString();
+          const gDoc = getGroupDoc(groupId);
+          gDoc.leaderId = '';
+          gDoc.leaderName = '';
+          gDoc.leaderUpdatedAt = nowIso;
+          gDoc.unlocked = {};
+          gDoc.skipped = {};
+          gDoc.unlockedAt = {};
+          gDoc.skippedAt = {};
+          CHECKPOINTS.forEach(c => {
+            gDoc.unlocked[c.id] = false;
+            gDoc.unlockedAt[c.id] = nowIso;
+            gDoc.skipped[c.id] = false;
+            gDoc.skippedAt[c.id] = nowIso;
+          });
+          let res = await persistGroup(gDoc);
+
+          const groupLeaders = getGroupPlayers(groupId).filter(p => p.isLeader);
+          for (const leaderPlayer of groupLeaders) {
+            leaderPlayer.isLeader = false;
+            const pRes = await persistPlayer(leaderPlayer);
+            if (!pRes.ok && res.ok) res = pRes;
+          }
+
+          notifyPersistResult(`已重置 ${g.name} 進度`, res);
+          renderHostDashboardBody();
+        }
+      });
+    }
 
     function renderHostShell() {
       pauseHealthTimerIfRunning();
@@ -4790,7 +5037,7 @@
                 <table class="w-full min-w-[980px] border-collapse text-xs">
                   <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
-                      <th class="sticky-col bg-slate-50 text-left px-3.5 py-2.5 font-black min-w-[130px]">組別／組長</th>
+                      <th class="sticky-col bg-slate-50 text-left px-3.5 py-2.5 font-black min-w-[140px]">組別／組長</th>
                       <th class="px-2.5 py-2.5 font-black text-center">人數</th>
                       <th class="px-2.5 py-2.5 font-black text-right min-w-[110px]">💰 已使用金額</th>
                       <th class="px-2.5 py-2.5 font-black text-center">跳過</th>
@@ -4807,11 +5054,14 @@
                       return `
                         <tr class="hover:bg-slate-50/70">
                           <td class="sticky-col bg-white px-3.5 py-3">
-                            <div class="flex items-center gap-1.5">
-                              <span class="w-2.5 h-2.5 rounded-full ${g.badge} shrink-0"></span>
-                              <span class="font-black text-slate-900">${escapeHtml(g.name)}</span>
+                            <div class="flex items-center justify-between gap-1.5">
+                              <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="w-2.5 h-2.5 rounded-full ${g.badge} shrink-0"></span>
+                                <span class="font-black text-slate-900 truncate">${escapeHtml(g.name)}</span>
+                              </div>
+                              <button type="button" onclick="confirmResetGroup('${g.id}')" title="重置此組解鎖／跳過／組長狀態" class="touch-btn px-1.5 py-0.5 rounded bg-slate-100 hover:bg-amber-100 text-[10px] font-bold text-slate-500 hover:text-amber-800 shrink-0 transition">重置</button>
                             </div>
-                            <div class="text-[11px] font-semibold text-slate-500 mt-0.5 truncate max-w-[115px]">${leader.leaderName ? `組長：${escapeHtml(leader.leaderName)}` : '無組長'}</div>
+                            <div class="text-[11px] font-semibold text-slate-500 mt-0.5 truncate max-w-[125px]">${leader.leaderName ? `組長：${escapeHtml(leader.leaderName)}` : '無組長'}</div>
                           </td>
                           <td class="px-2.5 py-3 text-center font-black tabular-nums">${members.length}</td>
                           <td class="px-2.5 py-3 text-right whitespace-nowrap">
@@ -4886,15 +5136,25 @@
         `;
       } else if (state.hostTab === 'export') {
         main.innerHTML = `
-          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-4 animate-in max-w-2xl mx-auto">
-            <div>
-              <h2 class="text-base font-black text-slate-900">📥 匯出全部隊員資料</h2>
-              <p class="text-xs text-slate-500 mt-1">包含每人已使用金額（及衣／食／住／行分類）、健康／開心／信仰值、7 大範疇答案與必填原因、代禱事項及事後信仰反思。</p>
+          <div class="space-y-4 animate-in max-w-2xl mx-auto">
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-4">
+              <div>
+                <h2 class="text-base font-black text-slate-900">📥 匯出全部隊員資料</h2>
+                <p class="text-xs text-slate-500 mt-1">包含每人已使用金額（及衣／食／住／行分類）、健康／開心／信仰值、7 大範疇答案與必填原因、代禱事項及事後信仰反思。</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" onclick="copyHostReport()" class="touch-btn min-h-[48px] py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-black transition">📋 複製文字報告</button>
+                <button type="button" onclick="downloadHostCsv()" class="touch-btn min-h-[48px] py-3 px-4 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-black transition">📊 下載 CSV</button>
+                <button type="button" onclick="exportLocalBackupJson()" class="touch-btn min-h-[48px] py-3 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-sm font-black transition">💾 備份 JSON</button>
+              </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" onclick="copyHostReport()" class="touch-btn min-h-[48px] py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-black transition">📋 複製文字報告</button>
-              <button type="button" onclick="downloadHostCsv()" class="touch-btn min-h-[48px] py-3 px-4 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-black transition">📊 下載 CSV</button>
-              <button type="button" onclick="exportLocalBackupJson()" class="touch-btn min-h-[48px] py-3 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-sm font-black transition">💾 備份 JSON</button>
+
+            <div class="bg-white rounded-3xl border border-orange-200 p-5 shadow-xs space-y-3">
+              <div>
+                <h3 class="text-sm font-black text-orange-900">🧹 清除快取與測試帳號維護</h3>
+                <p class="text-xs text-slate-600 mt-1">若你在 GitHub 網站手動刪除了測試檔案，或裝置仍記住舊測試帳號，按下方按鈕即可清空本機快取並重新從 GitHub 載入最新狀態。</p>
+              </div>
+              <button type="button" onclick="confirmResetLocalFromGithub()" class="touch-btn w-full min-h-[44px] py-2.5 px-4 rounded-2xl border border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-900 text-sm font-black transition">清除本機快取（以 GitHub 覆蓋）</button>
             </div>
           </div>
         `;
@@ -4944,11 +5204,12 @@
                   衣 ${formatCompactSpent(s.clothesSpent)} · 食 ${formatCompactSpent(s.foodSpent)} · 住 ${formatCompactSpent(s.housingSpent)} · 行 ${formatCompactSpent(s.transportSpent)}
                 </div>
               </div>
-              <div class="flex flex-wrap gap-1.5 text-[11px] font-black">
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-black">
                 <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-amber-300 tabular-nums">已使用金額 $${formatNum(s.totalSpent)}</span>
                 <span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-800">健康 ${s.health}</span>
                 <span class="px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800">開心 ${s.happiness}</span>
                 <span class="px-2 py-0.5 rounded-lg bg-violet-50 text-violet-800">信仰 ${s.faith}</span>
+                <button type="button" onclick="confirmDeletePlayer('${escapeHtml(p.userId)}')" class="touch-btn px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-[11px] font-black transition">🗑️ 刪除</button>
               </div>
             </div>
 
@@ -5083,6 +5344,7 @@
     Object.assign(window, {
       selectEntryGroup,
       toggleEntryLeader,
+      confirmForgetSavedPlayer,
       handleEntrySubmit,
       resumeSavedPlayer,
       handleHostLogin,
@@ -5133,9 +5395,12 @@
       switchHostTab,
       selectHostGroupFilter,
       updateHostSearch,
+      confirmDeletePlayer,
+      confirmResetGroup,
       copyHostReport,
       downloadHostCsv,
       exportLocalBackupJson,
+      confirmResetLocalFromGithub,
       exitHostMode,
       closeConfirmModal,
       runConfirmModalAction,
@@ -5180,7 +5445,7 @@
         loadLocalCache();
         loadGhQueue();
         if (!state.currentUserId) {
-          state.currentUserId = `u-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+          state.currentUserId = generateNewUserId();
         }
         renderEntryView();
 
