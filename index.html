@@ -313,7 +313,6 @@
     const HOST_SECRET = 'CO2';
     const MAX_SKIPS = 2;
     const BASE_STAT = 50;
-    const MIN_REASON_CHARS = 10;
 
     const STORAGE_KEY_LOCAL = 'saikung_city_hunt_local_v4';
     const STORAGE_KEY_GH = 'saikung_city_hunt_gh_cfg_v1';
@@ -343,15 +342,15 @@
       { id: 'g6', name: '第 6 組', badge: 'bg-emerald-600', light: 'bg-emerald-50 border-emerald-200 text-emerald-800' }
     ];
 
-    // Streamlined labels without task descriptions for 衣、食、住、行
+    // Streamlined labels with required arrival locations (no task descriptions)
     const CHECKPOINTS = [
-      { id: 'clothes',   label: '衣',   icon: '👕', color: 'from-pink-500 to-rose-500',      chip: 'bg-rose-50 text-rose-700 border-rose-200',     hasCost: true },
-      { id: 'food',      label: '食',   icon: '🍜', color: 'from-amber-500 to-orange-500',   chip: 'bg-amber-50 text-amber-800 border-amber-200',  hasCost: true },
-      { id: 'housing',   label: '住',   icon: '🏠', color: 'from-blue-600 to-indigo-600',    chip: 'bg-indigo-50 text-indigo-700 border-indigo-200', hasCost: true },
-      { id: 'transport', label: '行',   icon: '🚌', color: 'from-cyan-600 to-teal-600',      chip: 'bg-teal-50 text-teal-700 border-teal-200',     hasCost: true },
-      { id: 'health',    label: '健康', icon: '🏃', color: 'from-emerald-500 to-green-600',  chip: 'bg-emerald-50 text-emerald-700 border-emerald-200', hasCost: false },
-      { id: 'family',    label: '家庭', icon: '👨‍👩‍👧‍👦', color: 'from-orange-500 to-amber-500', chip: 'bg-orange-50 text-orange-700 border-orange-200', hasCost: false },
-      { id: 'faith',     label: '信仰', icon: '🙏', color: 'from-violet-600 to-purple-600',  chip: 'bg-violet-50 text-violet-700 border-violet-200', hasCost: false }
+      { id: 'clothes',   label: '衣',   location: 'GREEN@SAI KUNG TOWN',        icon: '👕', color: 'from-pink-500 to-rose-500',      chip: 'bg-rose-50 text-rose-700 border-rose-200',        hasCost: true },
+      { id: 'food',      label: '食',   location: '隨意食 tea（自選地點）',     icon: '🍜', color: 'from-amber-500 to-orange-500',   chip: 'bg-amber-50 text-amber-800 border-amber-200',     hasCost: true },
+      { id: 'housing',   label: '住',   location: '西貢政府合署',               icon: '🏠', color: 'from-blue-600 to-indigo-600',    chip: 'bg-indigo-50 text-indigo-700 border-indigo-200',  hasCost: true },
+      { id: 'transport', label: '行',   location: '西貢海濱公園',               icon: '🚌', color: 'from-cyan-600 to-teal-600',      chip: 'bg-teal-50 text-teal-700 border-teal-200',        hasCost: true },
+      { id: 'health',    label: '健康', location: '鄧肇堅運動場',               icon: '🏃', color: 'from-emerald-500 to-green-600',  chip: 'bg-emerald-50 text-emerald-700 border-emerald-200', hasCost: false },
+      { id: 'family',    label: '家庭', location: '沙咀遊樂場',                 icon: '👨‍👩‍👧‍👦', color: 'from-orange-500 to-amber-500', chip: 'bg-orange-50 text-orange-700 border-orange-200', hasCost: false },
+      { id: 'faith',     label: '信仰', location: '西貢墟天后古廟及協天宮前空地', icon: '🙏', color: 'from-violet-600 to-purple-600',  chip: 'bg-violet-50 text-violet-700 border-violet-200',  hasCost: false }
     ];
 
     const FOOD_STYLES = [
@@ -707,10 +706,6 @@
 
     function clampStat(n) {
       return Math.max(0, Math.min(100, Math.round(Number(n) || 0)));
-    }
-
-    function countReasonChars(text) {
-      return Array.from(String(text || '').replace(/\s+/g, '')).length;
     }
 
     function formatDuration(ms) {
@@ -2925,22 +2920,26 @@
               else if (unlocked) statusBadge = '<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-black">🔓 已公開</span>';
 
               return `
-                <button type="button" onclick="openCheckpoint('${cp.id}')" class="touch-btn text-left rounded-3xl p-4 bg-white border-2 transition shadow-xs hover:shadow-md ${done ? 'border-emerald-300' : (skipped ? 'border-amber-200' : (unlocked ? 'border-sky-300' : 'border-slate-200'))}">
-                  <div class="flex items-start justify-between gap-2">
+                <button type="button" onclick="openCheckpoint('${cp.id}')" class="touch-btn flex flex-col h-full text-left rounded-3xl p-4 bg-white border-2 transition shadow-xs hover:shadow-md ${done ? 'border-emerald-300' : (skipped ? 'border-amber-200' : (unlocked ? 'border-sky-300' : 'border-slate-200'))}">
+                  <div class="flex items-start justify-between gap-2 w-full">
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${cp.color} text-white text-xl flex items-center justify-center shadow-sm shrink-0">${cp.icon}</div>
                     ${hasPhoto ? '<span class="px-1.5 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-bold">📷</span>' : ''}
                   </div>
-                  <div class="mt-3 flex items-center justify-between gap-1">
+                  <div class="mt-3 flex items-center justify-between gap-1 w-full">
                     <span class="text-lg font-black text-slate-900">${escapeHtml(cp.label)}</span>
                     ${spentAmt !== null ? `<span class="px-1.5 py-0.5 rounded-lg bg-slate-900 text-amber-300 text-[10px] font-black tabular-nums">${formatCompactSpent(spentAmt)}</span>` : ''}
                   </div>
-                  <div class="mt-1.5">${statusBadge}</div>
+                  <div class="mt-0.5 flex items-start gap-1 text-[10.5px] sm:text-[11px] font-bold text-slate-500 leading-snug w-full">
+                    <span class="shrink-0">📍</span>
+                    <span class="break-words min-w-0">${escapeHtml(cp.location)}</span>
+                  </div>
+                  <div class="mt-auto pt-2.5">${statusBadge}</div>
                 </button>
               `;
             }).join('')}
 
             <!-- Reflection Card -->
-            <button type="button" onclick="openReflection()" class="touch-btn text-left rounded-3xl p-4 bg-gradient-to-br from-slate-900 via-teal-900 to-teal-700 text-white border-2 border-teal-700 shadow-md hover:shadow-lg transition">
+            <button type="button" onclick="openReflection()" class="touch-btn flex flex-col h-full text-left rounded-3xl p-4 bg-gradient-to-br from-slate-900 via-teal-900 to-teal-700 text-white border-2 border-teal-700 shadow-md hover:shadow-lg transition">
               <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 text-xl flex items-center justify-center">✨</div>
               <div class="mt-3 text-base font-black">信仰反思</div>
               <div class="mt-1 text-[11px] font-bold text-teal-100">結算 + 匯出一頁 PNG</div>
@@ -2960,6 +2959,7 @@
       const bar = $('cp-group-actions');
       if (!bar) return;
       const stationId = state.activeStationId;
+      const cp = getCheckpointMeta(stationId);
       const gDoc = getGroupDoc(state.player.groupId);
       const unlocked = Boolean(gDoc.unlocked?.[stationId]);
       const skipped = Boolean(gDoc.skipped?.[stationId]);
@@ -2975,9 +2975,12 @@
         `;
       } else if (!unlocked) {
         bar.innerHTML = `
-          <div class="rounded-3xl bg-white border-2 border-dashed border-slate-300 p-5 text-center space-y-3">
+          <div class="rounded-3xl bg-white border-2 border-dashed border-slate-300 p-5 text-center space-y-2.5">
             <div class="text-3xl">🔒</div>
             <div class="text-base font-black text-slate-900">到達後解鎖內容</div>
+            <div class="inline-flex items-center justify-center gap-1 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-xs font-black text-teal-800">
+              <span>📍</span><span>${escapeHtml(cp.location)}</span>
+            </div>
             <p class="text-xs font-semibold text-slate-500">${state.player.isLeader ? '請於到達現場後按下按鈕公開本組任務' : `請等待本組組長（${escapeHtml(leader.leaderName || '尚未指定')}）到達並按下解鎖`}</p>
             <div class="flex flex-col sm:flex-row gap-2 justify-center pt-1">
               ${state.player.isLeader ? `
@@ -3013,14 +3016,17 @@
 
       main.innerHTML = `
         <div class="space-y-4 animate-in">
-          <!-- Back & Title -->
+          <!-- Back & Title + Location -->
           <div class="flex items-center justify-between gap-2">
-            <button type="button" onclick="backToMap()" class="touch-btn min-h-[40px] px-3.5 py-2 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-black text-slate-700 shadow-xs transition">← 返回</button>
-            <div class="flex items-center gap-2">
-              <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${cp.color} text-white text-lg flex items-center justify-center shadow-sm">${cp.icon}</span>
-              <h2 class="text-xl font-black text-slate-900">${escapeHtml(cp.label)}</h2>
+            <button type="button" onclick="backToMap()" class="touch-btn shrink-0 min-h-[40px] px-3 py-2 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-black text-slate-700 shadow-xs transition">← 返回</button>
+            <div class="flex flex-col items-center min-w-0 flex-1 text-center px-1">
+              <div class="flex items-center justify-center gap-1.5">
+                <span class="w-8 h-8 rounded-xl bg-gradient-to-br ${cp.color} text-white text-base flex items-center justify-center shadow-sm shrink-0">${cp.icon}</span>
+                <h2 class="text-lg sm:text-xl font-black text-slate-900 leading-tight">${escapeHtml(cp.label)}</h2>
+              </div>
+              <div class="mt-0.5 text-[11px] font-bold text-slate-500 leading-snug break-words">📍 ${escapeHtml(cp.location)}</div>
             </div>
-            <button type="button" onclick="openReflection()" class="touch-btn min-h-[40px] px-3 py-2 rounded-2xl bg-teal-50 border border-teal-200 hover:bg-teal-100 text-xs font-black text-teal-800 transition">反思 →</button>
+            <button type="button" onclick="openReflection()" class="touch-btn shrink-0 min-h-[40px] px-3 py-2 rounded-2xl bg-teal-50 border border-teal-200 hover:bg-teal-100 text-xs font-black text-teal-800 transition">反思 →</button>
           </div>
 
           <!-- Group Unlock / Skip Status -->
@@ -3077,17 +3083,16 @@
     }
 
     function renderReasonBlock(stationId, currentVal) {
-      const len = countReasonChars(currentVal);
-      const ok = len >= MIN_REASON_CHARS;
+      const ok = String(currentVal || '').trim().length > 0;
       return `
         <div class="pt-3 border-t border-slate-200 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <label for="reason-${stationId}" class="text-sm font-black text-slate-800">選擇原因 <span class="text-rose-500">*</span></label>
-            <span id="reason-counter-${stationId}" class="px-2 py-0.5 rounded-full text-[11px] font-black ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-              ${len} / ${MIN_REASON_CHARS} 字${ok ? ' ✓' : ''}
+            <span id="reason-status-${stationId}" class="px-2 py-0.5 rounded-full text-[11px] font-black ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+              ${ok ? '已填寫 ✓' : '必填'}
             </span>
           </div>
-          <textarea id="reason-${stationId}" rows="3" oninput="updateReasonInput('${stationId}', this.value)" placeholder="請寫低你作出以上選擇的原因（至少 ${MIN_REASON_CHARS} 個字，不計空白）" class="w-full p-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-100 text-sm outline-none transition">${escapeHtml(currentVal || '')}</textarea>
+          <textarea id="reason-${stationId}" rows="3" oninput="updateReasonInput('${stationId}', this.value)" placeholder="請填寫你作出以上選擇的原因（無字數限制）" class="w-full p-3 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-100 text-sm outline-none transition">${escapeHtml(currentVal || '')}</textarea>
           <p id="reason-error-${stationId}" class="hidden text-xs font-bold text-rose-600"></p>
         </div>
       `;
@@ -3096,12 +3101,11 @@
     function updateReasonInput(stationId, value) {
       if (!state.player) return;
       state.player.answers[stationId].reason = value;
-      const len = countReasonChars(value);
-      const ok = len >= MIN_REASON_CHARS;
-      const counter = $(`reason-counter-${stationId}`);
-      if (counter) {
-        counter.textContent = `${len} / ${MIN_REASON_CHARS} 字${ok ? ' ✓' : ''}`;
-        counter.className = `px-2 py-0.5 rounded-full text-[11px] font-black ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
+      const ok = String(value || '').trim().length > 0;
+      const badge = $(`reason-status-${stationId}`);
+      if (badge) {
+        badge.textContent = ok ? '已填寫 ✓' : '必填';
+        badge.className = `px-2 py-0.5 rounded-full text-[11px] font-black ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
       }
       if (ok) {
         $(`reason-${stationId}`)?.classList.remove('border-rose-500', 'bg-rose-50');
@@ -3113,8 +3117,7 @@
     function ensureValidReason(stationId) {
       if (!state.player) return false;
       const val = state.player.answers[stationId]?.reason || '';
-      const len = countReasonChars(val);
-      if (len >= MIN_REASON_CHARS) return true;
+      if (String(val).trim().length > 0) return true;
 
       const ta = $(`reason-${stationId}`);
       const err = $(`reason-error-${stationId}`);
@@ -3124,10 +3127,10 @@
         setTimeout(() => ta.focus(), 200);
       }
       if (err) {
-        err.textContent = `請填寫至少 ${MIN_REASON_CHARS} 個字的原因（目前 ${len} 字，不計算空白）`;
+        err.textContent = '請填寫選擇原因後再儲存（無字數限制）';
         err.classList.remove('hidden');
       }
-      showToast(`原因未滿 ${MIN_REASON_CHARS} 個字（目前 ${len} 字）`, 'warn');
+      showToast('請填寫選擇原因', 'warn');
       return false;
     }
 
@@ -3350,7 +3353,7 @@
         const doneCount = (a.lap1 ? 1 : 0) + (a.lap2 ? 1 : 0);
         return `
           <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center space-y-3">
-            <div class="text-xs font-bold text-emerald-700">鄧肇堅運動場｜400m × 2 圈 = 800m</div>
+            <div class="text-xs font-bold text-emerald-700">400m × 2 圈 = 800m</div>
             <div id="health-timer-display" class="text-4xl font-black tabular-nums text-emerald-950">${formatDuration(state.timerElapsedMs || a.durationMs || 0)}</div>
             <div class="flex justify-center gap-2">
               <button type="button" id="health-timer-btn" onclick="toggleHealthTimer()" class="touch-btn min-h-[42px] px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black transition">${state.timerRunning ? '暫停計時' : '開始計時'}</button>
@@ -3988,15 +3991,18 @@
                   : (skipped ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black">已跳過</span>' : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-black">未完成</span>');
                 return `
                   <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 space-y-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <div class="text-sm font-black text-slate-900">${cp.icon} ${escapeHtml(cp.label)}</div>
-                      <div class="flex items-center gap-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="text-sm font-black text-slate-900">${cp.icon} ${escapeHtml(cp.label)}</div>
+                        <div class="text-[11px] font-semibold text-slate-500 leading-snug break-words">📍 ${escapeHtml(cp.location)}</div>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
                         ${spentAmt !== null ? `<span class="px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[10px] font-black tabular-nums">${formatCompactSpent(spentAmt)}</span>` : ''}
                         ${badge}
                       </div>
                     </div>
-                    <div class="text-xs font-semibold text-slate-700 leading-relaxed">${escapeHtml(getStationSummaryLine(p, cp.id))}</div>
-                    ${a?.reason ? `<div class="mt-1 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 leading-relaxed"><span class="font-black text-teal-700">原因：</span>${escapeHtml(a.reason)}</div>` : ''}
+                    <div class="text-xs font-semibold text-slate-700 leading-relaxed pt-0.5">${escapeHtml(getStationSummaryLine(p, cp.id))}</div>
+                    ${a?.reason ? `<div class="mt-1 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 leading-relaxed break-words"><span class="font-black text-teal-700">原因：</span>${escapeHtml(a.reason)}</div>` : ''}
                   </div>
                 `;
               }).join('')}
@@ -4185,7 +4191,7 @@
           reasonLines = wrapCanvasLines(mCtx, `原因：${String(a.reason).trim()}`, INNER_W - 88);
         }
         const reasonBoxH = reasonLines.length > 0 ? (reasonLines.length * 26 + 22) : 0;
-        const cardH = 56 + sumLines.length * 27 + (reasonBoxH ? 12 + reasonBoxH : 0) + 18;
+        const cardH = 76 + sumLines.length * 27 + (reasonBoxH ? 10 + reasonBoxH : 0) + 18;
         return { cp, a, skipped, sumLines, reasonLines, reasonBoxH, cardH };
       });
       const stationsSectionH = 50 + stationLayouts.reduce((s, st) => s + st.cardH + 14, 0);
@@ -4350,7 +4356,7 @@
 
       y += insightsBoxH + 26;
 
-      // 4. Seven Checkpoints Breakdown + Reasons
+      // 4. Seven Checkpoints Breakdown + Locations + Reasons
       ctx.font = `900 24px ${FONT}`;
       ctx.fillStyle = '#0f172a';
       ctx.fillText('📋  七大範疇選擇與原因紀錄', PAD + 4, y + 8);
@@ -4361,7 +4367,11 @@
 
         ctx.font = `900 22px ${FONT}`;
         ctx.fillStyle = '#0f172a';
-        ctx.fillText(`${st.cp.icon}  ${st.cp.label}`, PAD + 26, y + 20);
+        ctx.fillText(`${st.cp.icon}  ${st.cp.label}`, PAD + 26, y + 18);
+
+        ctx.font = `600 14px ${FONT}`;
+        ctx.fillStyle = '#64748b';
+        ctx.fillText(`📍 ${st.cp.location}`, PAD + 28, y + 48, INNER_W - 150);
 
         const badgeText = st.a?.completed ? '已完成' : (st.skipped ? '已跳過' : '未完成');
         const badgeBg = st.a?.completed ? '#d1fae5' : (st.skipped ? '#fef3c7' : '#f1f5f9');
@@ -4375,7 +4385,7 @@
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
 
-        let sy = y + 56;
+        let sy = y + 76;
         ctx.font = `600 18px ${FONT}`;
         ctx.fillStyle = '#334155';
         st.sumLines.forEach(ln => {
@@ -4384,10 +4394,8 @@
         });
 
         if (st.reasonLines.length > 0) {
-          sy += 12;
+          sy += 10;
           fillRoundedRect(ctx, PAD + 26, sy, INNER_W - 52, st.reasonBoxH, 12, '#f8fafc', '#e2e8f0', 1);
-          ctx.font = `500 17px ${FONT}`;
-          ctx.fillStyle = '#0f766e';
           st.reasonLines.forEach((ln, idx) => {
             if (idx === 0 && ln.startsWith('原因：')) {
               ctx.font = `800 17px ${FONT}`;
@@ -4779,14 +4787,14 @@
                 <span class="text-[11px] font-semibold text-slate-400 md:hidden">← 左右滑動查看 →</span>
               </div>
               <div class="overflow-x-auto">
-                <table class="w-full min-w-[820px] border-collapse text-xs">
+                <table class="w-full min-w-[980px] border-collapse text-xs">
                   <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
                       <th class="sticky-col bg-slate-50 text-left px-3.5 py-2.5 font-black min-w-[130px]">組別／組長</th>
                       <th class="px-2.5 py-2.5 font-black text-center">人數</th>
                       <th class="px-2.5 py-2.5 font-black text-right min-w-[110px]">💰 已使用金額</th>
                       <th class="px-2.5 py-2.5 font-black text-center">跳過</th>
-                      ${CHECKPOINTS.map(cp => `<th class="px-2 py-2.5 font-black text-center">${cp.icon}<div class="text-[10px] mt-0.5">${escapeHtml(cp.label)}</div></th>`).join('')}
+                      ${CHECKPOINTS.map(cp => `<th class="px-2 py-2.5 font-black text-center align-top min-w-[92px]">${cp.icon}<div class="text-[11px] mt-0.5">${escapeHtml(cp.label)}</div><div class="text-[9px] font-semibold text-slate-400 leading-tight mt-0.5 break-words">${escapeHtml(cp.location)}</div></th>`).join('')}
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100">
@@ -4905,6 +4913,7 @@
           const hay = [
             p.name,
             getGroupMeta(p.groupId).name,
+            ...CHECKPOINTS.map(c => c.location),
             ...CHECKPOINTS.map(c => getStationSummaryLine(p, c.id)),
             ...CHECKPOINTS.map(c => p.answers[c.id]?.reason || ''),
             p.answers.faith?.prayer || '',
@@ -4949,12 +4958,15 @@
                 const spentAmt = getStationSpentAmount(p.answers, cp.id);
                 return `
                   <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-2.5 text-xs space-y-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <div class="font-black text-slate-800">${cp.icon} ${escapeHtml(cp.label)} ${a?.completed ? '<span class="text-emerald-600">✓</span>' : '<span class="text-slate-400">（未完成）</span>'}</div>
-                      ${spentAmt !== null ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 text-[10px] font-black tabular-nums">${formatCompactSpent(spentAmt)}</span>` : ''}
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="font-black text-slate-800">${cp.icon} ${escapeHtml(cp.label)} ${a?.completed ? '<span class="text-emerald-600">✓</span>' : '<span class="text-slate-400">（未完成）</span>'}</div>
+                        <div class="text-[10px] font-semibold text-slate-500 break-words">📍 ${escapeHtml(cp.location)}</div>
+                      </div>
+                      ${spentAmt !== null ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 text-[10px] font-black tabular-nums shrink-0">${formatCompactSpent(spentAmt)}</span>` : ''}
                     </div>
                     <div class="text-slate-700 leading-relaxed">${escapeHtml(getStationSummaryLine(p, cp.id))}</div>
-                    ${a?.reason ? `<div class="text-slate-600 bg-white rounded-lg px-2 py-1 border border-slate-200/70"><span class="font-bold text-teal-700">原因：</span>${escapeHtml(a.reason)}</div>` : ''}
+                    ${a?.reason ? `<div class="text-slate-600 bg-white rounded-lg px-2 py-1 border border-slate-200/70 break-words"><span class="font-bold text-teal-700">原因：</span>${escapeHtml(a.reason)}</div>` : ''}
                   </div>
                 `;
               }).join('')}
@@ -4987,7 +4999,7 @@
         lines.push(`已使用金額：$${formatNum(s.totalSpent)}（衣$${formatNum(s.clothesSpent)}／食$${formatNum(s.foodSpent)}／住$${formatNum(s.housingSpent)}／行$${formatNum(s.transportSpent)}）｜健康：${s.health}｜開心：${s.happiness}｜信仰：${s.faith}`);
         CHECKPOINTS.forEach(cp => {
           const reason = p.answers[cp.id]?.reason ? `｜原因：${p.answers[cp.id].reason}` : '';
-          lines.push(`  - ${cp.label}：${getStationSummaryLine(p, cp.id)}${reason}`);
+          lines.push(`  - ${cp.label}（${cp.location}）：${getStationSummaryLine(p, cp.id)}${reason}`);
         });
         if (p.reflection?.q1 || p.reflection?.q2 || p.reflection?.q3) {
           lines.push(`  [信仰反思]`);
