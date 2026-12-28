@@ -1,0 +1,3792 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>西貢 City Hunt：生命價值探索之旅</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    // Tailwind custom theme tokens
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            ocean: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base fluid rules preventing horizontal scroll & ensuring smooth touch across all phone models */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    html {
+      scroll-padding-top: 9.25rem;
+    }
+    body {
+      background: radial-gradient(circle at top left, #e0f2fe 0%, #f0fdfa 42%, #f8fafc 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    /* Dynamic viewport height helper for iOS Safari / Android Chrome address bar */
+    .min-h-dvh {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    /* Eliminate 300ms tap delay & accidental double-tap zoom on interactive elements */
+    button, a, label, input, select, textarea, .hk-district-poly, .hk-map-label {
+      touch-action: manipulation;
+    }
+    /* Prevent iOS Safari forced viewport zoom when focusing inputs smaller than 16px */
+    @media (max-width: 640px), (hover: none) and (pointer: coarse) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+    /* Custom scrollbar for desktop aesthetics */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .scroll-touch { -webkit-overflow-scrolling: touch; }
+    /* Smooth view entrance animation */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlideUp 0.28s ease-out both; }
+    /* Interactive Hong Kong 18-district SVG map styling */
+    .hk-district-poly {
+      transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease, filter 0.18s ease;
+      cursor: pointer;
+    }
+    .hk-district-poly:hover {
+      filter: brightness(0.92);
+      stroke: #1e40af;
+      stroke-width: 1.8px;
+    }
+    .hk-map-label {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    /* Touch-friendly range slider thumb for small & large screens */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 36px;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      margin-top: -9px;
+      border-radius: 9999px;
+      background: #0d9488;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #0d9488;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+    /* Safe-area spacing for notches, Dynamic Island, home indicator & landscape edges */
+    .pt-safe {
+      padding-top: env(safe-area-inset-top);
+    }
+    .pb-safe {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+    .px-safe {
+      padding-left: max(0.75rem, env(safe-area-inset-left));
+      padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+    .p-safe-modal {
+      padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+    }
+    /* Compact layout on short landscape phones so sticky bars do not obscure content */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .player-header {
+        position: relative !important;
+      }
+      .player-bottom-nav {
+        padding-top: 0.25rem !important;
+        padding-bottom: max(0.35rem, env(safe-area-inset-bottom)) !important;
+      }
+      html {
+        scroll-padding-top: 1rem;
+      }
+    }
+    /* Sticky first column for horizontal-scrolling host table on mobile */
+    .sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      box-shadow: 2px 0 6px -3px rgba(15, 23, 42, 0.14);
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 antialiased">
+
+  <!-- Global App Root -->
+  <div id="app" class="min-h-dvh w-full max-w-full flex flex-col">
+    <!-- Loading placeholder replaced immediately by initApp() -->
+    <div class="flex-1 flex items-center justify-center p-6">
+      <div class="text-center space-y-3">
+        <div class="w-10 h-10 mx-auto rounded-full border-4 border-ocean-200 border-t-ocean-600 animate-spin"></div>
+        <p class="text-sm font-semibold text-slate-600">正在載入活動介面…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-full max-w-sm px-safe"></div>
+
+  <!-- Reusable Confirmation Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-safe-modal" onclick="if(event.target === this) closeConfirmModal()">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 w-full max-w-sm max-h-[90dvh] overflow-y-auto overscroll-contain p-5 sm:p-6 animate-in">
+      <div id="confirm-modal-icon" class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4">⚠️</div>
+      <h3 id="confirm-modal-title" class="text-lg font-black text-slate-900 mb-1.5"></h3>
+      <p id="confirm-modal-message" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+      <div class="flex flex-col-reverse min-[320px]:flex-row items-stretch min-[320px]:items-center gap-2.5 sm:gap-3">
+        <button type="button" onclick="closeConfirmModal()" class="flex-1 min-h-[44px] py-3 px-4 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-bold text-slate-700 transition">取消</button>
+        <button type="button" id="confirm-modal-btn" onclick="executeConfirmAction()" class="flex-1 min-h-[44px] py-3 px-4 rounded-2xl bg-ocean-600 hover:bg-ocean-700 text-sm font-bold text-white shadow-md shadow-ocean-600/20 transition">確認</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex flex-col items-center justify-center p-safe-modal" onclick="if(event.target === this) closeLightbox()">
+    <button type="button" onclick="closeLightbox()" aria-label="關閉預覽" class="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-[max(0.75rem,env(safe-area-inset-right))] w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold transition">✕</button>
+    <img id="lightbox-img" src="" alt="活動相片放大預覽" class="max-w-full max-h-[75dvh] rounded-2xl shadow-2xl object-contain bg-slate-900" />
+    <p id="lightbox-caption" class="mt-3 text-sm font-semibold text-white/90 text-center max-w-lg px-2"></p>
+  </div>
+
+  <!-- GitHub Database Settings Modal -->
+  <div id="github-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-safe-modal" onclick="if(event.target === this) closeGithubModal()">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain scroll-touch p-4 sm:p-6 space-y-4 animate-in">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-lg font-black text-slate-900 flex items-center gap-2"><span>🗄️</span><span>GitHub 資料庫設定</span></h3>
+          <p class="text-xs text-slate-500 mt-0.5">即時記錄組別進度、隊員答案、反思與合照</p>
+        </div>
+        <button type="button" onclick="closeGithubModal()" aria-label="關閉" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition shrink-0">✕</button>
+      </div>
+
+      <div id="gh-modal-status-box" class="rounded-2xl p-3 text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 break-words"></div>
+
+      <form onsubmit="handleGithubConfigSubmit(event)" class="space-y-3">
+        <div class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5">
+          <label class="block space-y-1">
+            <span class="text-[11px] font-bold text-slate-700">GitHub Owner</span>
+            <input id="gh-owner" type="text" required placeholder="例如 your-name" class="w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-800 outline-none text-base sm:text-xs font-semibold" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-[11px] font-bold text-slate-700">Repo 名稱</span>
+            <input id="gh-repo" type="text" required placeholder="例如 cityhunt-db" class="w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-800 outline-none text-base sm:text-xs font-semibold" />
+          </label>
+        </div>
+        <div class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5">
+          <label class="block space-y-1">
+            <span class="text-[11px] font-bold text-slate-700">Branch 分支</span>
+            <input id="gh-branch" type="text" value="main" placeholder="main" class="w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-800 outline-none text-base sm:text-xs font-semibold" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-[11px] font-bold text-slate-700">資料夾路徑</span>
+            <input id="gh-path" type="text" value="data/cityhunt" placeholder="data/cityhunt" class="w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-800 outline-none text-base sm:text-xs font-semibold" />
+          </label>
+        </div>
+        <label class="block space-y-1">
+          <span class="text-[11px] font-bold text-slate-700">Personal Access Token（寫入必需）</span>
+          <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_...（留空則僅可讀取公開 Repo）" class="w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-slate-800 outline-none text-base sm:text-xs font-semibold" />
+        </label>
+        <label class="flex items-center gap-2.5 pt-0.5 min-h-[36px] cursor-pointer">
+          <input id="gh-remember" type="checkbox" checked class="w-5 h-5 rounded accent-slate-900 shrink-0" />
+          <span class="text-xs font-semibold text-slate-600">記住設定於此瀏覽器（localStorage）</span>
+        </label>
+
+        <div class="rounded-2xl bg-sky-50 border border-sky-100 p-3 text-[11px] text-sky-900 leading-relaxed space-y-1">
+          <p class="font-black">建議設定步驟：</p>
+          <p>1. 建立專用 GitHub Repo 並至少有一次 initial commit。</p>
+          <p>2. 於 Developer Settings 建立 Fine-grained Token，授權該 Repo 的 <b>Contents: Read and write</b>。</p>
+          <p>3. 系統會按隊員、組別與相片分開儲存 JSON，降低同時寫入衝突。</p>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-1">
+          <button id="gh-save-btn" type="submit" class="w-full min-h-[46px] py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-black transition">連線並即時同步</button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="pushAllLocalToGithub()" class="flex-1 min-h-[44px] py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition">推送本機資料</button>
+            <button type="button" onclick="disconnectGithubDb()" class="flex-1 min-h-[44px] py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700 transition">清除並中斷</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Application Script (ES Module for Firebase SDK) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONSTANTS & STATIC GAME CONFIGURATION
+    // =========================================================================
+
+    const HOST_SECRET = 'CO2';
+    const MAX_SKIPS = 2;
+    const BASE_STAT = 50;
+
+    // 6 組別 — 無額外組名，每組嚴格限制唯一組長
+    const GROUPS = [
+      { id: 'g1', name: '第 1 組', short: '1', color: '#0d9488' },
+      { id: 'g2', name: '第 2 組', short: '2', color: '#2563eb' },
+      { id: 'g3', name: '第 3 組', short: '3', color: '#7c3aed' },
+      { id: 'g4', name: '第 4 組', short: '4', color: '#d97706' },
+      { id: 'g5', name: '第 5 組', short: '5', color: '#e11d48' },
+      { id: 'g6', name: '第 6 組', short: '6', color: '#059669' }
+    ];
+
+    // 香港 18 區參考實用呎價（HK$ / 呎）— 參考中原地產 Centadata 2026 年 12 月代表屋苑成交模擬
+    const HK_DISTRICTS = [
+      // 香港島 (4)
+      { id: 'cw',  name: '中西區',   short: '中西',   region: '港島', psf: 24200, ref: '寶翠園／泓都',     labelPos: [114.144, 22.275], hap: 10, health: 4,  faith: 2 },
+      { id: 'wc',  name: '灣仔區',   short: '灣仔',   region: '港島', psf: 24800, ref: '會景閣／囍滙',     labelPos: [114.182, 22.273], hap: 9,  health: 3,  faith: 2 },
+      { id: 'ea',  name: '東區',     short: '東區',   region: '港島', psf: 16400, ref: '太古城／康怡花園', labelPos: [114.226, 22.271], hap: 7,  health: 5,  faith: 3 },
+      { id: 'so',  name: '南區',     short: '南區',   region: '港島', psf: 17900, ref: '貝沙灣／海怡半島', labelPos: [114.188, 22.238], hap: 11, health: 10, faith: 4 },
+      // 九龍 (5)
+      { id: 'ytm', name: '油尖旺區', short: '油尖旺', region: '九龍', psf: 20800, ref: '擎天半島／港景峯', labelPos: [114.165, 22.307], hap: 6,  health: 1,  faith: 2 },
+      { id: 'ssp', name: '深水埗區', short: '深水埗', region: '九龍', psf: 17500, ref: '匯璽／宇晴軒',     labelPos: [114.147, 22.337], hap: 5,  health: 2,  faith: 4 },
+      { id: 'klc', name: '九龍城區', short: '九龍城', region: '九龍', psf: 19200, ref: '瑜一／半山壹號',   labelPos: [114.186, 22.321], hap: 7,  health: 4,  faith: 4 },
+      { id: 'wts', name: '黃大仙區', short: '黃大仙', region: '九龍', psf: 16000, ref: '譽．港灣／傲雲峰', labelPos: [114.200, 22.342], hap: 5,  health: 5,  faith: 4 },
+      { id: 'kt',  name: '觀塘區',   short: '觀塘',   region: '九龍', psf: 13200, ref: '淘大花園／麗港城', labelPos: [114.225, 22.312], hap: 5,  health: 3,  faith: 3 },
+      // 新界 (9)
+      { id: 'kwt', name: '葵青區',   short: '葵青',   region: '新界', psf: 13600, ref: '盈翠半島／新葵芳', labelPos: [114.106, 22.346], hap: 4,  health: 3,  faith: 2 },
+      { id: 'tw',  name: '荃灣區',   short: '荃灣',   region: '新界', psf: 14200, ref: '海之戀／愉景新城', labelPos: [114.104, 22.382], hap: 7,  health: 7,  faith: 3 },
+      { id: 'tm',  name: '屯門區',   short: '屯門',   region: '新界', psf: 10800, ref: '瓏門／兆康苑',     labelPos: [113.972, 22.390], hap: 6,  health: 8,  faith: 3 },
+      { id: 'yl',  name: '元朗區',   short: '元朗',   region: '新界', psf: 11900, ref: 'YOHO／嘉湖山莊',   labelPos: [114.045, 22.456], hap: 6,  health: 7,  faith: 3 },
+      { id: 'no',  name: '北區',     short: '北區',   region: '新界', psf: 11500, ref: '上然／花都廣場',   labelPos: [114.170, 22.514], hap: 5,  health: 9,  faith: 4 },
+      { id: 'tp',  name: '大埔區',   short: '大埔',   region: '新界', psf: 12900, ref: '大埔中心／天鑽',   labelPos: [114.185, 22.456], hap: 8,  health: 9,  faith: 5 },
+      { id: 'st',  name: '沙田區',   short: '沙田',   region: '新界', psf: 14800, ref: '沙田第一城／名城', labelPos: [114.198, 22.384], hap: 8,  health: 8,  faith: 4 },
+      { id: 'sk',  name: '西貢區',   short: '西貢',   region: '新界', psf: 15400, ref: '天晉／日出康城',   labelPos: [114.315, 22.362], hap: 12, health: 12, faith: 6 },
+      { id: 'is',  name: '離島區',   short: '離島',   region: '新界', psf: 11000, ref: '愉景灣／東環',     labelPos: [113.946, 22.254], hap: 10, health: 11, faith: 5 }
+    ];
+
+    // 7 Checkpoints — 已簡化標題（無冗長任務描述）
+    const CHECKPOINTS = [
+      { id: 'clothes',   label: '衣',   location: 'GREEN@SAI KUNG TOWN',  icon: '👕', bg: '#ccfbf1' },
+      { id: 'food',      label: '食',   location: '隨意食 Tea',            icon: '🍽️', bg: '#ffedd5' },
+      { id: 'housing',   label: '住',   location: '西貢政府合署',          icon: '🏠', bg: '#dbeafe' },
+      { id: 'transport', label: '行',   location: '西貢海濱公園',          icon: '🚌', bg: '#e0e7ff' },
+      { id: 'health',    label: '健康', location: '鄧肇堅運動場',          icon: '🏃', bg: '#d1fae5' },
+      { id: 'family',    label: '家庭', location: '沙咀遊樂場',            icon: '👨‍👩‍👧‍👦', bg: '#fce7f3' },
+      { id: 'faith',     label: '信仰', location: '天后古廟及協天宮前空地', icon: '🙏', bg: '#ede9fe' }
+    ];
+
+    // 香港地理座標轉 SVG 向量座標（真實海岸與分區比例）
+    const HK_MAP_BOUNDS = { minLon: 113.83, maxLat: 22.56, scaleX: 1220, scaleY: 1320, padX: 16, padY: 14 };
+    const HK_MAP_VIEWS = {
+      all:  { vb: '0 0 760 545',     label: '全港' },
+      nt:   { vb: '0 0 760 520',     label: '新界' },
+      kln:  { vb: '356 270 182 114', label: '九龍' },
+      hk:   { vb: '350 356 205 142', label: '港島' }
+    };
+
+    // 香港 18 區簡化地理輪廓 [lon, lat]（每區可包含主島及離島多邊形）
+    const HK_DISTRICT_POLYGONS = {
+      yl: [[[113.975,22.475],[114.015,22.495],[114.060,22.522],[114.095,22.515],[114.100,22.475],[114.122,22.435],[114.115,22.415],[114.050,22.400],[114.000,22.410],[113.970,22.425]]],
+      tm: [[[113.900,22.392],[113.935,22.425],[113.970,22.425],[114.000,22.410],[114.050,22.400],[114.040,22.362],[114.005,22.362],[113.968,22.366],[113.922,22.356],[113.895,22.370]]],
+      no: [[[114.060,22.522],[114.115,22.536],[114.165,22.556],[114.228,22.554],[114.262,22.528],[114.246,22.496],[114.205,22.482],[114.155,22.470],[114.100,22.475],[114.095,22.515]]],
+      tp: [
+        [[114.100,22.475],[114.155,22.470],[114.205,22.482],[114.246,22.496],[114.270,22.478],[114.236,22.466],[114.200,22.458],[114.185,22.422],[114.160,22.408],[114.122,22.435]],
+        [[114.248,22.472],[114.312,22.462],[114.355,22.448],[114.342,22.418],[114.292,22.412],[114.252,22.428]]
+      ],
+      tw: [
+        [[114.040,22.362],[114.050,22.400],[114.115,22.415],[114.142,22.405],[114.155,22.382],[114.132,22.366],[114.102,22.364],[114.072,22.360]],
+        [[114.052,22.345],[114.068,22.345],[114.066,22.356],[114.050,22.354]]
+      ],
+      kwt: [
+        [[114.108,22.364],[114.132,22.366],[114.152,22.354],[114.140,22.338],[114.122,22.342],[114.112,22.352]],
+        [[114.078,22.356],[114.106,22.359],[114.112,22.336],[114.094,22.326],[114.075,22.340]]
+      ],
+      st: [[[114.142,22.405],[114.160,22.408],[114.185,22.422],[114.212,22.405],[114.236,22.432],[114.252,22.428],[114.248,22.398],[114.228,22.368],[114.212,22.352],[114.180,22.354],[114.152,22.354],[114.132,22.366],[114.155,22.382]]],
+      sk: [[[114.248,22.398],[114.292,22.412],[114.342,22.418],[114.392,22.406],[114.402,22.366],[114.365,22.356],[114.326,22.352],[114.300,22.328],[114.316,22.290],[114.295,22.266],[114.274,22.275],[114.262,22.298],[114.242,22.302],[114.236,22.330],[114.216,22.334],[114.212,22.352],[114.228,22.368]]],
+      is: [
+        [[113.848,22.252],[113.876,22.272],[113.922,22.288],[113.972,22.308],[114.018,22.328],[114.042,22.316],[114.034,22.286],[114.006,22.266],[113.972,22.238],[113.926,22.212],[113.880,22.208],[113.842,22.222]],
+        [[113.898,22.318],[113.942,22.324],[113.948,22.304],[113.902,22.298]],
+        [[114.022,22.218],[114.038,22.216],[114.036,22.198],[114.018,22.202]],
+        [[114.104,22.236],[114.128,22.232],[114.136,22.194],[114.112,22.188],[114.098,22.210]]
+      ],
+      ssp: [[[114.122,22.342],[114.140,22.338],[114.152,22.354],[114.169,22.348],[114.169,22.325],[114.150,22.320],[114.132,22.330]]],
+      ytm: [[[114.150,22.320],[114.169,22.325],[114.178,22.316],[114.178,22.296],[114.162,22.295],[114.151,22.306]]],
+      klc: [[[114.169,22.348],[114.180,22.354],[114.186,22.338],[114.205,22.328],[114.202,22.310],[114.178,22.296],[114.178,22.316],[114.169,22.325]]],
+      wts: [[[114.180,22.354],[114.212,22.352],[114.216,22.334],[114.205,22.328],[114.186,22.338]]],
+      kt:  [[[114.205,22.328],[114.216,22.334],[114.236,22.330],[114.242,22.302],[114.235,22.290],[114.216,22.298],[114.202,22.310]]],
+      cw:  [[[114.118,22.283],[114.145,22.289],[114.168,22.282],[114.166,22.266],[114.132,22.266],[114.118,22.273]]],
+      wc:  [[[114.168,22.282],[114.194,22.287],[114.198,22.268],[114.190,22.256],[114.166,22.266]]],
+      ea:  [[[114.194,22.287],[114.218,22.292],[114.244,22.278],[114.258,22.262],[114.242,22.250],[114.210,22.255],[114.190,22.256],[114.198,22.268]]],
+      so:  [[[114.118,22.273],[114.132,22.266],[114.166,22.266],[114.190,22.256],[114.210,22.255],[114.242,22.250],[114.258,22.240],[114.256,22.206],[114.236,22.212],[114.216,22.208],[114.192,22.222],[114.172,22.238],[114.148,22.238],[114.132,22.250],[114.122,22.262]]]
+    };
+
+    function projectHkPoint(pt) {
+      const x = (pt[0] - HK_MAP_BOUNDS.minLon) * HK_MAP_BOUNDS.scaleX + HK_MAP_BOUNDS.padX;
+      const y = (HK_MAP_BOUNDS.maxLat - pt[1]) * HK_MAP_BOUNDS.scaleY + HK_MAP_BOUNDS.padY;
+      return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+    }
+
+    function districtToSvgPath(districtId) {
+      const polys = HK_DISTRICT_POLYGONS[districtId] || [];
+      return polys.map(ring => {
+        const pts = ring.map(projectHkPoint);
+        return 'M' + pts.map(p => `${p[0]},${p[1]}`).join('L') + 'Z';
+      }).join(' ');
+    }
+
+    // 動態計算 18 區價格三分位：Top 33% (紅) / Bottom 33% (綠) / 其他 (黃)
+    function getDistrictTierMap() {
+      const sorted = [...HK_DISTRICTS].sort((a, b) => b.psf - a.psf);
+      const total = sorted.length;
+      const topCount = Math.round(total / 3);     // 18 區 = 最高 6 區
+      const bottomStart = total - topCount;       // 18 區 = 最低 6 區
+      const map = {};
+      sorted.forEach((d, idx) => {
+        if (idx < topCount) map[d.id] = 'high';
+        else if (idx >= bottomStart) map[d.id] = 'low';
+        else map[d.id] = 'mid';
+      });
+      return map;
+    }
+
+    const DISTRICT_TIER_MAP = getDistrictTierMap();
+
+    const DISTRICT_TIER_STYLES = {
+      high: { fill: '#ef4444', text: '#ffffff', price: '#fef2f2', stroke: '#7f1d1d', dotClass: 'bg-red-500',    badgeClass: 'bg-red-100 text-red-700 border-red-200',       label: '高33%' },
+      mid:  { fill: '#facc15', text: '#0f172a', price: '#1e293b', stroke: '#ffffff', dotClass: 'bg-yellow-400', badgeClass: 'bg-yellow-100 text-yellow-800 border-yellow-300', label: '中34%' },
+      low:  { fill: '#4ade80', text: '#0f172a', price: '#064e3b', stroke: '#ffffff', dotClass: 'bg-green-500',  badgeClass: 'bg-green-100 text-green-800 border-green-200',   label: '低33%' }
+    };
+
+    function getDistrictTier(districtId) {
+      return DISTRICT_TIER_MAP[districtId] || 'mid';
+    }
+
+    function getDistrictTierStyle(districtId) {
+      return DISTRICT_TIER_STYLES[getDistrictTier(districtId)];
+    }
+
+    // 依價格三分位回傳地圖底色（已選取區域改以深藍高亮顯示）
+    function getDistrictHeatColor(psf, isSelected, districtId) {
+      if (isSelected) return '#1d4ed8';
+      return getDistrictTierStyle(districtId).fill;
+    }
+
+    // 取得各區在目前縮放視角下的字體大小
+    function getMapLabelFontMetrics(district, isZoomedUrban, isSelected) {
+      if (state.housingMapZoom === 'kln') {
+        return { nameSize: 8.2, priceSize: 6.0, showPrice: true };
+      }
+      if (state.housingMapZoom === 'hk') {
+        if (district.id === 'so') return { nameSize: 11.5, priceSize: 8.4, showPrice: true };
+        return { nameSize: 9.4, priceSize: 6.8, showPrice: true };
+      }
+      // 全港／新界視角：全面放大字體，確保手機與桌面都清晰易讀
+      if (district.id === 'sk') return { nameSize: 22, priceSize: 16, showPrice: true };
+      if (district.id === 'is') return { nameSize: 21, priceSize: 16, showPrice: true };
+      if (['no', 'yl', 'tp', 'tm'].includes(district.id)) return { nameSize: 20, priceSize: 15, showPrice: true };
+      if (district.id === 'st') return { nameSize: 19, priceSize: 14.5, showPrice: true };
+      if (district.id === 'so') return { nameSize: 17.5, priceSize: 13.5, showPrice: true };
+      if (district.id === 'tw') return { nameSize: 16.5, priceSize: 12.5, showPrice: true };
+      if (district.id === 'kwt') return { nameSize: 13, priceSize: 10.5, showPrice: true };
+      if (['cw', 'wc', 'ea'].includes(district.id)) return { nameSize: 12, priceSize: 9.5, showPrice: isSelected };
+      return { nameSize: 11.5, priceSize: 9, showPrice: isSelected };
+    }
+
+    // 房型選項與預設實用面積（呎）
+    const FLAT_TYPES = [
+      { id: 'studio', label: '開放式',     defaultArea: 240, minArea: 150, maxArea: 380,  hap: -2, health: -2, faith: 0 },
+      { id: '1br',    label: '1 房',       defaultArea: 340, minArea: 250, maxArea: 500,  hap: 2,  health: 1,  faith: 1 },
+      { id: '2br',    label: '2 房',       defaultArea: 500, minArea: 380, maxArea: 720,  hap: 6,  health: 4,  faith: 2 },
+      { id: '3br',    label: '3 房',       defaultArea: 750, minArea: 580, maxArea: 1100, hap: 10, health: 7,  faith: 4 },
+      { id: '4br',    label: '4 房或以上', defaultArea: 1200, minArea: 900, maxArea: 2000, hap: 12, health: 9,  faith: 4 }
+    ];
+
+    // 行：日常不同情況出行選擇（不限於西貢）
+    const TRANSPORT_SCENARIOS = [
+      {
+        id: 'commute',
+        title: '1. 平日返工／返學通勤',
+        options: [
+          { id: 'mtr',  label: '港鐵／鐵路',     cost: 18,  health: 2,  happiness: 2,  faith: 0 },
+          { id: 'bus',  label: '巴士／小巴',     cost: 12,  health: 1,  happiness: 3,  faith: 1 },
+          { id: 'walk', label: '步行＋轉車',     cost: 8,   health: 6,  happiness: 1,  faith: 2 },
+          { id: 'car',  label: '私家車／的士',   cost: 140, health: -2, happiness: 5,  faith: -1 }
+        ]
+      },
+      {
+        id: 'late',
+        title: '2. 早上遲到趕時間出門',
+        options: [
+          { id: 'taxi', label: '即截的士／網約車', cost: 160, health: -1, happiness: 4,  faith: -1 },
+          { id: 'mtr',  label: '跑去港鐵站趕車',   cost: 20,  health: 4,  happiness: -2, faith: 1 },
+          { id: 'bus',  label: '照等巴士並發訊息通知', cost: 12, health: 0, happiness: 0, faith: 3 }
+        ]
+      },
+      {
+        id: 'errand',
+        title: '3. 放工放學區內買餸辦事',
+        options: [
+          { id: 'walk', label: '步行前往',     cost: 0,  health: 6, happiness: 4, faith: 2 },
+          { id: 'bike', label: '踏單車',       cost: 0,  health: 7, happiness: 5, faith: 1 },
+          { id: 'bus',  label: '短途巴士／小巴', cost: 6,  health: 0, happiness: 2, faith: 0 },
+          { id: 'taxi', label: '截的士',       cost: 45, health: -2, happiness: 3, faith: -1 }
+        ]
+      },
+      {
+        id: 'rain',
+        title: '4. 突如其來大雨回家',
+        options: [
+          { id: 'taxi', label: '搭的士／網約車直返', cost: 120, health: 1,  happiness: 5,  faith: 0 },
+          { id: 'bus',  label: '排隊等有蓋巴士站',   cost: 14,  health: 0,  happiness: 0,  faith: 2 },
+          { id: 'mtr',  label: '經商場行去港鐵站',   cost: 16,  health: 2,  happiness: 2,  faith: 1 },
+          { id: 'walk', label: '撐傘慢慢行返屋企',   cost: 0,   health: 3,  happiness: -2, faith: 3 }
+        ]
+      },
+      {
+        id: 'weekend',
+        title: '5. 週末與朋友跨區聚會',
+        options: [
+          { id: 'mtr',  label: '港鐵來回',         cost: 42,  health: 2, happiness: 5, faith: 2 },
+          { id: 'bus',  label: '跨區巴士吹水欣賞風景', cost: 34, health: 1, happiness: 7, faith: 3 },
+          { id: 'car',  label: '夾車／揸車前往',   cost: 110, health: -1, happiness: 6, faith: 1 },
+          { id: 'ferry', label: '渡輪／鐵路慢活路線', cost: 38, health: 3, happiness: 8, faith: 4 }
+        ]
+      }
+    ];
+
+    const FOOD_CATEGORIES = [
+      { id: 'healthy', label: '輕食健康', health: 8,  happiness: 4, faith: 2 },
+      { id: 'cha',     label: '地道茶餐', health: 0,  happiness: 7, faith: 1 },
+      { id: 'dessert', label: '打卡甜品', health: -4, happiness: 9, faith: 0 },
+      { id: 'snack',   label: '飲品小食', health: -2, happiness: 5, faith: 1 }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE KEYS
+    // =========================================================================
+
+    const STORAGE_KEY_LOCAL = 'saikung_city_hunt_local_v3';
+    const STORAGE_KEY_GH = 'saikung_city_hunt_gh_cfg_v1';
+    const GH_POLL_INTERVAL_MS = 8000;
+
+    let firebaseDb = null;
+    let firebaseAppId = 'saikung-city-hunt';
+    let firebaseUnsubs = [];
+    let pendingConfirmAction = null;
+
+    function createEmptyGroupsMap() {
+      const map = {};
+      GROUPS.forEach(g => {
+        map[g.id] = { groupId: g.id, leaderId: '', leaderName: '', unlocked: {}, skipped: {}, updatedAt: '' };
+      });
+      return map;
+    }
+
+    const state = {
+      dbProvider: 'local', // 'github' | 'firebase' | 'local'
+      firebaseReady: false,
+      ghConfig: null,      // { owner, repo, branch, basePath, token }
+      ghShaCache: {},      // { [repoPath]: sha }
+      ghPollId: null,
+      ghSyncing: false,
+      ghLastSyncAt: '',
+      ghError: '',
+
+      currentUserId: '',
+      mode: 'entry',       // 'entry' | 'player' | 'host'
+      mainView: 'map',     // 'map' | 'checkpoint' | 'reflection'
+      activeCheckpointId: 'clothes',
+
+      entryName: '',
+      selectedEntryGroup: 'g1',
+      entryIsLeader: false,
+
+      hostPasswordDraft: '',
+      hostLoginError: '',
+      hostTab: 'overview', // 'overview' | 'players' | 'photos'
+      hostGroupFilter: 'all',
+      hostSearch: '',
+      hostPhotoStationFilter: 'all',
+
+      housingRegionFilter: '全部',
+      housingMapZoom: 'all',
+      uploadingStation: null,
+
+      player: null,
+      allPlayers: {},
+      groups: createEmptyGroupsMap(),
+      photos: {},          // key: `${groupId}_${stationId}`
+
+      timerRunning: false,
+      timerStartMs: 0,
+      timerElapsedMs: 0,
+      timerIntervalId: null
+    };
+
+    // =========================================================================
+    // 3. UTILITY & UI HELPERS
+    // =========================================================================
+
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function parseNum(val, fallback = 0, min = -Infinity, max = Infinity) {
+      const n = Number(val);
+      if (val === '' || val === null || val === undefined || !Number.isFinite(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function formatNum(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return '0';
+      return Math.round(n).toLocaleString('en-US');
+    }
+
+    function clampStat(val) {
+      return Math.min(100, Math.max(0, Math.round(val)));
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatTime(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return '';
+      return d.toLocaleTimeString('zh-HK', { hour12: false, hour: '2-digit', minute: '2-digit' });
+    }
+
+    function createEmptyAnswers() {
+      return {
+        clothes:   { completed: false, top: '', bottom: '', outer: '', shoes: '', bag: '', ecoFriendly: false },
+        food:      { completed: false, shop: '', amount: '', category: 'cha' },
+        housing:   { completed: false, districtId: 'sk', flatTypeId: '2br', area: 500 },
+        transport: { completed: false, picks: {} },
+        health:    { completed: false, lap1: false, lap2: false, durationMs: 0 },
+        family:    { completed: false, hours: '', note: '' },
+        faith:     { completed: false, count: '3', prayer: '' }
+      };
+    }
+
+    function createEmptyReflection() {
+      return { q1: '', q2: '', q3: '', prayer: '', submittedAt: '' };
+    }
+
+    function normalizePlayerDoc(raw) {
+      if (!raw || !raw.userId) return null;
+      const baseAns = createEmptyAnswers();
+      const srcAns = raw.answers || {};
+      const answers = {
+        clothes:   { ...baseAns.clothes, ...(srcAns.clothes || {}) },
+        food:      { ...baseAns.food, ...(srcAns.food || {}) },
+        housing:   { ...baseAns.housing, ...(srcAns.housing || {}) },
+        transport: { ...baseAns.transport, ...(srcAns.transport || {}), picks: { ...(srcAns.transport?.picks || {}) } },
+        health:    { ...baseAns.health, ...(srcAns.health || {}) },
+        family:    { ...baseAns.family, ...(srcAns.family || {}) },
+        faith:     { ...baseAns.faith, ...(srcAns.faith || {}) }
+      };
+      return {
+        userId: String(raw.userId),
+        name: String(raw.name || '未命名'),
+        groupId: GROUPS.some(g => g.id === raw.groupId) ? raw.groupId : 'g1',
+        isLeader: Boolean(raw.isLeader),
+        answers,
+        reflection: { ...createEmptyReflection(), ...(raw.reflection || {}) },
+        joinedAt: raw.joinedAt || new Date().toISOString(),
+        updatedAt: raw.updatedAt || new Date().toISOString()
+      };
+    }
+
+    function normalizeGroupDoc(groupId, raw) {
+      return {
+        groupId,
+        leaderId: raw?.leaderId || '',
+        leaderName: raw?.leaderName || '',
+        unlocked: { ...(raw?.unlocked || {}) },
+        skipped: { ...(raw?.skipped || {}) },
+        updatedAt: raw?.updatedAt || ''
+      };
+    }
+
+    function getGroupMeta(groupId) {
+      return GROUPS.find(g => g.id === groupId) || GROUPS[0];
+    }
+
+    function getCheckpointMeta(stationId) {
+      return CHECKPOINTS.find(c => c.id === stationId) || CHECKPOINTS[0];
+    }
+
+    function getGroupDoc(groupId) {
+      if (!state.groups[groupId]) {
+        state.groups[groupId] = normalizeGroupDoc(groupId, null);
+      }
+      if (!state.groups[groupId].unlocked) state.groups[groupId].unlocked = {};
+      if (!state.groups[groupId].skipped) state.groups[groupId].skipped = {};
+      return state.groups[groupId];
+    }
+
+    function getGroupLeader(groupId) {
+      const players = Object.values(state.allPlayers || {});
+      const fromPlayers = players.find(p => p && p.groupId === groupId && p.isLeader);
+      if (fromPlayers) return { userId: fromPlayers.userId, name: fromPlayers.name };
+      const gDoc = getGroupDoc(groupId);
+      if (gDoc.leaderId) {
+        const refPlayer = state.allPlayers[gDoc.leaderId];
+        if (!refPlayer || (refPlayer.groupId === groupId && refPlayer.isLeader)) {
+          return { userId: gDoc.leaderId, name: gDoc.leaderName || refPlayer?.name || '組長' };
+        }
+      }
+      return null;
+    }
+
+    function getSkipCount(groupId) {
+      const gDoc = getGroupDoc(groupId);
+      return CHECKPOINTS.filter(c => Boolean(gDoc.skipped?.[c.id])).length;
+    }
+
+    function isStationUnlocked(groupId, stationId) {
+      return Boolean(getGroupDoc(groupId).unlocked?.[stationId]);
+    }
+
+    function isStationSkipped(groupId, stationId) {
+      return Boolean(getGroupDoc(groupId).skipped?.[stationId]);
+    }
+
+    function getPhotoDoc(groupId, stationId) {
+      return state.photos[`${groupId}_${stationId}`] || null;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = $('toast-container');
+      if (!container) return;
+      const styles = {
+        success: 'bg-emerald-600 text-white',
+        warn:    'bg-amber-500 text-white',
+        error:   'bg-rose-600 text-white',
+        info:    'bg-slate-900 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-bold text-center transition-all duration-300 ${styles[type] || styles.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function openConfirmModal({ icon = '⚠️', title = '確認操作', message = '', confirmText = '確認', confirmClass = 'bg-ocean-600 hover:bg-ocean-700', onConfirm = null }) {
+      const modal = $('confirm-modal');
+      if (!modal) return;
+      $('confirm-modal-icon').textContent = icon;
+      $('confirm-modal-title').textContent = title;
+      $('confirm-modal-message').textContent = message;
+      const btn = $('confirm-modal-btn');
+      btn.textContent = confirmText;
+      btn.className = `flex-1 py-3 px-4 rounded-2xl text-sm font-bold text-white shadow-md transition ${confirmClass}`;
+      pendingConfirmAction = onConfirm;
+      modal.classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      const modal = $('confirm-modal');
+      if (modal) modal.classList.add('hidden');
+      pendingConfirmAction = null;
+    }
+
+    async function executeConfirmAction() {
+      const action = pendingConfirmAction;
+      closeConfirmModal();
+      if (typeof action === 'function') {
+        try {
+          await action();
+        } catch (err) {
+          console.error('Confirm action failed:', err);
+          showToast('操作失敗，請重試', 'error');
+        }
+      }
+    }
+
+    function openLightbox(src, caption = '') {
+      const modal = $('lightbox-modal');
+      const img = $('lightbox-img');
+      const cap = $('lightbox-caption');
+      if (!modal || !img || !cap) return;
+      img.src = src;
+      cap.textContent = caption;
+      modal.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      const modal = $('lightbox-modal');
+      const img = $('lightbox-img');
+      if (modal) modal.classList.add('hidden');
+      if (img) img.src = '';
+    }
+
+    function copyTextSafe(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = String(text ?? '');
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (err) {
+        console.error('Copy failed:', err);
+        return false;
+      }
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_LOCAL);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.currentUserId) state.currentUserId = String(parsed.currentUserId);
+        if (parsed.allPlayers && typeof parsed.allPlayers === 'object') {
+          Object.entries(parsed.allPlayers).forEach(([k, v]) => {
+            const norm = normalizePlayerDoc(v);
+            if (norm) state.allPlayers[k] = norm;
+          });
+        }
+        if (parsed.groups && typeof parsed.groups === 'object') {
+          GROUPS.forEach(g => {
+            if (parsed.groups[g.id]) state.groups[g.id] = normalizeGroupDoc(g.id, parsed.groups[g.id]);
+          });
+        }
+        if (parsed.photos && typeof parsed.photos === 'object') {
+          state.photos = { ...parsed.photos };
+        }
+      } catch (err) {
+        console.warn('Local cache load failed:', err);
+      }
+    }
+
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify({
+          currentUserId: state.currentUserId,
+          allPlayers: state.allPlayers,
+          groups: state.groups,
+          photos: state.photos
+        }));
+      } catch (err) {
+        // Storage quota may be reached if many photos exist locally
+        console.warn('Local cache save skipped:', err);
+      }
+    }
+
+    loadLocalCache();
+
+    // =========================================================================
+    // 4. DATABASE LAYER (GITHUB REAL-TIME DB + FIREBASE FALLBACK + LOCAL)
+    // =========================================================================
+
+    function getDbStatusDotClass() {
+      if (state.dbProvider === 'github') {
+        if (state.ghError) return 'bg-rose-500';
+        if (state.ghSyncing) return 'bg-amber-400 animate-pulse';
+        return 'bg-emerald-500';
+      }
+      if (state.dbProvider === 'firebase' && state.firebaseReady) return 'bg-sky-500';
+      return 'bg-slate-400';
+    }
+
+    function getDbStatusText() {
+      if (state.dbProvider === 'github') {
+        if (state.ghError) return 'GitHub 異常';
+        if (state.ghSyncing) return '同步中…';
+        return state.ghConfig?.token ? 'GitHub 已連線' : 'GitHub 只讀';
+      }
+      if (state.dbProvider === 'firebase' && state.firebaseReady) return '雲端連線';
+      return '單機模式';
+    }
+
+    function updateHeaderSyncPill() {
+      const dot = $('db-status-dot');
+      const txt = $('db-status-text');
+      const last = $('db-last-sync');
+      if (dot) dot.className = `w-2 h-2 rounded-full ${getDbStatusDotClass()}`;
+      if (txt) txt.textContent = getDbStatusText();
+      if (last) {
+        last.textContent = state.ghLastSyncAt
+          ? `最後同步 ${formatTime(state.ghLastSyncAt)}`
+          : (state.dbProvider === 'firebase' ? '即時雲端同步' : '點擊「資料庫」設定 GitHub 即時記錄');
+      }
+      updateGithubModalStatusBox();
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function encodeRepoPath(relPath) {
+      return String(relPath || '')
+        .replace(/^\/+|\/+$/g, '')
+        .split('/')
+        .filter(Boolean)
+        .map(seg => encodeURIComponent(seg))
+        .join('/');
+    }
+
+    function getGhBasePath(cfg = state.ghConfig) {
+      return String(cfg?.basePath || 'data/cityhunt').replace(/^\/+|\/+$/g, '') || 'data/cityhunt';
+    }
+
+    function ghHeaders(cfg = state.ghConfig, hasBody = false) {
+      const headers = { 'Accept': 'application/vnd.github+json' };
+      if (cfg?.token) headers['Authorization'] = `Bearer ${cfg.token}`;
+      if (hasBody) headers['Content-Type'] = 'application/json';
+      return headers;
+    }
+
+    async function ghApiFetch(repoPath, options = {}, cfg = state.ghConfig) {
+      if (!cfg?.owner || !cfg?.repo) throw new Error('GitHub 設定不完整');
+      const branch = encodeURIComponent(cfg.branch || 'main');
+      const encodedPath = encodeRepoPath(repoPath);
+      const isRead = !options.method || options.method === 'GET';
+      const query = isRead ? `?ref=${branch}&_t=${Date.now()}` : '';
+      const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodedPath}${query}`;
+      return fetch(url, {
+        ...options,
+        headers: { ...ghHeaders(cfg, Boolean(options.body)), ...(options.headers || {}) }
+      });
+    }
+
+    function loadSavedGithubConfig() {
+      try {
+        if (typeof window.__GITHUB_DB_CONFIG__ === 'object' && window.__GITHUB_DB_CONFIG__?.owner && window.__GITHUB_DB_CONFIG__?.repo) {
+          return window.__GITHUB_DB_CONFIG__;
+        }
+        const raw = localStorage.getItem(STORAGE_KEY_GH);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch {
+        return null;
+      }
+    }
+
+    function saveGithubConfig(cfg) {
+      try {
+        localStorage.setItem(STORAGE_KEY_GH, JSON.stringify(cfg));
+      } catch (err) {
+        console.warn('Could not persist GitHub config:', err);
+      }
+    }
+
+    function clearSavedGithubConfig() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_GH);
+      } catch {
+        // ignore
+      }
+    }
+
+    function updateGithubModalStatusBox() {
+      const box = $('gh-modal-status-box');
+      if (!box) return;
+      if (state.dbProvider === 'github' && state.ghConfig) {
+        const modeTxt = state.ghConfig.token ? '讀寫模式' : '只讀模式（未輸入 Token）';
+        if (state.ghError) {
+          box.className = 'rounded-2xl p-3 text-xs font-semibold border border-rose-200 bg-rose-50 text-rose-800';
+          box.textContent = `連線異常：${state.ghError}`;
+        } else {
+          box.className = 'rounded-2xl p-3 text-xs font-semibold border border-emerald-200 bg-emerald-50 text-emerald-800';
+          box.textContent = `已連線至 ${state.ghConfig.owner}/${state.ghConfig.repo}（${state.ghConfig.branch}・${modeTxt}）${state.ghLastSyncAt ? `｜最後同步 ${formatTime(state.ghLastSyncAt)}` : ''}`;
+        }
+      } else if (state.dbProvider === 'firebase' && state.firebaseReady) {
+        box.className = 'rounded-2xl p-3 text-xs font-semibold border border-sky-200 bg-sky-50 text-sky-800';
+        box.textContent = '目前使用內建 Firebase 雲端即時資料庫。';
+      } else {
+        box.className = 'rounded-2xl p-3 text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600';
+        box.textContent = '目前為單機模式，資料僅儲存在此瀏覽器。';
+      }
+    }
+
+    function openGithubModal() {
+      const modal = $('github-modal');
+      if (!modal) return;
+      const cfg = state.ghConfig || loadSavedGithubConfig() || {};
+      if ($('gh-owner')) $('gh-owner').value = cfg.owner || '';
+      if ($('gh-repo')) $('gh-repo').value = cfg.repo || '';
+      if ($('gh-branch')) $('gh-branch').value = cfg.branch || 'main';
+      if ($('gh-path')) $('gh-path').value = cfg.basePath || 'data/cityhunt';
+      if ($('gh-token')) $('gh-token').value = cfg.token || '';
+      updateGithubModalStatusBox();
+      modal.classList.remove('hidden');
+    }
+
+    function closeGithubModal() {
+      const modal = $('github-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function stopGithubPolling() {
+      if (state.ghPollId) {
+        clearInterval(state.ghPollId);
+        state.ghPollId = null;
+      }
+    }
+
+    function startGithubPolling() {
+      stopGithubPolling();
+      state.ghPollId = setInterval(() => {
+        if (!document.hidden && state.dbProvider === 'github') {
+          ghSyncAll(true);
+        }
+      }, GH_POLL_INTERVAL_MS);
+    }
+
+    async function ghWriteJson(subDir, fileName, payload, message, mergeFn = null, attempt = 0) {
+      if (state.dbProvider !== 'github' || !state.ghConfig?.token) return false;
+      const fullPath = `${getGhBasePath()}/${subDir}/${fileName}.json`;
+      let sha = state.ghShaCache[fullPath] || undefined;
+
+      if (!sha) {
+        const probe = await ghApiFetch(fullPath);
+        if (probe.ok) {
+          const info = await probe.json();
+          sha = info.sha;
+          state.ghShaCache[fullPath] = sha;
+        }
+      }
+
+      const body = {
+        message: message || `Update ${fullPath}`,
+        content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+        branch: state.ghConfig.branch || 'main'
+      };
+      if (sha) body.sha = sha;
+
+      const res = await ghApiFetch(fullPath, { method: 'PUT', body: JSON.stringify(body) });
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.content?.sha) state.ghShaCache[fullPath] = data.content.sha;
+        state.ghError = '';
+        state.ghLastSyncAt = new Date().toISOString();
+        updateHeaderSyncPill();
+        return true;
+      }
+
+      if ((res.status === 409 || res.status === 422) && attempt < 2) {
+        const latestRes = await ghApiFetch(fullPath);
+        if (latestRes.ok) {
+          const latestJson = await latestRes.json();
+          state.ghShaCache[fullPath] = latestJson.sha;
+          let nextPayload = payload;
+          if (mergeFn && latestJson.content) {
+            try {
+              const remoteObj = JSON.parse(base64ToUtf8(latestJson.content));
+              nextPayload = mergeFn(remoteObj, payload);
+            } catch {
+              nextPayload = payload;
+            }
+          }
+          return ghWriteJson(subDir, fileName, nextPayload, message, mergeFn, attempt + 1);
+        }
+      }
+
+      const errText = await res.text().catch(() => '');
+      throw new Error(`GitHub 寫入失敗 (${res.status}) ${errText.slice(0, 80)}`);
+    }
+
+    async function ghDeleteJson(subDir, fileName, message) {
+      if (state.dbProvider !== 'github' || !state.ghConfig?.token) return false;
+      const fullPath = `${getGhBasePath()}/${subDir}/${fileName}.json`;
+      let sha = state.ghShaCache[fullPath];
+      if (!sha) {
+        const probe = await ghApiFetch(fullPath);
+        if (probe.status === 404) return true;
+        if (probe.ok) {
+          const info = await probe.json();
+          sha = info.sha;
+        }
+      }
+      if (!sha) return true;
+      const res = await ghApiFetch(fullPath, {
+        method: 'DELETE',
+        body: JSON.stringify({
+          message: message || `Delete ${fullPath}`,
+          sha,
+          branch: state.ghConfig.branch || 'main'
+        })
+      });
+      if (res.ok || res.status === 404) {
+        delete state.ghShaCache[fullPath];
+        state.ghLastSyncAt = new Date().toISOString();
+        updateHeaderSyncPill();
+        return true;
+      }
+      throw new Error(`GitHub 刪除失敗 (${res.status})`);
+    }
+
+    async function ghSyncFolder(subDir) {
+      const dirPath = `${getGhBasePath()}/${subDir}`;
+      const res = await ghApiFetch(dirPath);
+      if (res.status === 404) return { items: {}, seenKeys: new Set() };
+      if (!res.ok) throw new Error(`讀取 ${subDir} 失敗 (${res.status})`);
+      const list = await res.json();
+      if (!Array.isArray(list)) return { items: {}, seenKeys: new Set() };
+
+      const items = {};
+      const seenKeys = new Set();
+      for (const entry of list) {
+        if (entry.type !== 'file' || !entry.name.endsWith('.json')) continue;
+        const key = entry.name.slice(0, -5);
+        seenKeys.add(key);
+        const fullPath = `${dirPath}/${entry.name}`;
+        // Skip re-downloading unchanged files using GitHub blob SHA cache
+        if (state.ghShaCache[fullPath] && state.ghShaCache[fullPath] === entry.sha) continue;
+        const fileRes = await ghApiFetch(fullPath);
+        if (!fileRes.ok) continue;
+        const fileJson = await fileRes.json();
+        if (fileJson?.content) {
+          try {
+            items[key] = JSON.parse(base64ToUtf8(fileJson.content));
+            state.ghShaCache[fullPath] = fileJson.sha || entry.sha;
+          } catch (err) {
+            console.warn(`Invalid JSON in ${fullPath}:`, err);
+          }
+        }
+      }
+      return { items, seenKeys };
+    }
+
+    function refreshActiveViewAfterSync() {
+      const activeTag = document.activeElement?.tagName;
+      const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+      if (state.mode === 'entry') {
+        renderEntryGroups();
+      } else if (state.mode === 'player') {
+        updatePlayerHeaderStats();
+        if (!isTyping && !state.uploadingStation) {
+          if (state.mainView === 'map') renderPlayerMap();
+          else if (state.mainView === 'checkpoint') renderCheckpointView();
+        }
+      } else if (state.mode === 'host') {
+        if (!isTyping) renderHostContent();
+      }
+    }
+
+    async function ghSyncAll(silent = false) {
+      if (state.dbProvider !== 'github' || !state.ghConfig || state.ghSyncing) return;
+      state.ghSyncing = true;
+      updateHeaderSyncPill();
+
+      try {
+        const [playersRes, groupsRes, photosRes] = await Promise.all([
+          ghSyncFolder('players'),
+          ghSyncFolder('groups'),
+          ghSyncFolder('photos')
+        ]);
+
+        let changed = false;
+
+        Object.entries(playersRes.items).forEach(([k, v]) => {
+          const norm = normalizePlayerDoc(v);
+          if (!norm) return;
+          state.allPlayers[k] = norm;
+          if (state.player && state.player.userId === norm.userId) {
+            const remoteTime = Date.parse(norm.updatedAt || '') || 0;
+            const localTime = Date.parse(state.player.updatedAt || '') || 0;
+            if (remoteTime > localTime) state.player = norm;
+          }
+          changed = true;
+        });
+
+        Object.entries(groupsRes.items).forEach(([gid, v]) => {
+          if (!GROUPS.some(g => g.id === gid)) return;
+          state.groups[gid] = normalizeGroupDoc(gid, v);
+          changed = true;
+        });
+
+        Object.entries(photosRes.items).forEach(([key, v]) => {
+          if (v && v.dataUrl) {
+            state.photos[key] = v;
+            changed = true;
+          }
+        });
+
+        // Remove photos deleted remotely
+        Object.keys(state.photos).forEach(k => {
+          if (!photosRes.seenKeys.has(k) && photosRes.seenKeys.size >= 0 && state.ghShaCache[`${getGhBasePath()}/photos/${k}.json`]) {
+            delete state.photos[k];
+            delete state.ghShaCache[`${getGhBasePath()}/photos/${k}.json`];
+            changed = true;
+          }
+        });
+
+        state.ghError = '';
+        state.ghLastSyncAt = new Date().toISOString();
+        saveLocalCache();
+        if (changed) refreshActiveViewAfterSync();
+        if (!silent) showToast('GitHub 資料已同步', 'success');
+      } catch (err) {
+        console.error('GitHub sync error:', err);
+        state.ghError = err.message || '同步失敗';
+        if (!silent) showToast(`同步失敗：${state.ghError}`, 'error');
+      } finally {
+        state.ghSyncing = false;
+        updateHeaderSyncPill();
+      }
+    }
+
+    async function connectGithubDatabase(cfg, remember = true) {
+      const cleanCfg = {
+        owner: String(cfg.owner || '').trim(),
+        repo: String(cfg.repo || '').trim(),
+        branch: String(cfg.branch || 'main').trim() || 'main',
+        basePath: String(cfg.basePath || 'data/cityhunt').trim().replace(/^\/+|\/+$/g, '') || 'data/cityhunt',
+        token: String(cfg.token || '').trim()
+      };
+      if (!cleanCfg.owner || !cleanCfg.repo) throw new Error('請填寫 Owner 與 Repo 名稱');
+
+      // Validate repository exists & is reachable
+      const checkRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(cleanCfg.owner)}/${encodeURIComponent(cleanCfg.repo)}`, {
+        headers: ghHeaders(cleanCfg, false)
+      });
+      if (!checkRes.ok) {
+        throw new Error(checkRes.status === 404 ? '找不到該 Repo 或無權限存取' : `無法連接 Repo (${checkRes.status})`);
+      }
+
+      state.ghConfig = cleanCfg;
+      state.ghShaCache = {};
+      state.ghError = '';
+      state.dbProvider = 'github';
+      if (remember) saveGithubConfig(cleanCfg);
+
+      await ghSyncAll(true);
+      startGithubPolling();
+      updateHeaderSyncPill();
+    }
+
+    async function handleGithubConfigSubmit(event) {
+      event.preventDefault();
+      const btn = $('gh-save-btn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '連線中…';
+      }
+      try {
+        const cfg = {
+          owner: $('gh-owner')?.value || '',
+          repo: $('gh-repo')?.value || '',
+          branch: $('gh-branch')?.value || 'main',
+          basePath: $('gh-path')?.value || 'data/cityhunt',
+          token: $('gh-token')?.value || ''
+        };
+        const remember = Boolean($('gh-remember')?.checked);
+        await connectGithubDatabase(cfg, remember);
+        if (!remember) clearSavedGithubConfig();
+        showToast('GitHub 資料庫已連線', 'success');
+        updateGithubModalStatusBox();
+        refreshActiveViewAfterSync();
+      } catch (err) {
+        state.ghError = err.message || '連線失敗';
+        updateGithubModalStatusBox();
+        showToast(state.ghError, 'error');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '連線並即時同步';
+        }
+      }
+    }
+
+    async function pushAllLocalToGithub() {
+      if (state.dbProvider !== 'github' || !state.ghConfig?.token) {
+        showToast('請先連線並填寫具備寫入權限的 Token', 'warn');
+        return;
+      }
+      try {
+        // Write sequentially to avoid branch HEAD race conditions on GitHub API
+        const players = Object.values(state.allPlayers || {});
+        for (const p of players) {
+          await ghWriteJson('players', p.userId, p, `Sync player ${p.name}`);
+        }
+        for (const g of GROUPS) {
+          const gDoc = getGroupDoc(g.id);
+          await ghWriteJson('groups', g.id, gDoc, `Sync group ${g.name}`);
+        }
+        const photos = Object.entries(state.photos || {});
+        for (const [key, ph] of photos) {
+          await ghWriteJson('photos', key, ph, `Sync photo ${key}`);
+        }
+        showToast('已推送全部本機資料至 GitHub', 'success');
+      } catch (err) {
+        console.error('Push all error:', err);
+        showToast(`推送失敗：${err.message}`, 'error');
+      }
+    }
+
+    function disconnectGithubDb() {
+      stopGithubPolling();
+      clearSavedGithubConfig();
+      state.ghConfig = null;
+      state.ghShaCache = {};
+      state.ghError = '';
+      state.ghLastSyncAt = '';
+      state.dbProvider = state.firebaseReady ? 'firebase' : 'local';
+      updateHeaderSyncPill();
+      showToast('已中斷 GitHub 資料庫連線', 'info');
+      refreshActiveViewAfterSync();
+    }
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        if (!cfg || !cfg.apiKey) return;
+
+        firebaseAppId = (typeof __app_id !== 'undefined' && __app_id) ? String(__app_id) : 'saikung-city-hunt';
+        const fbApp = initializeApp(cfg);
+        const auth = getAuth(fbApp);
+        firebaseDb = getFirestore(fbApp);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        if (auth.currentUser?.uid) state.currentUserId = auth.currentUser.uid;
+        state.firebaseReady = true;
+        if (state.dbProvider !== 'github') state.dbProvider = 'firebase';
+
+        firebaseUnsubs.forEach(fn => { try { fn(); } catch { /* ignore */ } });
+        firebaseUnsubs = [];
+
+        const base = `/artifacts/${firebaseAppId}/public/data`;
+        firebaseUnsubs.push(onSnapshot(collection(firebaseDb, `${base}/players`), snap => {
+          snap.forEach(d => {
+            const norm = normalizePlayerDoc(d.data());
+            if (norm) state.allPlayers[norm.userId] = norm;
+          });
+          saveLocalCache();
+          refreshActiveViewAfterSync();
+        }, err => console.warn('Players snapshot error:', err)));
+
+        firebaseUnsubs.push(onSnapshot(collection(firebaseDb, `${base}/groups`), snap => {
+          snap.forEach(d => {
+            if (GROUPS.some(g => g.id === d.id)) state.groups[d.id] = normalizeGroupDoc(d.id, d.data());
+          });
+          saveLocalCache();
+          refreshActiveViewAfterSync();
+        }, err => console.warn('Groups snapshot error:', err)));
+
+        firebaseUnsubs.push(onSnapshot(collection(firebaseDb, `${base}/photos`), snap => {
+          const next = {};
+          snap.forEach(d => { next[d.id] = d.data(); });
+          state.photos = next;
+          saveLocalCache();
+          refreshActiveViewAfterSync();
+        }, err => console.warn('Photos snapshot error:', err)));
+      } catch (err) {
+        console.warn('Firebase init skipped (using local/GitHub mode):', err);
+      }
+    }
+
+    async function persistPlayer(playerDoc) {
+      const norm = normalizePlayerDoc({ ...playerDoc, updatedAt: new Date().toISOString() });
+      if (!norm) return;
+      state.allPlayers[norm.userId] = norm;
+      if (state.player && state.player.userId === norm.userId) state.player = norm;
+      saveLocalCache();
+
+      if (state.dbProvider === 'github' && state.ghConfig?.token) {
+        try {
+          await ghWriteJson('players', norm.userId, norm, `Update player ${norm.name}`);
+        } catch (err) {
+          state.ghError = err.message;
+          updateHeaderSyncPill();
+          showToast('GitHub 儲存失敗，已暫存本機', 'warn');
+        }
+      } else if (state.firebaseReady && firebaseDb) {
+        try {
+          await setDoc(doc(firebaseDb, `/artifacts/${firebaseAppId}/public/data/players`, norm.userId), norm);
+        } catch (err) {
+          console.warn('Firebase player write error:', err);
+        }
+      }
+    }
+
+    async function persistGroup(groupDoc) {
+      const norm = normalizeGroupDoc(groupDoc.groupId, { ...groupDoc, updatedAt: new Date().toISOString() });
+      state.groups[norm.groupId] = norm;
+      saveLocalCache();
+
+      if (state.dbProvider === 'github' && state.ghConfig?.token) {
+        try {
+          await ghWriteJson(
+            'groups',
+            norm.groupId,
+            norm,
+            `Update group ${norm.groupId}`,
+            (remote, local) => normalizeGroupDoc(norm.groupId, {
+              ...remote,
+              ...local,
+              unlocked: { ...(remote?.unlocked || {}), ...(local.unlocked || {}) },
+              skipped: { ...(remote?.skipped || {}), ...(local.skipped || {}) }
+            })
+          );
+        } catch (err) {
+          state.ghError = err.message;
+          updateHeaderSyncPill();
+          showToast('組別進度同步失敗，已暫存本機', 'warn');
+        }
+      } else if (state.firebaseReady && firebaseDb) {
+        try {
+          await setDoc(doc(firebaseDb, `/artifacts/${firebaseAppId}/public/data/groups`, norm.groupId), norm);
+        } catch (err) {
+          console.warn('Firebase group write error:', err);
+        }
+      }
+    }
+
+    async function persistPhoto(photoDoc) {
+      const key = `${photoDoc.groupId}_${photoDoc.stationId}`;
+      state.photos[key] = photoDoc;
+      saveLocalCache();
+
+      if (state.dbProvider === 'github' && state.ghConfig?.token) {
+        try {
+          await ghWriteJson('photos', key, photoDoc, `Upload photo ${key}`);
+        } catch (err) {
+          state.ghError = err.message;
+          updateHeaderSyncPill();
+          showToast('相片同步至 GitHub 失敗，已暫存本機', 'warn');
+        }
+      } else if (state.firebaseReady && firebaseDb) {
+        try {
+          await setDoc(doc(firebaseDb, `/artifacts/${firebaseAppId}/public/data/photos`, key), photoDoc);
+        } catch (err) {
+          console.warn('Firebase photo write error:', err);
+        }
+      }
+    }
+
+    async function deletePhotoRemote(groupId, stationId) {
+      const key = `${groupId}_${stationId}`;
+      delete state.photos[key];
+      saveLocalCache();
+
+      if (state.dbProvider === 'github' && state.ghConfig?.token) {
+        try {
+          await ghDeleteJson('photos', key, `Delete photo ${key}`);
+        } catch (err) {
+          state.ghError = err.message;
+          updateHeaderSyncPill();
+          showToast('GitHub 移除相片失敗', 'warn');
+        }
+      } else if (state.firebaseReady && firebaseDb) {
+        try {
+          await deleteDoc(doc(firebaseDb, `/artifacts/${firebaseAppId}/public/data/photos`, key));
+        } catch (err) {
+          console.warn('Firebase photo delete error:', err);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. CALCULATIONS ENGINE (累計已使用金額 + 生命數值)
+    // =========================================================================
+
+    function getHousingCalculation(housingAns) {
+      const h = housingAns || {};
+      const district = HK_DISTRICTS.find(d => d.id === h.districtId) || HK_DISTRICTS.find(d => d.id === 'sk');
+      const flatType = FLAT_TYPES.find(f => f.id === h.flatTypeId) || FLAT_TYPES[2];
+      const area = parseNum(h.area, flatType.defaultArea, 100, 3000);
+      const totalPrice = Math.round(district.psf * area);
+      const health = district.health + flatType.health;
+      const happiness = district.hap + flatType.hap;
+      const faith = district.faith + flatType.faith;
+      return { district, flatType, area, totalPrice, health, happiness, faith };
+    }
+
+    function computeStatsFromAnswers(answers) {
+      const a = answers || {};
+      let health = BASE_STAT;
+      let happiness = BASE_STAT;
+      let faith = BASE_STAT;
+      let totalSpent = 0;
+      const breakdown = [];
+
+      // 1. 衣 (clothes)
+      if (a.clothes && a.clothes.completed) {
+        const c = a.clothes;
+        const sum =
+          parseNum(c.top, 0, 0) +
+          parseNum(c.bottom, 0, 0) +
+          parseNum(c.outer, 0, 0) +
+          parseNum(c.shoes, 0, 0) +
+          parseNum(c.bag, 0, 0);
+        const eco = Boolean(c.ecoFriendly);
+        const dH = eco ? 4 : 0;
+        const dHap = sum > 3000 ? 6 : 4;
+        const dF = eco ? 6 : 1;
+        totalSpent += sum;
+        health += dH;
+        happiness += dHap;
+        faith += dF;
+        breakdown.push({
+          id: 'clothes',
+          label: '衣',
+          amountText: `$${formatNum(sum)}`,
+          health: dH,
+          happiness: dHap,
+          faith: dF,
+          detail: `衣物總值 $${formatNum(sum)}${eco ? '（含環保/二手）' : ''}`
+        });
+      }
+
+      // 2. 食 (food)
+      if (a.food && a.food.completed) {
+        const f = a.food;
+        const amt = parseNum(f.amount, 0, 0);
+        const cat = FOOD_CATEGORIES.find(c => c.id === f.category) || FOOD_CATEGORIES[1];
+        totalSpent += amt;
+        health += cat.health;
+        happiness += cat.happiness;
+        faith += cat.faith;
+        breakdown.push({
+          id: 'food',
+          label: '食',
+          amountText: `$${formatNum(amt)}`,
+          health: cat.health,
+          happiness: cat.happiness,
+          faith: cat.faith,
+          detail: `${f.shop ? f.shop + '・' : ''}${cat.label}`
+        });
+      }
+
+      // 3. 住 (housing)
+      if (a.housing && a.housing.completed) {
+        const calc = getHousingCalculation(a.housing);
+        totalSpent += calc.totalPrice;
+        health += calc.health;
+        happiness += calc.happiness;
+        faith += calc.faith;
+        breakdown.push({
+          id: 'housing',
+          label: '住',
+          amountText: `$${formatNum(calc.totalPrice)}`,
+          health: calc.health,
+          happiness: calc.happiness,
+          faith: calc.faith,
+          detail: `${calc.district.name}・${calc.flatType.label}・${formatNum(calc.area)}呎`
+        });
+      }
+
+      // 4. 行 (transport)
+      if (a.transport && a.transport.completed) {
+        const picks = a.transport.picks || {};
+        let tCost = 0, dH = 0, dHap = 0, dF = 0, pickedCount = 0;
+        TRANSPORT_SCENARIOS.forEach(sc => {
+          const opt = sc.options.find(o => o.id === picks[sc.id]);
+          if (opt) {
+            tCost += opt.cost;
+            dH += opt.health;
+            dHap += opt.happiness;
+            dF += opt.faith;
+            pickedCount++;
+          }
+        });
+        totalSpent += tCost;
+        health += dH;
+        happiness += dHap;
+        faith += dF;
+        breakdown.push({
+          id: 'transport',
+          label: '行',
+          amountText: `$${formatNum(tCost)}`,
+          health: dH,
+          happiness: dHap,
+          faith: dF,
+          detail: `${pickedCount}/${TRANSPORT_SCENARIOS.length} 日常出行情境`
+        });
+      }
+
+      // 5. 健康 (health)
+      if (a.health && a.health.completed) {
+        const dH = 15, dHap = 8, dF = 4;
+        health += dH;
+        happiness += dHap;
+        faith += dF;
+        const dur = a.health.durationMs ? `（${formatDuration(a.health.durationMs)}）` : '';
+        breakdown.push({
+          id: 'health',
+          label: '健康',
+          amountText: '800m',
+          health: dH,
+          happiness: dHap,
+          faith: dF,
+          detail: `完成 800m 步行${dur}`
+        });
+      }
+
+      // 6. 家庭 (family)
+      if (a.family && a.family.completed) {
+        const hrs = parseNum(a.family.hours, 0, 0, 168);
+        const dH = hrs >= 7 ? 5 : 2;
+        const dHap = Math.min(18, Math.round(hrs * 1.2));
+        const dF = Math.min(10, Math.round(hrs * 0.6));
+        health += dH;
+        happiness += dHap;
+        faith += dF;
+        breakdown.push({
+          id: 'family',
+          label: '家庭',
+          amountText: `${hrs} 小時`,
+          health: dH,
+          happiness: dHap,
+          faith: dF,
+          detail: `每週陪家人 ${hrs} 小時`
+        });
+      }
+
+      // 7. 信仰 (faith)
+      if (a.faith && a.faith.completed) {
+        const cnt = parseNum(a.faith.count, 0, 0, 100);
+        const dH = cnt >= 5 ? 4 : 1;
+        const dHap = Math.min(12, cnt * 2);
+        const dF = Math.min(25, 3 + cnt * 3);
+        health += dH;
+        happiness += dHap;
+        faith += dF;
+        breakdown.push({
+          id: 'faith',
+          label: '信仰',
+          amountText: `${cnt} 次`,
+          health: dH,
+          happiness: dHap,
+          faith: dF,
+          detail: `每週靈修 ${cnt} 次`
+        });
+      }
+
+      return {
+        health: clampStat(health),
+        happiness: clampStat(happiness),
+        faith: clampStat(faith),
+        totalSpent: Math.round(totalSpent),
+        rawHealth: health,
+        rawHappiness: happiness,
+        rawFaith: faith,
+        breakdown
+      };
+    }
+
+    function countCompletedByPlayer(playerDoc) {
+      if (!playerDoc || !playerDoc.answers) return 0;
+      return CHECKPOINTS.filter(c => playerDoc.answers[c.id] && playerDoc.answers[c.id].completed).length;
+    }
+
+    // =========================================================================
+    // 6. ENTRY VIEW (主頁輸入名字、揀選組別、唯一組長、主持人登入)
+    // =========================================================================
+
+    function renderEntryView() {
+      const app = $('app');
+      if (!app) return;
+
+      app.innerHTML = `
+        <div class="min-h-dvh w-full flex flex-col items-center justify-center pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] pl-[max(0.875rem,env(safe-area-inset-left))] pr-[max(0.875rem,env(safe-area-inset-right))] sm:p-6">
+          <div class="w-full max-w-lg animate-in space-y-4 sm:space-y-5">
+            <!-- Hero Header -->
+            <div class="text-center space-y-2 sm:space-y-2.5 pt-1">
+              <div class="flex items-center justify-center gap-2 flex-wrap">
+                <button type="button" onclick="openGithubModal()" class="inline-flex items-center gap-2 min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white border border-ocean-200 shadow-sm text-xs font-bold text-ocean-800 transition">
+                  <span>🧭</span>
+                  <span>西貢 City Hunt</span>
+                  <span id="db-status-dot" class="w-2 h-2 rounded-full ${getDbStatusDotClass()}"></span>
+                  <span id="db-status-text" class="text-[11px] font-semibold text-slate-600">${getDbStatusText()}</span>
+                </button>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">生命價值探索之旅</h1>
+              <p class="text-xs sm:text-sm text-slate-600">健康・開心・信仰</p>
+            </div>
+
+            <!-- Player Join Card -->
+            <form onsubmit="handleJoinGame(event)" class="bg-white/95 backdrop-blur rounded-3xl shadow-xl shadow-slate-900/5 border border-white p-4 sm:p-7 space-y-4 sm:space-y-5">
+              <!-- Name Input -->
+              <div class="space-y-1.5">
+                <label for="entry-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wide">你的名字</label>
+                <input
+                  id="entry-name"
+                  type="text"
+                  maxlength="24"
+                  required
+                  value="${escapeHtml(state.entryName)}"
+                  oninput="state.entryName = this.value"
+                  placeholder="輸入你的名字或暱稱"
+                  class="w-full min-h-[46px] px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-ocean-600 focus:ring-2 focus:ring-ocean-100 outline-none text-base sm:text-sm font-semibold transition"
+                />
+              </div>
+
+              <!-- Group Selection Grid (1-col on ultra-narrow cover screens, 2-col on phones, 3-col on tablet+) -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold text-slate-700 uppercase tracking-wide">揀選組別</span>
+                  <span class="text-[11px] text-slate-500 font-medium">每組只限一位組長</span>
+                </div>
+                <div id="entry-groups-grid" class="grid grid-cols-1 min-[340px]:grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5"></div>
+              </div>
+
+              <!-- Single Leader Checkbox -->
+              <label id="leader-toggle-wrap" class="flex items-center gap-3 min-h-[54px] p-3 sm:p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 cursor-pointer transition hover:border-ocean-300">
+                <input
+                  id="entry-is-leader"
+                  type="checkbox"
+                  ${state.entryIsLeader ? 'checked' : ''}
+                  onchange="handleLeaderToggle()"
+                  class="w-5 h-5 rounded accent-teal-600 shrink-0"
+                />
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-bold text-slate-800">我係本組組長</p>
+                  <p id="leader-status-note" class="text-[11px] text-slate-500 leading-snug"></p>
+                </div>
+              </label>
+
+              <button
+                type="submit"
+                class="w-full min-h-[48px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-ocean-600 to-teal-600 hover:from-ocean-700 hover:to-teal-700 text-white font-black text-sm shadow-lg shadow-ocean-600/25 active:scale-[0.99] transition"
+              >
+                開始探索
+              </button>
+            </form>
+
+            <!-- Host Login Directly on Entry Page (no hints anywhere) -->
+            <form onsubmit="handleHostLogin(event)" class="bg-white/80 backdrop-blur rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-700">主持人後台</span>
+                <button type="button" onclick="openGithubModal()" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 transition">🗄️ GitHub 資料庫</button>
+              </div>
+              <div class="flex flex-col min-[340px]:flex-row items-stretch min-[340px]:items-center gap-2.5">
+                <input
+                  id="host-password-input"
+                  type="password"
+                  autocomplete="off"
+                  value="${escapeHtml(state.hostPasswordDraft)}"
+                  oninput="state.hostPasswordDraft = this.value"
+                  placeholder="輸入密碼"
+                  class="flex-1 min-w-0 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-slate-700 focus:ring-2 focus:ring-slate-200 outline-none text-base sm:text-sm font-semibold transition"
+                />
+                <button
+                  type="submit"
+                  class="shrink-0 min-h-[44px] px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition"
+                >
+                  登入
+                </button>
+              </div>
+              <p id="host-login-error" class="text-xs font-bold text-rose-600 ${state.hostLoginError ? '' : 'hidden'}">${escapeHtml(state.hostLoginError)}</p>
+            </form>
+          </div>
+        </div>
+      `;
+
+      renderEntryGroups();
+    }
+
+    function renderEntryGroups() {
+      const grid = $('entry-groups-grid');
+      if (!grid) return;
+
+      const playerValues = Object.values(state.allPlayers || {});
+      grid.innerHTML = GROUPS.map(g => {
+        const isSelected = state.selectedEntryGroup === g.id;
+        const count = playerValues.filter(p => p && p.groupId === g.id).length;
+        const leader = getGroupLeader(g.id);
+        return `
+          <button
+            type="button"
+            onclick="selectEntryGroup('${g.id}')"
+            class="p-2.5 sm:p-3 rounded-2xl border-2 text-left transition flex items-center gap-2 min-h-[54px] ${isSelected ? 'border-ocean-600 bg-ocean-50 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}"
+          >
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-white text-xs font-black shrink-0" style="background:${g.color}">${g.short}</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold text-slate-900 truncate">${g.name}</p>
+              <p class="text-[10px] text-slate-500 truncate">${count} 人${leader ? '・已有組長' : '・待選組長'}</p>
+            </div>
+            ${isSelected ? `<span class="w-5 h-5 rounded-full bg-ocean-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">✓</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      updateLeaderCheckboxUI();
+    }
+
+    function updateLeaderCheckboxUI() {
+      const checkbox = $('entry-is-leader');
+      const wrap = $('leader-toggle-wrap');
+      const note = $('leader-status-note');
+      if (!checkbox || !wrap || !note) return;
+
+      const leader = getGroupLeader(state.selectedEntryGroup);
+      const takenByOther = Boolean(leader && leader.userId !== state.currentUserId);
+
+      if (takenByOther) {
+        state.entryIsLeader = false;
+        checkbox.checked = false;
+        checkbox.disabled = true;
+        wrap.classList.add('opacity-60', 'cursor-not-allowed');
+        wrap.classList.remove('cursor-pointer', 'hover:border-ocean-300');
+        note.textContent = `現任組長：${leader.name}（每組只限一位）`;
+        note.className = 'text-[11px] font-semibold text-amber-700 leading-snug';
+      } else {
+        checkbox.disabled = false;
+        checkbox.checked = Boolean(state.entryIsLeader);
+        wrap.classList.remove('opacity-60', 'cursor-not-allowed');
+        wrap.classList.add('cursor-pointer', 'hover:border-ocean-300');
+        note.textContent = leader && leader.userId === state.currentUserId
+          ? '你現為本組組長'
+          : '到達站點後負責解鎖';
+        note.className = 'text-[11px] text-slate-500 leading-snug';
+      }
+    }
+
+    function selectEntryGroup(groupId) {
+      if (!GROUPS.some(g => g.id === groupId)) return;
+      state.selectedEntryGroup = groupId;
+      renderEntryGroups();
+    }
+
+    function handleLeaderToggle() {
+      const checkbox = $('entry-is-leader');
+      if (!checkbox) return;
+      const leader = getGroupLeader(state.selectedEntryGroup);
+      if (leader && leader.userId !== state.currentUserId) {
+        checkbox.checked = false;
+        state.entryIsLeader = false;
+        showToast(`${getGroupMeta(state.selectedEntryGroup).name} 已有組長：${leader.name}`, 'warn');
+        return;
+      }
+      state.entryIsLeader = checkbox.checked;
+    }
+
+    async function handleJoinGame(event) {
+      event.preventDefault();
+      const name = String(state.entryName || '').trim();
+      if (!name) {
+        showToast('請先輸入你的名字', 'warn');
+        return;
+      }
+      const groupId = state.selectedEntryGroup;
+      if (!GROUPS.some(g => g.id === groupId)) {
+        showToast('請揀選組別', 'warn');
+        return;
+      }
+
+      // Strictly re-verify single leader rule before joining
+      const currentLeader = getGroupLeader(groupId);
+      let isLeader = Boolean(state.entryIsLeader);
+      if (isLeader && currentLeader && currentLeader.userId !== state.currentUserId) {
+        isLeader = false;
+        showToast(`${getGroupMeta(groupId).name} 已有組長（${currentLeader.name}），已自動設為隊員`, 'warn');
+      }
+
+      const existing = state.allPlayers[state.currentUserId];
+      const playerDoc = {
+        userId: state.currentUserId,
+        name,
+        groupId,
+        isLeader,
+        answers: existing && existing.answers ? existing.answers : createEmptyAnswers(),
+        reflection: existing && existing.reflection ? existing.reflection : createEmptyReflection(),
+        joinedAt: existing && existing.joinedAt ? existing.joinedAt : new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      state.player = playerDoc;
+      await persistPlayer(playerDoc);
+
+      // Update group leader metadata cleanly
+      const groupDoc = getGroupDoc(groupId);
+      if (isLeader) {
+        groupDoc.leaderId = playerDoc.userId;
+        groupDoc.leaderName = playerDoc.name;
+        await persistGroup(groupDoc);
+      } else if (groupDoc.leaderId === playerDoc.userId) {
+        groupDoc.leaderId = '';
+        groupDoc.leaderName = '';
+        await persistGroup(groupDoc);
+      }
+
+      state.mode = 'player';
+      state.mainView = 'map';
+      renderPlayerShell();
+      showToast(`歡迎 ${name} 加入${getGroupMeta(groupId).name}`, 'success');
+    }
+
+    function handleHostLogin(event) {
+      event.preventDefault();
+      const inputVal = String(state.hostPasswordDraft || '').trim();
+      if (inputVal === HOST_SECRET) {
+        state.hostLoginError = '';
+        state.hostPasswordDraft = '';
+        state.mode = 'host';
+        state.hostTab = 'overview';
+        renderHostShell();
+        showToast('已進入主持人後台', 'success');
+      } else {
+        state.hostLoginError = '密碼不正確';
+        const errEl = $('host-login-error');
+        if (errEl) {
+          errEl.textContent = state.hostLoginError;
+          errEl.classList.remove('hidden');
+        }
+        const pwInput = $('host-password-input');
+        if (pwInput) pwInput.select();
+      }
+    }
+
+    function logoutToEntry() {
+      stopHealthTimer();
+      state.mode = 'entry';
+      if (state.player) {
+        state.entryName = state.player.name || '';
+        state.selectedEntryGroup = state.player.groupId || 'g1';
+        state.entryIsLeader = Boolean(state.player.isLeader);
+      }
+      renderEntryView();
+    }
+
+    // =========================================================================
+    // 7. PLAYER SHELL & LIVE HEADER
+    // =========================================================================
+
+    function renderPlayerShell() {
+      const app = $('app');
+      if (!app || !state.player) return;
+
+      const gMeta = getGroupMeta(state.player.groupId);
+      app.innerHTML = `
+        <div class="min-h-dvh w-full flex flex-col">
+          <!-- Sticky Top Header with Live Stats (safe-area aware & collapses on short landscape phones) -->
+          <header class="player-header sticky top-0 z-30 pt-safe bg-white/92 backdrop-blur-md border-b border-slate-200/80">
+            <div class="max-w-3xl mx-auto px-safe sm:px-5 py-2 sm:py-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                  <span class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-xs font-black shrink-0 shadow-sm" style="background:${gMeta.color}">${gMeta.short}</span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="text-sm font-black text-slate-900 truncate">${escapeHtml(state.player.name)}</span>
+                      <span id="hdr-role-badge" class="shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-bold ${state.player.isLeader ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">${state.player.isLeader ? '組長' : '隊員'}</span>
+                    </div>
+                    <p class="text-[11px] font-semibold text-slate-500 truncate flex items-center gap-1">
+                      <span class="shrink-0">${gMeta.name}・</span>
+                      <button type="button" onclick="openGithubModal()" class="inline-flex items-center gap-1 hover:underline truncate">
+                        <span id="db-status-dot" class="w-1.5 h-1.5 rounded-full shrink-0 ${getDbStatusDotClass()}"></span>
+                        <span id="db-status-text" class="truncate">${getDbStatusText()}</span>
+                      </button>
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${state.dbProvider === 'github' ? `<button type="button" onclick="ghSyncAll(false)" title="立即同步" class="min-w-[38px] min-h-[38px] px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-600 transition">🔄</button>` : ''}
+                  <button type="button" onclick="logoutToEntry()" class="min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-600 transition">切換</button>
+                </div>
+              </div>
+              <!-- Live Stats Strip: 已使用金額 + 健康 / 開心 / 信仰 -->
+              <div id="player-stats-strip" class="space-y-1.5"></div>
+            </div>
+          </header>
+
+          <!-- Main Dynamic Content (extra bottom padding clears home indicator + nav bar) -->
+          <main id="player-main" class="flex-1 w-full max-w-3xl mx-auto px-safe sm:px-5 pt-3.5 sm:pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))]"></main>
+
+          <!-- Bottom Mobile Navigation Bar -->
+          <nav class="player-bottom-nav fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 pb-safe">
+            <div class="max-w-3xl mx-auto px-safe pt-1.5 sm:pt-2 grid grid-cols-3 gap-1.5 sm:gap-2">
+              <button type="button" id="nav-map" onclick="switchMainView('map')" class="min-h-[48px] py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition"></button>
+              <button type="button" id="nav-checkpoint" onclick="switchMainView('checkpoint')" class="min-h-[48px] py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition"></button>
+              <button type="button" id="nav-reflection" onclick="switchMainView('reflection')" class="min-h-[48px] py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition"></button>
+            </div>
+          </nav>
+        </div>
+      `;
+
+      updatePlayerHeaderStats();
+      updateBottomNav();
+      renderCurrentPlayerView();
+    }
+
+    function updatePlayerHeaderStats() {
+      const strip = $('player-stats-strip');
+      if (!strip || !state.player) return;
+      const stats = computeStatsFromAnswers(state.player.answers);
+
+      strip.innerHTML = `
+        <div class="rounded-xl px-3 sm:px-3.5 py-1.5 sm:py-2 bg-gradient-to-r from-slate-900 to-slate-800 text-white flex items-center justify-between gap-2 shadow-sm">
+          <span class="text-xs font-bold text-slate-200 flex items-center gap-1.5 shrink-0"><span>💰</span><span>已使用金額</span></span>
+          <span class="text-sm sm:text-lg font-black tracking-tight tabular-nums text-amber-300 truncate">$${formatNum(stats.totalSpent)}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+          <div class="rounded-xl px-2 sm:px-3 py-1.5 bg-emerald-50/80 border border-emerald-100 flex flex-col min-[360px]:flex-row items-center min-[360px]:justify-between gap-0.5">
+            <span class="text-[10px] sm:text-[11px] font-bold text-emerald-700 leading-none">健康</span>
+            <span class="text-sm sm:text-base font-black tabular-nums text-emerald-900 leading-tight">${stats.health}</span>
+          </div>
+          <div class="rounded-xl px-2 sm:px-3 py-1.5 bg-amber-50/80 border border-amber-100 flex flex-col min-[360px]:flex-row items-center min-[360px]:justify-between gap-0.5">
+            <span class="text-[10px] sm:text-[11px] font-bold text-amber-700 leading-none">開心</span>
+            <span class="text-sm sm:text-base font-black tabular-nums text-amber-900 leading-tight">${stats.happiness}</span>
+          </div>
+          <div class="rounded-xl px-2 sm:px-3 py-1.5 bg-violet-50/80 border border-violet-100 flex flex-col min-[360px]:flex-row items-center min-[360px]:justify-between gap-0.5">
+            <span class="text-[10px] sm:text-[11px] font-bold text-violet-700 leading-none">信仰</span>
+            <span class="text-sm sm:text-base font-black tabular-nums text-violet-900 leading-tight">${stats.faith}</span>
+          </div>
+        </div>
+      `;
+
+      const roleBadge = $('hdr-role-badge');
+      if (roleBadge) {
+        roleBadge.textContent = state.player.isLeader ? '組長' : '隊員';
+        roleBadge.className = `shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-bold ${state.player.isLeader ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}`;
+      }
+    }
+
+    function updateBottomNav() {
+      const items = [
+        { id: 'map', icon: '🗺️', label: '站點' },
+        { id: 'checkpoint', icon: '📍', label: getCheckpointMeta(state.activeCheckpointId).label },
+        { id: 'reflection', icon: '🙏', label: '反思' }
+      ];
+      items.forEach(it => {
+        const btn = $(`nav-${it.id}`);
+        if (!btn) return;
+        const active = state.mainView === it.id;
+        btn.className = `min-h-[48px] py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-xs font-bold transition ${active ? 'bg-ocean-50 text-ocean-700' : 'text-slate-500 hover:bg-slate-50'}`;
+        btn.innerHTML = `<span class="text-base leading-none">${it.icon}</span><span class="text-[11px] truncate max-w-full px-1">${it.label}</span>`;
+      });
+    }
+
+    function switchMainView(viewName) {
+      if (state.mainView === 'checkpoint' && viewName !== 'checkpoint') {
+        pauseHealthTimerIfRunning();
+      }
+      state.mainView = viewName;
+      updateBottomNav();
+      renderCurrentPlayerView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentPlayerView() {
+      if (state.mainView === 'map') renderPlayerMap();
+      else if (state.mainView === 'checkpoint') renderCheckpointView();
+      else if (state.mainView === 'reflection') renderReflectionView();
+    }
+
+    function openCheckpoint(stationId) {
+      if (!CHECKPOINTS.some(c => c.id === stationId)) return;
+      state.activeCheckpointId = stationId;
+      state.mainView = 'checkpoint';
+      updateBottomNav();
+      renderCheckpointView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 8. CHECKPOINTS OVERVIEW (MAP) VIEW
+    // =========================================================================
+
+    function renderPlayerMap() {
+      const main = $('player-main');
+      if (!main || !state.player) return;
+
+      const groupId = state.player.groupId;
+      const gMeta = getGroupMeta(groupId);
+      const skipsUsed = getSkipCount(groupId);
+      const skipsLeft = Math.max(0, MAX_SKIPS - skipsUsed);
+      const completedCount = countCompletedByPlayer(state.player);
+      const teammates = Object.values(state.allPlayers || {}).filter(p => p && p.groupId === groupId);
+      const leader = getGroupLeader(groupId);
+
+      main.innerHTML = `
+        <div class="space-y-4 animate-in">
+          <!-- Progress Summary Card -->
+          <div class="rounded-3xl bg-white border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-3">
+            <div class="flex items-start min-[360px]:items-center justify-between gap-2 flex-wrap">
+              <div class="min-w-0">
+                <h2 class="text-base sm:text-lg font-black text-slate-900">${gMeta.name} 進度</h2>
+                <p class="text-xs text-slate-500 mt-0.5">已完成 ${completedCount}/${CHECKPOINTS.length} 站・組長：${leader ? escapeHtml(leader.name) : '未指定'}</p>
+              </div>
+              <div class="shrink-0">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${skipsLeft > 0 ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-slate-100 text-slate-500 border border-slate-200'}">
+                  ⏭️ 跳過餘額 ${skipsLeft}/${MAX_SKIPS}
+                </span>
+              </div>
+            </div>
+            <div class="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${Math.round((completedCount / CHECKPOINTS.length) * 100)}%; background:${gMeta.color}"></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${teammates.map(t => `
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold ${t.userId === state.player.userId ? 'bg-ocean-100 text-ocean-800' : 'bg-slate-100 text-slate-600'}">
+                  ${escapeHtml(t.name)}${t.isLeader ? ' ★' : ''}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 7 Checkpoints List -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${CHECKPOINTS.map((cp, idx) => {
+              const unlocked = isStationUnlocked(groupId, cp.id);
+              const skipped = isStationSkipped(groupId, cp.id);
+              const done = Boolean(state.player.answers?.[cp.id]?.completed);
+              const photo = getPhotoDoc(groupId, cp.id);
+
+              let badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-500">🔒 未到達</span>`;
+              if (done) badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-800">✅ 已完成</span>`;
+              else if (skipped) badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-100 text-amber-800">⏭️ 已跳過</span>`;
+              else if (unlocked) badgeHtml = `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-ocean-100 text-ocean-800">🔓 進行中</span>`;
+
+              return `
+                <button
+                  type="button"
+                  onclick="openCheckpoint('${cp.id}')"
+                  class="text-left rounded-3xl bg-white border border-slate-200/80 hover:border-ocean-400 shadow-sm hover:shadow-md p-3.5 sm:p-4 min-h-[72px] active:scale-[0.99] transition flex items-center gap-3 sm:gap-3.5"
+                >
+                  <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background:${cp.bg}">${cp.icon}</div>
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="text-[11px] font-black text-slate-400">${idx + 1}.</span>
+                        <span class="text-base font-black text-slate-900 truncate">${cp.label}</span>
+                      </div>
+                      ${badgeHtml}
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-xs font-medium text-slate-500 truncate">${cp.location}</p>
+                      ${photo ? `<span class="text-[11px] shrink-0" title="已上載相片">📷</span>` : ''}
+                    </div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Reflection Shortcut -->
+          <button
+            type="button"
+            onclick="switchMainView('reflection')"
+            class="w-full rounded-3xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white p-4 sm:p-5 shadow-lg shadow-violet-600/20 flex items-center justify-between transition"
+          >
+            <div class="text-left">
+              <p class="text-sm sm:text-base font-black">信仰反思</p>
+              <p class="text-xs text-white/80">查看個人帳單與數值結果</p>
+            </div>
+            <span class="text-xl font-black">→</span>
+          </button>
+
+          <!-- Full User ID Info -->
+          <p class="text-center text-[10px] text-slate-400 break-all px-2">ID: ${escapeHtml(state.player.userId)}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. INDIVIDUAL CHECKPOINT VIEW (到達解鎖・跳過・相片・表單)
+    // =========================================================================
+
+    function renderCheckpointView() {
+      const main = $('player-main');
+      if (!main || !state.player) return;
+
+      const cp = getCheckpointMeta(state.activeCheckpointId);
+      const groupId = state.player.groupId;
+      const unlocked = isStationUnlocked(groupId, cp.id);
+      const skipped = isStationSkipped(groupId, cp.id);
+      const skipsLeft = Math.max(0, MAX_SKIPS - getSkipCount(groupId));
+      const photo = getPhotoDoc(groupId, cp.id);
+
+      main.innerHTML = `
+        <div class="space-y-4 animate-in">
+          <!-- Back & Quick Switch -->
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <button type="button" onclick="switchMainView('map')" class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition">← 返回站點</button>
+            <span id="cp-skip-badge" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-600">剩餘跳過：${skipsLeft} / ${MAX_SKIPS}</span>
+          </div>
+
+          <!-- Station Header (無冗長任務描述) -->
+          <div class="rounded-3xl bg-white border border-slate-200/80 shadow-sm p-4 sm:p-5 flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0" style="background:${cp.bg}">${cp.icon}</div>
+            <div class="min-w-0 flex-1">
+              <h2 class="text-xl font-black text-slate-900">${cp.label}</h2>
+              <p class="text-xs sm:text-sm font-semibold text-slate-500 truncate">${cp.location}</p>
+            </div>
+            ${state.player.answers?.[cp.id]?.completed ? `<span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-black shrink-0">已完成</span>` : ''}
+          </div>
+
+          ${skipped ? `
+            <!-- Skipped State -->
+            <div class="rounded-3xl bg-amber-50 border border-amber-200 p-6 text-center space-y-3">
+              <div class="text-4xl">⏭️</div>
+              <h3 class="text-base font-black text-amber-900">本組已跳過此站點</h3>
+              <button type="button" onclick="unskipStation('${cp.id}')" class="px-5 py-2.5 rounded-2xl bg-white border border-amber-300 text-amber-800 text-sm font-bold hover:bg-amber-100 transition">取消跳過，重新進行</button>
+            </div>
+          ` : !unlocked ? `
+            <!-- Locked State: Wait for Leader Arrival -->
+            <div class="rounded-3xl bg-white border-2 border-dashed border-slate-300 p-6 sm:p-8 text-center space-y-4">
+              <div class="w-16 h-16 mx-auto rounded-3xl bg-slate-100 flex items-center justify-center text-3xl">🔒</div>
+              <div class="space-y-1">
+                <h3 class="text-lg font-black text-slate-900">到達地點後解鎖</h3>
+                <p class="text-xs sm:text-sm text-slate-500">
+                  ${state.player.isLeader ? '請於全組到達後按下按鈕確認' : `等待組長（${escapeHtml(getGroupLeader(groupId)?.name || '未指定')}）確認到達`}
+                </p>
+              </div>
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
+                ${state.player.isLeader ? `
+                  <button type="button" onclick="unlockStation('${cp.id}')" class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-2xl bg-ocean-600 hover:bg-ocean-700 text-white text-sm font-black shadow-lg shadow-ocean-600/20 transition">
+                    組長確認已到達，解鎖
+                  </button>
+                ` : ''}
+                <button type="button" onclick="confirmSkipStation('${cp.id}')" ${skipsLeft <= 0 ? 'disabled' : ''} class="w-full sm:w-auto min-h-[48px] px-5 py-3.5 rounded-2xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-sm font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
+                  ⏭️ 跳過（餘 ${skipsLeft} 次）
+                </button>
+              </div>
+            </div>
+          ` : `
+            <!-- Unlocked Interactive Form -->
+            <div class="rounded-3xl bg-white border border-slate-200/80 shadow-sm p-4 sm:p-6 space-y-5">
+              ${renderCheckpointFormBody(cp.id)}
+            </div>
+
+            <!-- Shared Group Photo Upload Card -->
+            <div class="rounded-3xl bg-white border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-black text-slate-900">📷 組別合照</h3>
+                ${photo ? `<span class="text-[11px] font-semibold text-slate-500">由 ${escapeHtml(photo.uploaderName)} 上載</span>` : ''}
+              </div>
+              <input id="photo-input-${cp.id}" type="file" accept="image/*" class="hidden" onchange="handlePhotoFileSelected(event, '${cp.id}')" />
+              ${state.uploadingStation === cp.id ? `
+                <div class="py-8 text-center space-y-2 rounded-2xl bg-slate-50 border border-slate-200">
+                  <div class="w-8 h-8 mx-auto rounded-full border-4 border-ocean-200 border-t-ocean-600 animate-spin"></div>
+                  <p class="text-xs font-bold text-slate-600">正在壓縮並上載相片…</p>
+                </div>
+              ` : photo ? `
+                <div class="space-y-2.5">
+                  <div class="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+                    <img
+                      src="${photo.dataUrl}"
+                      alt="${cp.label} 合照"
+                      onclick="openLightbox('${photo.dataUrl}', '${escapeHtml(getGroupMeta(groupId).name)}・${cp.label}（${escapeHtml(photo.uploaderName)}）')"
+                      class="w-full max-h-72 object-cover cursor-pointer hover:opacity-95 transition"
+                    />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="triggerPhotoUpload('${cp.id}')" class="flex-1 min-h-[44px] py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition">更換相片</button>
+                    <button type="button" onclick="removePhoto('${cp.id}')" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-600 transition">移除</button>
+                  </div>
+                </div>
+              ` : `
+                <button type="button" onclick="triggerPhotoUpload('${cp.id}')" class="w-full min-h-[96px] py-6 rounded-2xl border-2 border-dashed border-slate-200 hover:border-ocean-400 bg-slate-50/70 hover:bg-ocean-50/40 transition flex flex-col items-center justify-center gap-1.5">
+                  <span class="text-2xl">📸</span>
+                  <span class="text-xs font-bold text-slate-700">點擊上載相片</span>
+                </button>
+              `}
+            </div>
+
+            <!-- Bottom Skip Action -->
+            <div class="flex justify-end">
+              <button type="button" onclick="confirmSkipStation('${cp.id}')" ${skipsLeft <= 0 ? 'disabled' : ''} class="min-h-[42px] px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-200 text-xs font-bold text-slate-500 hover:text-amber-700 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                ⏭️ 跳過此站（餘 ${skipsLeft} 次）
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderCheckpointFormBody(stationId) {
+      const a = state.player.answers;
+
+      if (stationId === 'clothes') {
+        const c = a.clothes;
+        const total = parseNum(c.top, 0, 0) + parseNum(c.bottom, 0, 0) + parseNum(c.outer, 0, 0) + parseNum(c.shoes, 0, 0) + parseNum(c.bag, 0, 0);
+        const items = [
+          { key: 'top', label: '上衣 ($)' },
+          { key: 'bottom', label: '褲／裙 ($)' },
+          { key: 'outer', label: '外套／其他 ($)' },
+          { key: 'shoes', label: '鞋 ($)' },
+          { key: 'bag', label: '袋／飾物 ($)' }
+        ];
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${items.map(it => `
+              <label class="block space-y-1">
+                <span class="text-xs font-bold text-slate-700">${it.label}</span>
+                <input
+                  type="number"
+                  min="0"
+                  inputmode="numeric"
+                  value="${escapeHtml(c[it.key])}"
+                  oninput="updateClothesField('${it.key}', this.value)"
+                  placeholder="0"
+                  class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ocean-600 outline-none text-base sm:text-sm font-bold"
+                />
+              </label>
+            `).join('')}
+          </div>
+          <label class="flex items-center gap-3 min-h-[48px] p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 cursor-pointer">
+            <input type="checkbox" ${c.ecoFriendly ? 'checked' : ''} onchange="updateClothesField('ecoFriendly', this.checked)" class="w-5 h-5 accent-emerald-600 shrink-0" />
+            <span class="text-xs font-bold text-emerald-900">包含二手／環保再穿衣物</span>
+          </label>
+          <div class="rounded-2xl bg-slate-900 text-white p-4 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-300">身上總值</span>
+            <span id="clothes-total-display" class="text-xl font-black tabular-nums">$${formatNum(total)}</span>
+          </div>
+          <button type="button" onclick="saveClothes()" class="w-full min-h-[48px] py-3.5 rounded-2xl bg-ocean-600 hover:bg-ocean-700 text-white text-sm font-black shadow-md transition">儲存「衣」</button>
+        `;
+      }
+
+      if (stationId === 'food') {
+        const f = a.food;
+        return `
+          <div class="space-y-4">
+            <label class="block space-y-1">
+              <span class="text-xs font-bold text-slate-700">店名／食物</span>
+              <input type="text" maxlength="60" value="${escapeHtml(f.shop)}" oninput="updateFoodField('shop', this.value)" placeholder="輸入店名或餐飲內容" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ocean-600 outline-none text-base sm:text-sm font-semibold" />
+            </label>
+            <label class="block space-y-1">
+              <span class="text-xs font-bold text-slate-700">使用金額 ($)</span>
+              <input type="number" min="0" inputmode="numeric" value="${escapeHtml(f.amount)}" oninput="updateFoodField('amount', this.value)" placeholder="0" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ocean-600 outline-none text-base sm:text-sm font-bold" />
+            </label>
+            <div class="space-y-1.5">
+              <span class="text-xs font-bold text-slate-700">類別</span>
+              <div class="grid grid-cols-2 gap-2">
+                ${FOOD_CATEGORIES.map(cat => `
+                  <button
+                    type="button"
+                    onclick="updateFoodField('category', '${cat.id}')"
+                    class="min-h-[44px] py-3 px-3 rounded-xl border-2 text-xs font-bold transition ${f.category === cat.id ? 'border-orange-500 bg-orange-50 text-orange-800' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}"
+                  >${cat.label}</button>
+                `).join('')}
+              </div>
+            </div>
+            <button type="button" onclick="saveFood()" class="w-full min-h-[48px] py-3.5 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-black shadow-md transition">儲存「食」</button>
+          </div>
+        `;
+      }
+
+      if (stationId === 'housing') {
+        const h = a.housing;
+        const calc = getHousingCalculation(h);
+        const selectedTierStyle = getDistrictTierStyle(calc.district.id);
+        const filteredDistricts = state.housingRegionFilter === '全部'
+          ? HK_DISTRICTS
+          : HK_DISTRICTS.filter(d => d.region === state.housingRegionFilter);
+        const currentView = HK_MAP_VIEWS[state.housingMapZoom] || HK_MAP_VIEWS.all;
+        const isZoomedUrban = state.housingMapZoom === 'kln' || state.housingMapZoom === 'hk';
+        // 將目前選取區域放到最後繪製，避免邊框及放大文字被相鄰地區遮蓋
+        const orderedDistricts = [
+          ...HK_DISTRICTS.filter(d => d.id !== calc.district.id),
+          calc.district
+        ];
+
+        return `
+          <div class="space-y-5">
+            <!-- 1. Flat Type -->
+            <div class="space-y-2">
+              <span class="text-xs font-bold text-slate-700">1. 房型</span>
+              <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 sm:gap-2">
+                ${FLAT_TYPES.map(ft => `
+                  <button
+                    type="button"
+                    onclick="selectHousingFlatType('${ft.id}')"
+                    class="min-h-[44px] py-2 px-1.5 sm:px-2 rounded-xl border-2 text-[11px] sm:text-xs font-bold leading-tight transition ${calc.flatType.id === ft.id ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}"
+                  >${ft.label}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 2. Practical Area (呎數) -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-700">2. 實用面積（呎）</span>
+                <div class="flex items-center gap-1.5">
+                  <input
+                    id="housing-area-input"
+                    type="number"
+                    min="150"
+                    max="2000"
+                    step="10"
+                    inputmode="numeric"
+                    value="${calc.area}"
+                    oninput="setHousingArea(this.value, 'input')"
+                    class="w-24 min-h-[42px] px-2.5 py-1.5 rounded-xl border border-slate-300 text-right text-base sm:text-sm font-black text-blue-700 outline-none focus:border-blue-600"
+                  />
+                  <span class="text-xs font-bold text-slate-600">呎</span>
+                </div>
+              </div>
+              <input
+                id="housing-area-slider"
+                type="range"
+                min="150"
+                max="2000"
+                step="10"
+                value="${calc.area}"
+                oninput="setHousingArea(this.value, 'slider')"
+                class="w-full"
+              />
+              <div class="flex flex-wrap gap-1.5">
+                ${[250, 400, 600, 850, 1200, 1600].map(sz => `
+                  <button type="button" onclick="setHousingArea(${sz}, 'preset')" class="min-h-[34px] px-2.5 py-1 rounded-lg border text-[11px] font-bold transition ${calc.area === sz ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'}">${sz} 呎</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 3. Real-Proportion Interactive Hong Kong 18-District Map -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span class="text-sm font-black text-slate-800">3. 香港 18 區互動地圖</span>
+                <div class="flex flex-wrap gap-1">
+                  ${[
+                    { id: 'all', reg: '全部', label: '全港' },
+                    { id: 'hk',  reg: '港島', label: '港島' },
+                    { id: 'kln', reg: '九龍', label: '九龍' },
+                    { id: 'nt',  reg: '新界', label: '新界' }
+                  ].map(z => `
+                    <button
+                      type="button"
+                      onclick="setHousingRegionFilter('${z.reg}')"
+                      class="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.housingMapZoom === z.id ? 'bg-blue-700 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}"
+                    >${z.label}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-gradient-to-b from-sky-100 via-sky-50 to-cyan-100 border border-sky-200 overflow-hidden relative shadow-inner">
+                <!-- Interactive Map Active Pill (docked above map on mobile so polygons are never obstructed) -->
+                <div class="flex items-center justify-between gap-2 px-3 py-2 bg-white/85 backdrop-blur border-b border-sky-200/80 sm:block sm:p-0 sm:bg-transparent sm:border-0 sm:absolute sm:top-2.5 sm:left-2.5 sm:z-10 sm:pointer-events-none">
+                  <div class="px-0 sm:px-3 sm:py-1.5 rounded-full bg-transparent sm:bg-white/95 sm:backdrop-blur sm:border sm:border-sky-200 sm:shadow-sm text-xs sm:text-sm font-black text-slate-800 flex items-center gap-2 min-w-0">
+                    <span id="hk-map-active-dot" class="w-2.5 h-2.5 rounded-full shrink-0 ${selectedTierStyle.dotClass}"></span>
+                    <span id="hk-map-active-pill" class="truncate">${calc.district.name}・$${formatNum(Math.round(calc.totalPrice / 10000))}萬（${selectedTierStyle.label}）</span>
+                  </div>
+                </div>
+
+                <svg id="hk-interactive-map" viewBox="${currentView.vb}" class="w-full h-auto block" role="img" aria-label="香港十八區互動地圖">
+                  <!-- Subtle Water Labels (placed clear of district names) -->
+                  <text x="565" y="198" font-size="11" font-weight="700" fill="#0369a1" opacity="0.55" text-anchor="middle">吐露港</text>
+                  ${isZoomedUrban ? `<text x="458" y="370" font-size="6.8" font-weight="700" fill="#0369a1" opacity="0.55" text-anchor="middle">維多利亞港</text>` : ''}
+
+                  <!-- 18 District Polygons -->
+                  ${orderedDistricts.map(d => {
+                    const selected = d.id === calc.district.id;
+                    const pathD = districtToSvgPath(d.id);
+                    const fill = getDistrictHeatColor(d.psf, selected, d.id);
+                    const tierStyle = getDistrictTierStyle(d.id);
+                    const dimmed = state.housingRegionFilter !== '全部' && d.region !== state.housingRegionFilter && !selected;
+                    return `
+                      <path
+                        id="hk-poly-${d.id}"
+                        data-district="${d.id}"
+                        d="${pathD}"
+                        fill="${fill}"
+                        fill-opacity="${dimmed ? 0.32 : 0.96}"
+                        stroke="${selected ? '#1e3a8a' : '#334155'}"
+                        stroke-width="${selected ? (isZoomedUrban ? 1.8 : 2.6) : (isZoomedUrban ? 0.7 : 1.0)}"
+                        stroke-linejoin="round"
+                        class="hk-district-poly"
+                        onclick="selectHousingDistrict('${d.id}')"
+                      >
+                        <title>${d.name}（${tierStyle.label}・$${formatNum(d.psf)}/呎｜${d.ref}）</title>
+                      </path>
+                    `;
+                  }).join('')}
+
+                  <!-- Enlarged Interactive District Labels (Selected rendered last) -->
+                  ${orderedDistricts.map(d => {
+                    const [lx, ly] = projectHkPoint(d.labelPos);
+                    const selected = d.id === calc.district.id;
+                    const tierStyle = getDistrictTierStyle(d.id);
+                    const { nameSize, priceSize, showPrice } = getMapLabelFontMetrics(d, isZoomedUrban, selected);
+                    const estWan = Math.round(d.psf * calc.area / 10000);
+                    const nameFill = selected ? '#ffffff' : tierStyle.text;
+                    const priceFill = selected ? '#dbeafe' : tierStyle.price;
+                    const haloStroke = selected ? '#1e3a8a' : tierStyle.stroke;
+                    const nameStrokeW = isZoomedUrban ? 1.5 : 2.8;
+                    const priceStrokeW = isZoomedUrban ? 1.1 : 2.2;
+                    return `
+                      <g class="hk-map-label" onclick="selectHousingDistrict('${d.id}')">
+                        <text
+                          id="hk-lbl-name-${d.id}"
+                          x="${lx}"
+                          y="${ly + (showPrice ? -nameSize * 0.08 : nameSize * 0.35)}"
+                          text-anchor="middle"
+                          font-size="${nameSize}"
+                          font-weight="900"
+                          fill="${nameFill}"
+                          stroke="${haloStroke}"
+                          stroke-width="${nameStrokeW}"
+                          stroke-linejoin="round"
+                          paint-order="stroke"
+                        >${d.short}</text>
+                        <text
+                          id="hk-lbl-price-${d.id}"
+                          x="${lx}"
+                          y="${ly + nameSize * 0.96}"
+                          text-anchor="middle"
+                          font-size="${priceSize}"
+                          font-weight="800"
+                          fill="${priceFill}"
+                          stroke="${haloStroke}"
+                          stroke-width="${priceStrokeW}"
+                          stroke-linejoin="round"
+                          paint-order="stroke"
+                          class="${showPrice ? '' : 'hidden'}"
+                        >$${formatNum(estWan)}萬</text>
+                      </g>
+                    `;
+                  }).join('')}
+                </svg>
+
+                <!-- 3-Tier Price Legend (docked below map on mobile so Islands are never obstructed) -->
+                <div class="px-3 py-2 bg-white/85 backdrop-blur border-t border-sky-200/80 sm:border sm:border-slate-200 sm:bg-white/95 sm:rounded-xl sm:shadow-sm sm:px-3 sm:py-1.5 sm:absolute sm:bottom-2.5 sm:right-2.5 sm:z-10 sm:pointer-events-none text-[11px] sm:text-xs font-bold text-slate-700 flex items-center justify-center sm:justify-start gap-3 sm:gap-2.5 flex-wrap">
+                  <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-[#4ade80] border border-green-700/20"></span>低33%</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-[#facc15] border border-yellow-700/20"></span>中34%</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-[#ef4444] border border-red-700/20"></span>高33%</span>
+                </div>
+              </div>
+              <p class="text-[11px] sm:text-xs text-slate-500">模擬價格參考：中原地產 Centadata 2026年12月各區代表屋苑實用呎價；點擊「港島／九龍」可放大檢視細區。</p>
+
+              <!-- Full 18-District Selectable List with Tier Badge & Dynamic Total Price -->
+              <div class="grid grid-cols-1 min-[350px]:grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5 max-h-[45dvh] sm:max-h-72 overflow-y-auto scroll-touch pr-1">
+                ${filteredDistricts.map(d => {
+                  const selected = d.id === calc.district.id;
+                  const tierStyle = getDistrictTierStyle(d.id);
+                  const est = Math.round(d.psf * calc.area);
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectHousingDistrict('${d.id}')"
+                      class="min-h-[64px] p-2.5 sm:p-3 rounded-xl border-2 text-left transition ${selected ? 'border-blue-600 bg-blue-50 shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300'}"
+                    >
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="text-sm font-black text-slate-900 truncate flex items-center gap-1.5">
+                          <span class="w-2.5 h-2.5 rounded-full shrink-0 ${tierStyle.dotClass}"></span>
+                          ${d.name}
+                        </span>
+                        <span class="text-[10px] font-bold text-slate-400 shrink-0">${d.region}</span>
+                      </div>
+                      <p class="text-[11px] text-slate-500 mt-0.5 truncate">${d.ref}</p>
+                      <div class="flex items-baseline justify-between gap-1 mt-1">
+                        <span class="text-[11px] font-semibold text-slate-500">$${formatNum(d.psf)}/呎</span>
+                        <span id="hk-list-price-${d.id}" class="text-sm font-black text-blue-700 tabular-nums">$${formatNum(est)}</span>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Selected Summary Box -->
+            <div id="housing-summary-box" class="rounded-2xl p-4 space-y-1.5 bg-slate-900 text-white">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs sm:text-sm font-bold text-white/90">${calc.district.name}・${calc.flatType.label}・${formatNum(calc.area)} 呎</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-black border ${selectedTierStyle.badgeClass}">${selectedTierStyle.label}</span>
+              </div>
+              <p class="text-xl sm:text-3xl font-black tabular-nums break-words">$${formatNum(calc.totalPrice)}</p>
+              <p class="text-xs text-white/75">模擬呎價 $${formatNum(calc.district.psf)} / 呎・參考：${calc.district.ref}</p>
+            </div>
+
+            <button type="button" onclick="saveHousing()" class="w-full min-h-[48px] py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-black shadow-md transition">儲存「住」</button>
+          </div>
+        `;
+      }
+
+      if (stationId === 'transport') {
+        const picks = a.transport.picks || {};
+        return `
+          <div class="space-y-4">
+            ${TRANSPORT_SCENARIOS.map(sc => `
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5">
+                <p class="text-xs sm:text-sm font-black text-slate-900">${sc.title}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${sc.options.map(opt => {
+                    const active = picks[sc.id] === opt.id;
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectTransportOption('${sc.id}', '${opt.id}')"
+                        class="min-h-[46px] px-3 py-2.5 rounded-xl border-2 text-left transition flex items-center justify-between gap-2 ${active ? 'border-indigo-600 bg-indigo-50 text-indigo-900' : 'border-white bg-white text-slate-700 hover:border-slate-300'}"
+                      >
+                        <span class="text-xs font-bold">${opt.label}</span>
+                        <span class="text-[11px] font-black shrink-0 tabular-nums ${active ? 'text-indigo-700' : 'text-slate-400'}">$${opt.cost}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+            <button type="button" onclick="saveTransport()" class="w-full min-h-[48px] py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black shadow-md transition">儲存「行」</button>
+          </div>
+        `;
+      }
+
+      if (stationId === 'health') {
+        const h = a.health;
+        const doneCount = (h.lap1 ? 1 : 0) + (h.lap2 ? 1 : 0);
+        const totalElapsed = state.timerRunning ? state.timerElapsedMs + (Date.now() - state.timerStartMs) : (state.timerElapsedMs || h.durationMs || 0);
+        return `
+          <div class="space-y-4">
+            <!-- Timer Card -->
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 sm:p-5 text-center space-y-3">
+              <p class="text-xs font-bold text-emerald-800">計時器</p>
+              <p id="health-timer-display" class="text-3xl sm:text-4xl font-black tracking-wider text-emerald-950 font-mono tabular-nums">${formatDuration(totalElapsed)}</p>
+              <div class="flex items-center justify-center gap-2">
+                <button type="button" onclick="toggleHealthTimer()" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition">${state.timerRunning ? '暫停' : '開始'}</button>
+                <button type="button" onclick="resetHealthTimer()" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition">重設</button>
+              </div>
+            </div>
+
+            <!-- 800m Track Progress -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>800m 進度（400m × 2 圈）</span>
+                <span class="text-emerald-700 tabular-nums">${doneCount * 400} / 800m</span>
+              </div>
+              <div class="h-3 w-full rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-emerald-500 transition-all duration-300" style="width:${doneCount * 50}%"></div>
+              </div>
+              <div class="grid grid-cols-1 min-[340px]:grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="toggleHealthLap('lap1')" class="min-h-[48px] py-3.5 rounded-2xl border-2 text-xs sm:text-sm font-black transition ${h.lap1 ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300'}">${h.lap1 ? '✓ ' : ''}第 1 圈 (400m)</button>
+                <button type="button" onclick="toggleHealthLap('lap2')" class="min-h-[48px] py-3.5 rounded-2xl border-2 text-xs sm:text-sm font-black transition ${h.lap2 ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300'}">${h.lap2 ? '✓ ' : ''}第 2 圈 (800m)</button>
+              </div>
+            </div>
+
+            <button type="button" onclick="saveHealth()" class="w-full min-h-[48px] py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black shadow-md transition">完成 800m</button>
+          </div>
+        `;
+      }
+
+      if (stationId === 'family') {
+        const fam = a.family;
+        const hrs = parseNum(fam.hours, 0, 0, 168);
+        return `
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-700">一週陪家人的時間（小時）</span>
+                <div class="flex items-center gap-1.5">
+                  <input id="family-hours-input" type="number" min="0" max="168" step="0.5" inputmode="decimal" value="${escapeHtml(fam.hours)}" oninput="updateFamilyField('hours', this.value)" placeholder="0" class="w-20 min-h-[42px] px-2.5 py-1.5 rounded-xl border border-slate-300 text-right text-base sm:text-sm font-black text-pink-700 outline-none focus:border-pink-600" />
+                  <span class="text-xs font-bold text-slate-600">小時</span>
+                </div>
+              </div>
+              <input id="family-hours-slider" type="range" min="0" max="60" step="1" value="${Math.min(60, hrs)}" oninput="updateFamilyField('hours', this.value)" class="w-full" />
+            </div>
+            <label class="block space-y-1">
+              <span class="text-xs font-bold text-slate-700">分享筆記（選填）</span>
+              <textarea rows="3" maxlength="300" oninput="updateFamilyField('note', this.value)" placeholder="記下與家人相處的點滴" class="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-pink-600 outline-none text-base sm:text-sm">${escapeHtml(fam.note)}</textarea>
+            </label>
+            <button type="button" onclick="saveFamily()" class="w-full min-h-[48px] py-3.5 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white text-sm font-black shadow-md transition">儲存「家庭」</button>
+          </div>
+        `;
+      }
+
+      if (stationId === 'faith') {
+        const fa = a.faith;
+        const cnt = parseNum(fa.count, 0, 0, 21);
+        return `
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <span class="text-xs font-bold text-slate-700">一週靈修次數</span>
+              <div class="flex items-center gap-2.5 sm:gap-3">
+                <button type="button" onclick="stepFaithCount(-1)" class="w-12 h-12 shrink-0 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xl font-black text-slate-800 transition">−</button>
+                <input id="faith-count-input" type="number" min="0" max="30" inputmode="numeric" value="${escapeHtml(fa.count === '' ? 0 : cnt)}" oninput="updateFaithField('count', this.value)" class="flex-1 min-w-0 min-h-[48px] text-center py-3 rounded-2xl border border-slate-200 bg-slate-50 text-lg sm:text-xl font-black text-violet-700 outline-none focus:border-violet-600" />
+                <button type="button" onclick="stepFaithCount(1)" class="w-12 h-12 shrink-0 rounded-2xl bg-violet-100 hover:bg-violet-200 text-xl font-black text-violet-800 transition">＋</button>
+              </div>
+            </div>
+            <label class="block space-y-1">
+              <span class="text-xs font-bold text-slate-700">代禱事項</span>
+              <textarea rows="4" maxlength="400" oninput="updateFaithField('prayer', this.value)" placeholder="寫下你的代禱事項" class="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-violet-600 outline-none text-base sm:text-sm">${escapeHtml(fa.prayer)}</textarea>
+            </label>
+            <button type="button" onclick="saveFaith()" class="w-full min-h-[48px] py-3.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-black shadow-md transition">儲存「信仰」</button>
+          </div>
+        `;
+      }
+
+      if (stationId === 'transport') {
+        const picks = a.transport.picks || {};
+        return `
+          <div class="space-y-4">
+            ${TRANSPORT_SCENARIOS.map(sc => `
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5">
+                <p class="text-xs sm:text-sm font-black text-slate-900">${sc.title}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${sc.options.map(opt => {
+                    const active = picks[sc.id] === opt.id;
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectTransportOption('${sc.id}', '${opt.id}')"
+                        class="px-3 py-2.5 rounded-xl border-2 text-left transition flex items-center justify-between gap-2 ${active ? 'border-indigo-600 bg-indigo-50 text-indigo-900' : 'border-white bg-white text-slate-700 hover:border-slate-300'}"
+                      >
+                        <span class="text-xs font-bold">${opt.label}</span>
+                        <span class="text-[11px] font-black shrink-0 ${active ? 'text-indigo-700' : 'text-slate-400'}">$${opt.cost}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `).join('')}
+            <button type="button" onclick="saveTransport()" class="w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black shadow-md transition">儲存「行」</button>
+          </div>
+        `;
+      }
+
+      if (stationId === 'health') {
+        const h = a.health;
+        const doneCount = (h.lap1 ? 1 : 0) + (h.lap2 ? 1 : 0);
+        const totalElapsed = state.timerRunning ? state.timerElapsedMs + (Date.now() - state.timerStartMs) : (state.timerElapsedMs || h.durationMs || 0);
+        return `
+          <div class="space-y-4">
+            <!-- Timer Card -->
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-center space-y-3">
+              <p class="text-xs font-bold text-emerald-800">計時器</p>
+              <p id="health-timer-display" class="text-4xl font-black tracking-wider text-emerald-950 font-mono">${formatDuration(totalElapsed)}</p>
+              <div class="flex items-center justify-center gap-2">
+                <button type="button" onclick="toggleHealthTimer()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition">${state.timerRunning ? '暫停' : '開始'}</button>
+                <button type="button" onclick="resetHealthTimer()" class="px-4 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition">重設</button>
+              </div>
+            </div>
+
+            <!-- 800m Track Progress -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>800m 進度（400m × 2 圈）</span>
+                <span class="text-emerald-700">${doneCount * 400} / 800m</span>
+              </div>
+              <div class="h-3 w-full rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-emerald-500 transition-all duration-300" style="width:${doneCount * 50}%"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="toggleHealthLap('lap1')" class="py-3.5 rounded-2xl border-2 text-xs sm:text-sm font-black transition ${h.lap1 ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300'}">${h.lap1 ? '✓ ' : ''}第 1 圈 (400m)</button>
+                <button type="button" onclick="toggleHealthLap('lap2')" class="py-3.5 rounded-2xl border-2 text-xs sm:text-sm font-black transition ${h.lap2 ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300'}">${h.lap2 ? '✓ ' : ''}第 2 圈 (800m)</button>
+              </div>
+            </div>
+
+            <button type="button" onclick="saveHealth()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black shadow-md transition">完成 800m</button>
+          </div>
+        `;
+      }
+
+      if (stationId === 'family') {
+        const fam = a.family;
+        const hrs = parseNum(fam.hours, 0, 0, 168);
+        return `
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700">一週陪家人的時間（小時）</span>
+                <div class="flex items-center gap-1.5">
+                  <input id="family-hours-input" type="number" min="0" max="168" step="0.5" inputmode="decimal" value="${escapeHtml(fam.hours)}" oninput="updateFamilyField('hours', this.value)" placeholder="0" class="w-20 px-2.5 py-1.5 rounded-xl border border-slate-300 text-right text-sm font-black text-pink-700 outline-none focus:border-pink-600" />
+                  <span class="text-xs font-bold text-slate-600">小時</span>
+                </div>
+              </div>
+              <input id="family-hours-slider" type="range" min="0" max="60" step="1" value="${Math.min(60, hrs)}" oninput="updateFamilyField('hours', this.value)" class="w-full" />
+            </div>
+            <label class="block space-y-1">
+              <span class="text-xs font-bold text-slate-700">分享筆記（選填）</span>
+              <textarea rows="3" maxlength="300" oninput="updateFamilyField('note', this.value)" placeholder="記下與家人相處的點滴" class="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-pink-600 outline-none text-sm">${escapeHtml(fam.note)}</textarea>
+            </label>
+            <button type="button" onclick="saveFamily()" class="w-full py-3.5 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white text-sm font-black shadow-md transition">儲存「家庭」</button>
+          </div>
+        `;
+      }
+
+      if (stationId === 'faith') {
+        const fa = a.faith;
+        const cnt = parseNum(fa.count, 0, 0, 21);
+        return `
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <span class="text-xs font-bold text-slate-700">一週靈修次數</span>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="stepFaithCount(-1)" class="w-12 h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xl font-black text-slate-800 transition">−</button>
+                <input id="faith-count-input" type="number" min="0" max="30" inputmode="numeric" value="${escapeHtml(fa.count === '' ? 0 : cnt)}" oninput="updateFaithField('count', this.value)" class="flex-1 text-center py-3 rounded-2xl border border-slate-200 bg-slate-50 text-xl font-black text-violet-700 outline-none focus:border-violet-600" />
+                <button type="button" onclick="stepFaithCount(1)" class="w-12 h-12 rounded-2xl bg-violet-100 hover:bg-violet-200 text-xl font-black text-violet-800 transition">＋</button>
+              </div>
+            </div>
+            <label class="block space-y-1">
+              <span class="text-xs font-bold text-slate-700">代禱事項</span>
+              <textarea rows="4" maxlength="400" oninput="updateFaithField('prayer', this.value)" placeholder="寫下你的代禱事項" class="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-violet-600 outline-none text-sm">${escapeHtml(fa.prayer)}</textarea>
+            </label>
+            <button type="button" onclick="saveFaith()" class="w-full py-3.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-black shadow-md transition">儲存「信仰」</button>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    // ---- Unlock / Skip Handlers ----
+    async function unlockStation(stationId) {
+      if (!state.player || !state.player.isLeader) {
+        showToast('需由本組組長按下確認解鎖', 'warn');
+        return;
+      }
+      const groupDoc = getGroupDoc(state.player.groupId);
+      groupDoc.unlocked[stationId] = true;
+      groupDoc.skipped[stationId] = false;
+      await persistGroup(groupDoc);
+      showToast(`已解鎖「${getCheckpointMeta(stationId).label}」`, 'success');
+      renderCheckpointView();
+    }
+
+    function confirmSkipStation(stationId) {
+      if (!state.player) return;
+      const skipsLeft = Math.max(0, MAX_SKIPS - getSkipCount(state.player.groupId));
+      if (skipsLeft <= 0) {
+        showToast('本組已用盡 2 次跳過額度', 'error');
+        return;
+      }
+      const cp = getCheckpointMeta(stationId);
+      openConfirmModal({
+        icon: '⏭️',
+        title: `跳過「${cp.label}」？`,
+        message: `確認後將消耗 1 次組別跳過額度（目前剩餘 ${skipsLeft}/${MAX_SKIPS} 次）。`,
+        confirmText: '確認跳過',
+        confirmClass: 'bg-amber-500 hover:bg-amber-600',
+        onConfirm: async () => {
+          const groupDoc = getGroupDoc(state.player.groupId);
+          if (getSkipCount(state.player.groupId) >= MAX_SKIPS) {
+            showToast('本組已用盡 2 次跳過額度', 'error');
+            return;
+          }
+          groupDoc.skipped[stationId] = true;
+          await persistGroup(groupDoc);
+          showToast(`已跳過「${cp.label}」`, 'warn');
+          renderCheckpointView();
+        }
+      });
+    }
+
+    async function unskipStation(stationId) {
+      if (!state.player) return;
+      const groupDoc = getGroupDoc(state.player.groupId);
+      groupDoc.skipped[stationId] = false;
+      await persistGroup(groupDoc);
+      showToast('已恢復此站點', 'info');
+      renderCheckpointView();
+    }
+
+    // ---- Checkpoint Field Updaters & Savers ----
+    function updateClothesField(field, value) {
+      if (!state.player) return;
+      state.player.answers.clothes[field] = value;
+      const c = state.player.answers.clothes;
+      const total = parseNum(c.top, 0, 0) + parseNum(c.bottom, 0, 0) + parseNum(c.outer, 0, 0) + parseNum(c.shoes, 0, 0) + parseNum(c.bag, 0, 0);
+      const disp = $('clothes-total-display');
+      if (disp) disp.textContent = `$${formatNum(total)}`;
+    }
+
+    async function saveClothes() {
+      if (!state.player) return;
+      state.player.answers.clothes.completed = true;
+      await persistPlayer(state.player);
+      updatePlayerHeaderStats();
+      showToast('已儲存「衣」', 'success');
+      renderCheckpointView();
+    }
+
+    function updateFoodField(field, value) {
+      if (!state.player) return;
+      state.player.answers.food[field] = value;
+      if (field === 'category') renderCheckpointView();
+    }
+
+    async function saveFood() {
+      if (!state.player) return;
+      state.player.answers.food.completed = true;
+      await persistPlayer(state.player);
+      updatePlayerHeaderStats();
+      showToast('已儲存「食」', 'success');
+      renderCheckpointView();
+    }
+
+    function setHousingRegionFilter(reg) {
+      state.housingRegionFilter = reg;
+      if (reg === '港島') state.housingMapZoom = 'hk';
+      else if (reg === '九龍') state.housingMapZoom = 'kln';
+      else if (reg === '新界') state.housingMapZoom = 'nt';
+      else state.housingMapZoom = 'all';
+      renderCheckpointView();
+    }
+
+    function selectHousingDistrict(districtId) {
+      if (!state.player) return;
+      if (!HK_DISTRICTS.some(d => d.id === districtId)) return;
+      state.player.answers.housing.districtId = districtId;
+      renderCheckpointView();
+    }
+
+    function selectHousingFlatType(flatTypeId) {
+      if (!state.player) return;
+      const ft = FLAT_TYPES.find(f => f.id === flatTypeId);
+      if (!ft) return;
+      state.player.answers.housing.flatTypeId = flatTypeId;
+      state.player.answers.housing.area = ft.defaultArea;
+      renderCheckpointView();
+    }
+
+    function updateHousingPriceDisplaysInPlace() {
+      if (!state.player) return;
+      const calc = getHousingCalculation(state.player.answers.housing);
+      const tierStyle = getDistrictTierStyle(calc.district.id);
+      const pill = $('hk-map-active-pill');
+      if (pill) pill.textContent = `${calc.district.name}・$${formatNum(Math.round(calc.totalPrice / 10000))}萬（${tierStyle.label}）`;
+      const dot = $('hk-map-active-dot');
+      if (dot) dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${tierStyle.dotClass}`;
+
+      HK_DISTRICTS.forEach(d => {
+        const est = Math.round(d.psf * calc.area);
+        const estWan = Math.round(est / 10000);
+        const mapPrice = $(`hk-lbl-price-${d.id}`);
+        if (mapPrice) mapPrice.textContent = `$${formatNum(estWan)}萬`;
+        const listPrice = $(`hk-list-price-${d.id}`);
+        if (listPrice) listPrice.textContent = `$${formatNum(est)}`;
+      });
+
+      const box = $('housing-summary-box');
+      if (box) {
+        box.className = 'rounded-2xl p-4 space-y-1.5 bg-slate-900 text-white';
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs sm:text-sm font-bold text-white/90">${calc.district.name}・${calc.flatType.label}・${formatNum(calc.area)} 呎</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-black border ${tierStyle.badgeClass}">${tierStyle.label}</span>
+          </div>
+          <p class="text-xl sm:text-3xl font-black tabular-nums break-words">$${formatNum(calc.totalPrice)}</p>
+          <p class="text-xs text-white/75">模擬呎價 $${formatNum(calc.district.psf)} / 呎・參考：${calc.district.ref}</p>
+        `;
+      }
+    }
+
+    function setHousingArea(val, source) {
+      if (!state.player) return;
+      const area = parseNum(val, 500, 150, 2000);
+      state.player.answers.housing.area = area;
+      if (source === 'input' || source === 'slider') {
+        const inp = $('housing-area-input');
+        const sld = $('housing-area-slider');
+        if (source === 'slider' && inp) inp.value = area;
+        if (source === 'input' && sld) sld.value = area;
+        // Update prices in place so dragging slider stays buttery smooth on mobile
+        updateHousingPriceDisplaysInPlace();
+      } else {
+        renderCheckpointView();
+      }
+    }
+
+    async function saveHousing() {
+      if (!state.player) return;
+      state.player.answers.housing.completed = true;
+      await persistPlayer(state.player);
+      updatePlayerHeaderStats();
+      showToast('已儲存「住」', 'success');
+      renderCheckpointView();
+    }
+
+    function selectTransportOption(scenarioId, optionId) {
+      if (!state.player) return;
+      if (!state.player.answers.transport.picks) state.player.answers.transport.picks = {};
+      state.player.answers.transport.picks[scenarioId] = optionId;
+      renderCheckpointView();
+    }
+
+    async function saveTransport() {
+      if (!state.player) return;
+      const picks = state.player.answers.transport.picks || {};
+      const missing = TRANSPORT_SCENARIOS.filter(s => !picks[s.id]).length;
+      if (missing > 0) {
+        showToast(`尚有 ${missing} 題未選擇`, 'warn');
+        return;
+      }
+      state.player.answers.transport.completed = true;
+      await persistPlayer(state.player);
+      updatePlayerHeaderStats();
+      showToast('已儲存「行」', 'success');
+      renderCheckpointView();
+    }
+
+    function toggleHealthLap(lap) {
+      if (!state.player) return;
+      state.player.answers.health[lap] = !state.player.answers.health[lap];
+      renderCheckpointView();
+    }
+
+    function toggleHealthTimer() {
+      if (state.timerRunning) {
+        pauseHealthTimerIfRunning();
+      } else {
+        state.timerRunning = true;
+        state.timerStartMs = Date.now();
+        state.timerIntervalId = setInterval(() => {
+          const disp = $('health-timer-display');
+          if (disp) disp.textContent = formatDuration(state.timerElapsedMs + (Date.now() - state.timerStartMs));
+        }, 500);
+      }
+      renderCheckpointView();
+    }
+
+    function pauseHealthTimerIfRunning() {
+      if (state.timerRunning) {
+        state.timerElapsedMs += Date.now() - state.timerStartMs;
+        state.timerRunning = false;
+      }
+      if (state.timerIntervalId) {
+        clearInterval(state.timerIntervalId);
+        state.timerIntervalId = null;
+      }
+    }
+
+    function stopHealthTimer() {
+      pauseHealthTimerIfRunning();
+    }
+
+    function resetHealthTimer() {
+      pauseHealthTimerIfRunning();
+      state.timerElapsedMs = 0;
+      if (state.player) state.player.answers.health.durationMs = 0;
+      renderCheckpointView();
+    }
+
+    async function saveHealth() {
+      if (!state.player) return;
+      pauseHealthTimerIfRunning();
+      state.player.answers.health.lap1 = true;
+      state.player.answers.health.lap2 = true;
+      state.player.answers.health.durationMs = state.timerElapsedMs || state.player.answers.health.durationMs || 0;
+      state.player.answers.health.completed = true;
+      await persistPlayer(state.player);
+      updatePlayerHeaderStats();
+      showToast('已完成 800m！', 'success');
+      renderCheckpointView();
+    }
+
+    function updateFamilyField(field, value) {
+      if (!state.player) return;
+      state.player.answers.family[field] = value;
+      if (field === 'hours') {
+        const inp = $('family-hours-input');
+        const sld = $('family-hours-slider');
+        if (inp && document.activeElement !== inp) inp.value = value;
+        if (sld && document.activeElement !== sld) sld.value = Math.min(60, parseNum(value, 0, 0, 60));
+      }
+    }
+
+    async function saveFamily() {
+      if (!state.player) return;
+      state.player.answers.family.hours = String(parseNum(state.player.answers.family.hours, 0, 0, 168));
+      state.player.answers.family.completed = true;
+      await persistPlayer(state.player);
+      updatePlayerHeaderStats();
+      showToast('已儲存「家庭」', 'success');
+      renderCheckpointView();
+    }
+
+    function updateFaithField(field, value) {
+      if (!state.player) return;
+      state.player.answers.faith[field] = value;
+    }
+
+    function stepFaithCount(delta) {
+      if (!state.player) return;
+      const cur = parseNum(state.player.answers.faith.count, 0, 0, 30);
+      const next = Math.max(0, Math.min(30, cur + delta));
+      state.player.answers.faith.count = String(next);
+      const inp = $('faith-count-input');
+      if (inp) inp.value = next;
+    }
+
+    async function saveFaith() {
+      if (!state.player) return;
+      state.player.answers.faith.count = String(parseNum(state.player.answers.faith.count, 0, 0, 30));
+      state.player.answers.faith.completed = true;
+      await persistPlayer(state.player);
+      updatePlayerHeaderStats();
+      showToast('已儲存「信仰」', 'success');
+      renderCheckpointView();
+    }
+
+    // ---- Photo Compression & Upload ----
+    function triggerPhotoUpload(stationId) {
+      const inp = $(`photo-input-${stationId}`);
+      if (inp) inp.click();
+    }
+
+    function compressImageToDataUrl(file, maxDim = 640, quality = 0.58) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('讀取圖片失敗'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('圖片格式無效'));
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+              }
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              let dataUrl = canvas.toDataURL('image/jpeg', quality);
+              // Safety pass for Firestore 1MB limit
+              if (dataUrl.length > 480000) {
+                dataUrl = canvas.toDataURL('image/jpeg', 0.35);
+              }
+              resolve(dataUrl);
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoFileSelected(event, stationId) {
+      const file = event.target?.files?.[0];
+      if (!file || !state.player) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        showToast('請揀選圖片檔案', 'error');
+        return;
+      }
+
+      state.uploadingStation = stationId;
+      renderCheckpointView();
+
+      try {
+        const dataUrl = await compressImageToDataUrl(file);
+        await persistPhoto({
+          groupId: state.player.groupId,
+          stationId,
+          dataUrl,
+          uploaderId: state.player.userId,
+          uploaderName: state.player.name,
+          updatedAt: new Date().toISOString()
+        });
+        showToast('相片已上載', 'success');
+      } catch (err) {
+        console.error('Photo upload error:', err);
+        showToast('相片處理失敗，請嘗試其他圖片', 'error');
+      } finally {
+        state.uploadingStation = null;
+        renderCheckpointView();
+      }
+    }
+
+    function removePhoto(stationId) {
+      if (!state.player) return;
+      openConfirmModal({
+        icon: '🗑️',
+        title: '移除合照？',
+        message: '移除後全組及主持人將不再看到此相片。',
+        confirmText: '確認移除',
+        confirmClass: 'bg-rose-600 hover:bg-rose-700',
+        onConfirm: async () => {
+          await deletePhotoRemote(state.player.groupId, stationId);
+          showToast('已移除相片', 'info');
+          renderCheckpointView();
+        }
+      });
+    }
+
+    // =========================================================================
+    // 10. REFLECTION VIEW (個人帳單 + 信仰反思)
+    // =========================================================================
+
+    function renderReflectionView() {
+      const main = $('player-main');
+      if (!main || !state.player) return;
+
+      const stats = computeStatsFromAnswers(state.player.answers);
+      const ref = state.player.reflection || createEmptyReflection();
+      const famHours = parseNum(state.player.answers.family?.hours, 0, 0);
+      const faithCnt = parseNum(state.player.answers.faith?.count, 0, 0);
+      const housingCalc = state.player.answers.housing?.completed ? getHousingCalculation(state.player.answers.housing) : null;
+
+      const observations = [];
+      if (housingCalc) {
+        observations.push(`你的住屋選擇為 ${housingCalc.district.name}・${housingCalc.flatType.label}・${formatNum(housingCalc.area)}呎，參考樓價約 $${formatNum(housingCalc.totalPrice)}。`);
+      }
+      if (state.player.answers.family?.completed) {
+        observations.push(`每週陪伴家人 ${famHours} 小時。`);
+      }
+      if (state.player.answers.faith?.completed) {
+        observations.push(`每週靈修 ${faithCnt} 次。`);
+      }
+
+      main.innerHTML = `
+        <div class="space-y-4 animate-in">
+          <!-- Final Summary Card -->
+          <div class="rounded-3xl bg-gradient-to-br from-slate-900 to-ocean-950 text-white p-5 sm:p-6 space-y-4 shadow-lg">
+            <div>
+              <p class="text-xs font-bold text-ocean-200">旅程結算</p>
+              <h2 class="text-2xl font-black mt-0.5">${escapeHtml(state.player.name)} 的生命指數</h2>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-1.5 shrink-0"><span>💰</span><span>累計已使用金額</span></span>
+              <span class="text-lg sm:text-2xl font-black tabular-nums text-amber-300 break-words">$${formatNum(stats.totalSpent)}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 sm:gap-2.5">
+              <div class="rounded-2xl bg-white/10 p-2.5 sm:p-3 text-center">
+                <p class="text-[10px] sm:text-[11px] text-emerald-200 font-bold">健康值</p>
+                <p class="text-base sm:text-xl font-black tabular-nums mt-0.5">${stats.health}/100</p>
+              </div>
+              <div class="rounded-2xl bg-white/10 p-2.5 sm:p-3 text-center">
+                <p class="text-[10px] sm:text-[11px] text-amber-200 font-bold">開心值</p>
+                <p class="text-base sm:text-xl font-black tabular-nums mt-0.5">${stats.happiness}/100</p>
+              </div>
+              <div class="rounded-2xl bg-white/10 p-2.5 sm:p-3 text-center">
+                <p class="text-[10px] sm:text-[11px] text-violet-200 font-bold">信仰值</p>
+                <p class="text-base sm:text-xl font-black tabular-nums mt-0.5">${stats.faith}/100</p>
+              </div>
+            </div>
+            <!-- SVG Bars -->
+            <div class="space-y-2 pt-1">
+              ${[
+                { label: '健康', val: stats.health, color: '#34d399' },
+                { label: '開心', val: stats.happiness, color: '#fbbf24' },
+                { label: '信仰', val: stats.faith, color: '#a78bfa' }
+              ].map(b => `
+                <div class="flex items-center gap-3 text-xs font-bold">
+                  <span class="w-8 text-white/80">${b.label}</span>
+                  <div class="flex-1 h-2.5 rounded-full bg-white/15 overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-500" style="width:${b.val}%; background:${b.color}"></div>
+                  </div>
+                  <span class="w-8 text-right">${b.val}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Breakdown Ledger -->
+          <div class="rounded-3xl bg-white border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-3">
+            <h3 class="text-sm font-black text-slate-900">各項紀錄</h3>
+            ${stats.breakdown.length === 0 ? `<p class="text-xs text-slate-500">暫未有已儲存的站點紀錄。</p>` : `
+              <div class="divide-y divide-slate-100">
+                ${stats.breakdown.map(row => `
+                  <div class="py-2.5 flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <span class="inline-block px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-black text-slate-800 mr-1.5">${row.label}</span>
+                      <span class="text-xs text-slate-600">${escapeHtml(row.detail)}</span>
+                    </div>
+                    <span class="text-xs font-black shrink-0 text-slate-700">${escapeHtml(row.amountText)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+            ${observations.length > 0 ? `
+              <div class="rounded-2xl bg-ocean-50 border border-ocean-100 p-3 space-y-1">
+                ${observations.map(o => `<p class="text-xs font-semibold text-ocean-900">• ${escapeHtml(o)}</p>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Scripture Quote -->
+          <div class="rounded-3xl bg-violet-50 border border-violet-200 p-5 space-y-1.5">
+            <p class="text-xs font-black text-violet-700">默想經文</p>
+            <p class="text-sm font-bold text-violet-950 leading-relaxed">「因為你的財寶在哪裡，你的心也在那裡。」</p>
+            <p class="text-[11px] font-semibold text-violet-600">馬太福音 6:21</p>
+          </div>
+
+          <!-- Reflection Questions -->
+          <div class="rounded-3xl bg-white border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-4">
+            <h3 class="text-base font-black text-slate-900">信仰反思</h3>
+            <label class="block space-y-1">
+              <span class="text-xs font-bold text-slate-700">1. 回顧剛才的金錢與生活選擇，哪一項最反映你現時的價值觀？</span>
+              <textarea rows="3" maxlength="500" oninput="updateReflectionField('q1', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-violet-600 outline-none text-base sm:text-sm">${escapeHtml(ref.q1)}</textarea>
+            </label>
+            <label class="block space-y-1">
+              <span class="text-xs font-bold text-slate-700">2. 當資源或時間有限時，你在健康、家庭與信仰之間有何發現？</span>
+              <textarea rows="3" maxlength="500" oninput="updateReflectionField('q2', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-violet-600 outline-none text-base sm:text-sm">${escapeHtml(ref.q2)}</textarea>
+            </label>
+            <label class="block space-y-1">
+              <span class="text-xs font-bold text-slate-700">3. 在未來一星期，你想作出哪一個實際改變？</span>
+              <textarea rows="3" maxlength="500" oninput="updateReflectionField('q3', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-violet-600 outline-none text-base sm:text-sm">${escapeHtml(ref.q3)}</textarea>
+            </label>
+            <label class="block space-y-1">
+              <span class="text-xs font-bold text-slate-700">4. 給自己或小組的一句禱告</span>
+              <textarea rows="2" maxlength="300" oninput="updateReflectionField('prayer', this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-violet-600 outline-none text-base sm:text-sm">${escapeHtml(ref.prayer)}</textarea>
+            </label>
+            <button type="button" onclick="saveReflection()" class="w-full min-h-[48px] py-3.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-black shadow-md transition">
+              ${ref.submittedAt ? '更新反思內容' : '提交信仰反思'}
+            </button>
+            ${ref.submittedAt ? `<p class="text-center text-[11px] font-semibold text-emerald-700">已於 ${formatTime(ref.submittedAt)} 提交</p>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateReflectionField(field, value) {
+      if (!state.player) return;
+      if (!state.player.reflection) state.player.reflection = createEmptyReflection();
+      state.player.reflection[field] = value;
+    }
+
+    async function saveReflection() {
+      if (!state.player) return;
+      if (!state.player.reflection) state.player.reflection = createEmptyReflection();
+      state.player.reflection.submittedAt = new Date().toISOString();
+      await persistPlayer(state.player);
+      showToast('已提交信仰反思', 'success');
+      renderReflectionView();
+    }
+
+    // =========================================================================
+    // 11. HOST DASHBOARD (各組進度、隊員答案、相片牆、報告匯出)
+    // =========================================================================
+
+    function renderHostShell() {
+      const app = $('app');
+      if (!app) return;
+
+      app.innerHTML = `
+        <div class="min-h-dvh w-full flex flex-col bg-slate-50">
+          <!-- Sticky on tablet/desktop only so small phones have full vertical reading area -->
+          <header class="md:sticky md:top-0 z-30 pt-safe bg-slate-900 text-white border-b border-slate-800">
+            <div class="max-w-6xl mx-auto px-safe sm:px-4 py-3 flex items-center justify-between gap-2.5 sm:gap-3 flex-wrap">
+              <div class="min-w-0">
+                <h1 class="text-base sm:text-lg font-black flex items-center gap-2 flex-wrap">
+                  <span>主持人後台</span>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold">
+                    <span id="db-status-dot" class="w-2 h-2 rounded-full ${getDbStatusDotClass()}"></span>
+                    <span id="db-status-text">${getDbStatusText()}</span>
+                  </span>
+                </h1>
+                <p class="text-[11px] text-slate-400">西貢 City Hunt・<span id="db-last-sync">${state.ghLastSyncAt ? `最後同步 ${formatTime(state.ghLastSyncAt)}` : '點擊「資料庫」設定 GitHub 即時記錄'}</span></p>
+              </div>
+              <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
+                <button type="button" onclick="openGithubModal()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">🗄️ 資料庫</button>
+                ${state.dbProvider === 'github' ? `<button type="button" onclick="ghSyncAll(false)" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">🔄 同步</button>` : ''}
+                <button type="button" onclick="copyHostReport()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">複製報告</button>
+                <button type="button" onclick="downloadHostCsv()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-ocean-600 hover:bg-ocean-500 text-xs font-bold transition">匯出 CSV</button>
+                <button type="button" onclick="resetHostLogout()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-xs font-bold transition">離開</button>
+              </div>
+            </div>
+            <div class="max-w-6xl mx-auto px-safe sm:px-4 pb-2.5 flex gap-2 overflow-x-auto no-scrollbar whitespace-nowrap">
+              <button type="button" id="htab-overview" onclick="switchHostTab('overview')" class="shrink-0 min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold transition">各組進度</button>
+              <button type="button" id="htab-players" onclick="switchHostTab('players')" class="shrink-0 min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold transition">隊員答案與反思</button>
+              <button type="button" id="htab-photos" onclick="switchHostTab('photos')" class="shrink-0 min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold transition">相片牆</button>
+            </div>
+          </header>
+          <main id="host-main" class="flex-1 w-full max-w-6xl mx-auto px-safe sm:px-6 pt-4 pb-safe"></main>
+        </div>
+      `;
+
+      renderHostContent();
+    }
+
+    function switchHostTab(tab) {
+      state.hostTab = tab;
+      renderHostContent();
+    }
+
+    function setHostGroupFilter(gid) {
+      state.hostGroupFilter = gid;
+      renderHostContent();
+    }
+
+    function setHostSearch(val) {
+      state.hostSearch = val;
+      renderHostContent();
+    }
+
+    function setHostPhotoStationFilter(sid) {
+      state.hostPhotoStationFilter = sid;
+      renderHostContent();
+    }
+
+    function resetHostLogout() {
+      state.mode = 'entry';
+      renderEntryView();
+    }
+
+    function renderHostContent() {
+      const main = $('host-main');
+      if (!main) return;
+
+      ['overview', 'players', 'photos'].forEach(t => {
+        const btn = $(`htab-${t}`);
+        if (btn) {
+          btn.className = `shrink-0 min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold transition ${state.hostTab === t ? 'bg-white text-slate-900' : 'text-slate-300 hover:bg-white/10'}`;
+        }
+      });
+
+      const players = Object.values(state.allPlayers || {});
+      const photos = Object.values(state.photos || {});
+
+      if (state.hostTab === 'overview') {
+        main.innerHTML = `
+          <div class="space-y-5 animate-in">
+            <!-- KPI Row -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="rounded-2xl bg-white border border-slate-200 p-4">
+                <p class="text-xs font-bold text-slate-500">總參加人數</p>
+                <p class="text-2xl font-black text-slate-900 mt-1">${players.length}</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200 p-4">
+                <p class="text-xs font-bold text-slate-500">活躍組別</p>
+                <p class="text-2xl font-black text-ocean-700 mt-1">${GROUPS.filter(g => players.some(p => p.groupId === g.id)).length} / ${GROUPS.length}</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200 p-4">
+                <p class="text-xs font-bold text-slate-500">已上載相片</p>
+                <p class="text-2xl font-black text-indigo-700 mt-1">${photos.length}</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200 p-4">
+                <p class="text-xs font-bold text-slate-500">已交反思</p>
+            <!-- 6 Groups Matrix (sticky first column for smooth horizontal mobile scrolling) -->
+            <div class="rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+              <div class="md:hidden px-4 py-2 text-[11px] font-bold text-slate-500 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+                <span>各組進度矩陣</span>
+                <span>← 左右滑動查看各站 →</span>
+              </div>
+              <div class="overflow-x-auto scroll-touch">
+                <table class="w-full text-left border-collapse min-w-[680px]">
+                  <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-xs font-black text-slate-600">
+                      <th class="sticky-col bg-slate-50 p-3 sm:p-3.5 border-r border-slate-200/70">組別</th>
+                      <th class="p-3 sm:p-3.5">組長 / 人數</th>
+                      <th class="p-3 sm:p-3.5 text-center">跳過</th>
+                      ${CHECKPOINTS.map(c => `<th class="p-3 sm:p-3.5 text-center">${c.label}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-xs">
+                    ${GROUPS.map(g => {
+                      const gPlayers = players.filter(p => p.groupId === g.id);
+                      const leader = getGroupLeader(g.id);
+                      const skips = getSkipCount(g.id);
+                      return `
+                        <tr class="group hover:bg-slate-50/70">
+                          <td class="sticky-col bg-white group-hover:bg-slate-50 p-3 sm:p-3.5 font-black text-slate-900 border-r border-slate-100 whitespace-nowrap">
+                            <span class="inline-flex items-center gap-2">
+                              <span class="w-6 h-6 rounded-lg text-white text-[11px] flex items-center justify-center shrink-0" style="background:${g.color}">${g.short}</span>
+                              ${g.name}
+                            </span>
+                          </td>
+                          <td class="p-3 sm:p-3.5 whitespace-nowrap">
+                            <p class="font-bold text-slate-800">${leader ? escapeHtml(leader.name) : '待選組長'}</p>
+                            <p class="text-[11px] text-slate-500">${gPlayers.length} 人</p>
+                          </td>
+                          <td class="p-3 sm:p-3.5 text-center font-bold ${skips >= MAX_SKIPS ? 'text-rose-600' : 'text-slate-600'}">${skips}/${MAX_SKIPS}</td>
+                          ${CHECKPOINTS.map(cp => {
+                            const unlocked = isStationUnlocked(g.id, cp.id);
+                            const skipped = isStationSkipped(g.id, cp.id);
+                            const doneCount = gPlayers.filter(p => p.answers?.[cp.id]?.completed).length;
+                            const hasPhoto = Boolean(getPhotoDoc(g.id, cp.id));
+                            let cell = `<span class="text-slate-300">🔒</span>`;
+                            if (skipped) cell = `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">跳過</span>`;
+                            else if (doneCount > 0) cell = `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">${doneCount}/${gPlayers.length}</span>`;
+                            else if (unlocked) cell = `<span class="px-1.5 py-0.5 rounded bg-ocean-100 text-ocean-800 font-bold">已解鎖</span>`;
+                            return `<td class="p-3 sm:p-3.5 text-center whitespace-nowrap">${cell}${hasPhoto ? ' <span title="已上載相片">📷</span>' : ''}</td>`;
+                          }).join('')}
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.hostTab === 'players') {
+        const searchLower = String(state.hostSearch || '').trim().toLowerCase();
+        const filtered = players
+          .filter(p => state.hostGroupFilter === 'all' || p.groupId === state.hostGroupFilter)
+          .filter(p => !searchLower || String(p.name || '').toLowerCase().includes(searchLower))
+          .sort((a, b) => String(a.groupId).localeCompare(String(b.groupId)) || String(a.name).localeCompare(String(b.name)));
+
+        main.innerHTML = `
+          <div class="space-y-4 animate-in">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="text"
+                value="${escapeHtml(state.hostSearch)}"
+                oninput="setHostSearch(this.value)"
+                placeholder="搜尋名字…"
+                class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-base sm:text-sm font-semibold outline-none focus:border-ocean-600"
+              />
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setHostGroupFilter('all')" class="min-h-[38px] px-3 py-2 rounded-xl text-xs font-bold ${state.hostGroupFilter === 'all' ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600'}">全部</button>
+                ${GROUPS.map(g => `
+                  <button type="button" onclick="setHostGroupFilter('${g.id}')" class="min-h-[38px] px-3 py-2 rounded-xl text-xs font-bold ${state.hostGroupFilter === g.id ? 'bg-ocean-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}">${g.short}組</button>
+                `).join('')}
+              </div>
+            </div>
+
+            ${filtered.length === 0 ? `<div class="rounded-3xl bg-white border border-slate-200 p-10 text-center text-sm font-bold text-slate-400">暫無符合條件的隊員資料</div>` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${filtered.map(p => {
+                  const stats = computeStatsFromAnswers(p.answers);
+                  const gm = getGroupMeta(p.groupId);
+                  const ans = p.answers || {};
+                  const hCalc = ans.housing?.completed ? getHousingCalculation(ans.housing) : null;
+                  const ref = p.reflection || {};
+                  return `
+                    <div class="rounded-3xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-1.5">
+                            <span class="px-2 py-0.5 rounded-md text-white text-[10px] font-black" style="background:${gm.color}">${gm.name}</span>
+                            <span class="text-sm font-black text-slate-900 truncate">${escapeHtml(p.name)}</span>
+                            ${p.isLeader ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">組長</span>` : ''}
+                          </div>
+                          <p class="text-[10px] text-slate-400 break-all mt-0.5">ID: ${escapeHtml(p.userId)}</p>
+                        </div>
+                        <div class="text-right shrink-0">
+                          <p class="text-xs font-black text-slate-800">健 ${stats.health}・開 ${stats.happiness}・信 ${stats.faith}</p>
+                          <p class="text-[11px] font-black text-amber-700 tabular-nums mt-0.5">已用 $${formatNum(stats.totalSpent)}</p>
+                        </div>
+                      </div>
+                      <div class="space-y-1.5 text-xs text-slate-700 bg-slate-50 rounded-2xl p-3">
+                        <p><b>衣：</b>${ans.clothes?.completed ? `$${formatNum(parseNum(ans.clothes.top,0)+parseNum(ans.clothes.bottom,0)+parseNum(ans.clothes.outer,0)+parseNum(ans.clothes.shoes,0)+parseNum(ans.clothes.bag,0))}${ans.clothes.ecoFriendly ? '（環保）' : ''}` : '—'}</p>
+                        <p><b>食：</b>${ans.food?.completed ? `${escapeHtml(ans.food.shop || '已填')}・$${formatNum(ans.food.amount)}` : '—'}</p>
+                        <p><b>住：</b>${hCalc ? `${hCalc.district.name}・${hCalc.flatType.label}・${formatNum(hCalc.area)}呎・$${formatNum(hCalc.totalPrice)}` : '—'}</p>
+                        <p><b>行：</b>${ans.transport?.completed ? Object.entries(ans.transport.picks || {}).map(([scId, optId]) => {
+                          const sc = TRANSPORT_SCENARIOS.find(s => s.id === scId);
+                          const opt = sc?.options.find(o => o.id === optId);
+                          return opt ? opt.label : '';
+                        }).filter(Boolean).join('、') : '—'}</p>
+                        <p><b>健康：</b>${ans.health?.completed ? `完成 800m${ans.health.durationMs ? `（${formatDuration(ans.health.durationMs)}）` : ''}` : '—'}</p>
+                        <p><b>家庭：</b>${ans.family?.completed ? `${escapeHtml(ans.family.hours)} 小時${ans.family.note ? `（${escapeHtml(ans.family.note)}）` : ''}` : '—'}</p>
+                        <p><b>信仰：</b>${ans.faith?.completed ? `每週 ${escapeHtml(ans.faith.count)} 次${ans.faith.prayer ? `・代禱：${escapeHtml(ans.faith.prayer)}` : ''}` : '—'}</p>
+                      </div>
+                      ${ref.submittedAt ? `
+                        <div class="rounded-2xl bg-violet-50 border border-violet-100 p-3 space-y-1 text-xs text-violet-950">
+                          <p class="font-black text-violet-700">反思回應（${formatTime(ref.submittedAt)}）</p>
+                          ${ref.q1 ? `<p><b>1.</b> ${escapeHtml(ref.q1)}</p>` : ''}
+                          ${ref.q2 ? `<p><b>2.</b> ${escapeHtml(ref.q2)}</p>` : ''}
+                          ${ref.q3 ? `<p><b>3.</b> ${escapeHtml(ref.q3)}</p>` : ''}
+                          ${ref.prayer ? `<p><b>禱告：</b>${escapeHtml(ref.prayer)}</p>` : ''}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+        return;
+      }
+
+      // Photos Wall Tab
+      const filteredPhotos = photos
+        .filter(ph => state.hostGroupFilter === 'all' || ph.groupId === state.hostGroupFilter)
+        .filter(ph => state.hostPhotoStationFilter === 'all' || ph.stationId === state.hostPhotoStationFilter)
+        .sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+
+      main.innerHTML = `
+        <div class="space-y-4 animate-in">
+          <div class="flex flex-wrap gap-2">
+            <select onchange="setHostGroupFilter(this.value)" class="flex-1 min-[420px]:flex-none min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-base sm:text-xs font-bold">
+              <option value="all" ${state.hostGroupFilter === 'all' ? 'selected' : ''}>全部組別</option>
+              ${GROUPS.map(g => `<option value="${g.id}" ${state.hostGroupFilter === g.id ? 'selected' : ''}>${g.name}</option>`).join('')}
+            </select>
+            <select onchange="setHostPhotoStationFilter(this.value)" class="flex-1 min-[420px]:flex-none min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-base sm:text-xs font-bold">
+              <option value="all" ${state.hostPhotoStationFilter === 'all' ? 'selected' : ''}>全部站點</option>
+              ${CHECKPOINTS.map(c => `<option value="${c.id}" ${state.hostPhotoStationFilter === c.id ? 'selected' : ''}>${c.label}</option>`).join('')}
+            </select>
+          </div>
+          ${filteredPhotos.length === 0 ? `<div class="rounded-3xl bg-white border border-slate-200 p-10 text-center text-sm font-bold text-slate-400">暫未有相片上載</div>` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${filteredPhotos.map(ph => {
+                const gm = getGroupMeta(ph.groupId);
+                const cp = getCheckpointMeta(ph.stationId);
+                const cap = `${gm.name}・${cp.label}（${ph.uploaderName}）`;
+                return `
+                  <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm">
+                    <img src="${ph.dataUrl}" alt="${escapeHtml(cap)}" onclick="openLightbox('${ph.dataUrl}', '${escapeHtml(cap)}')" class="w-full h-52 object-cover cursor-pointer hover:opacity-95 transition bg-slate-100" />
+                    <div class="p-3 flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <p class="text-xs font-black text-slate-900 truncate">${gm.name}・${cp.label}</p>
+                        <p class="text-[11px] text-slate-500 truncate">${escapeHtml(ph.uploaderName)}</p>
+                      </div>
+                      <span class="text-[10px] font-semibold text-slate-400 shrink-0">${formatTime(ph.updatedAt)}</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function copyHostReport() {
+      const players = Object.values(state.allPlayers || {});
+      const lines = [`西貢 City Hunt 進度報告（共 ${players.length} 人）`, '--------------------------------'];
+      GROUPS.forEach(g => {
+        const gPlayers = players.filter(p => p.groupId === g.id);
+        const leader = getGroupLeader(g.id);
+        lines.push(`\n【${g.name}】人數：${gPlayers.length}｜組長：${leader ? leader.name : '未指定'}｜跳過：${getSkipCount(g.id)}/${MAX_SKIPS}`);
+        gPlayers.forEach(p => {
+          const st = computeStatsFromAnswers(p.answers);
+          const h = p.answers?.housing?.completed ? getHousingCalculation(p.answers.housing) : null;
+          lines.push(`- ${p.name}${p.isLeader ? '(組長)' : ''}｜已用:$${formatNum(st.totalSpent)}｜健:${st.health} 開:${st.happiness} 信:${st.faith}${h ? `｜住:${h.district.name} ${h.flatType.label} ${h.area}呎 ($${formatNum(h.totalPrice)})` : ''}`);
+        });
+      });
+      const ok = copyTextSafe(lines.join('\n'));
+      showToast(ok ? '已複製文字報告' : '複製失敗', ok ? 'success' : 'error');
+    }
+
+    function downloadHostCsv() {
+      const headers = ['組別', '名字', '身份', 'ID', '已使用金額', '健康值', '開心值', '信仰值', '衣_總值', '食_金額', '住_地區', '住_房型', '住_呎數', '住_參考樓價', '行_選擇', '健康_800m', '家庭_時數', '信仰_靈修次數', '信仰_代禱', '反思1', '反思2', '反思3', '禱告'];
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = Object.values(state.allPlayers || {}).map(p => {
+        const st = computeStatsFromAnswers(p.answers);
+        const a = p.answers || {};
+        const h = a.housing?.completed ? getHousingCalculation(a.housing) : null;
+        const clothTotal = a.clothes?.completed
+          ? parseNum(a.clothes.top,0)+parseNum(a.clothes.bottom,0)+parseNum(a.clothes.outer,0)+parseNum(a.clothes.shoes,0)+parseNum(a.clothes.bag,0)
+          : '';
+        const transText = a.transport?.completed
+          ? Object.entries(a.transport.picks || {}).map(([scId, optId]) => {
+              const sc = TRANSPORT_SCENARIOS.find(s => s.id === scId);
+              const opt = sc?.options.find(o => o.id === optId);
+              return opt ? opt.label : '';
+            }).filter(Boolean).join('/')
+          : '';
+        const ref = p.reflection || {};
+        return [
+          getGroupMeta(p.groupId).name, p.name, p.isLeader ? '組長' : '隊員', p.userId,
+          st.totalSpent, st.health, st.happiness, st.faith,
+          clothTotal, a.food?.completed ? a.food.amount : '',
+          h ? h.district.name : '', h ? h.flatType.label : '', h ? h.area : '', h ? h.totalPrice : '',
+          transText, a.health?.completed ? '完成' : '',
+          a.family?.completed ? a.family.hours : '',
+          a.faith?.completed ? a.faith.count : '', a.faith?.prayer || '',
+          ref.q1 || '', ref.q2 || '', ref.q3 || '', ref.prayer || ''
+        ].map(esc).join(',');
+      });
+
+      const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'saikung_city_hunt_report.csv';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      showToast('已匯出 CSV', 'success');
+    }
+
+    // =========================================================================
+    // 12. EXPOSE HANDLERS TO WINDOW (Fix Module-Scope Inline Handler Errors!)
+    // =========================================================================
+
+    Object.assign(window, {
+      state,
+      handleJoinGame,
+      selectEntryGroup,
+      handleLeaderToggle,
+      handleHostLogin,
+      logoutToEntry,
+      switchMainView,
+      openCheckpoint,
+      unlockStation,
+      confirmSkipStation,
+      unskipStation,
+      closeConfirmModal,
+      executeConfirmAction,
+      openLightbox,
+      closeLightbox,
+      updateClothesField,
+      saveClothes,
+      updateFoodField,
+      saveFood,
+      setHousingRegionFilter,
+      selectHousingDistrict,
+      selectHousingFlatType,
+      setHousingArea,
+      saveHousing,
+      selectTransportOption,
+      saveTransport,
+      toggleHealthLap,
+      toggleHealthTimer,
+      resetHealthTimer,
+      saveHealth,
+      updateFamilyField,
+      saveFamily,
+      updateFaithField,
+      stepFaithCount,
+      saveFaith,
+      triggerPhotoUpload,
+      handlePhotoFileSelected,
+      removePhoto,
+      updateReflectionField,
+      saveReflection,
+      switchHostTab,
+      setHostGroupFilter,
+      setHostSearch,
+      setHostPhotoStationFilter,
+      copyHostReport,
+      downloadHostCsv,
+      resetHostLogout,
+      openGithubModal,
+      closeGithubModal,
+      handleGithubConfigSubmit,
+      pushAllLocalToGithub,
+      disconnectGithubDb,
+      ghSyncAll
+    });
+
+    // Global keyboard shortcut: Escape closes modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeConfirmModal();
+        closeGithubModal();
+      }
+    });
+
+    // Pause/resume GitHub polling based on tab visibility to protect rate limits
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && state.dbProvider === 'github') {
+        ghSyncAll(true);
+      }
+    });
+
+    // =========================================================================
+    // 13. BOOTSTRAP APPLICATION
+    // =========================================================================
+
+    async function initApp() {
+      try {
+        state.currentUserId = state.currentUserId || `local-${Math.random().toString(36).slice(2, 10)}`;
+        // Render entry UI immediately so user never stares at a blank spinner
+        renderEntryView();
+
+        // Priority 1: Saved or injected GitHub real-time database
+        const savedGh = loadSavedGithubConfig();
+        if (savedGh && savedGh.owner && savedGh.repo) {
+          try {
+            await connectGithubDatabase(savedGh, false);
+            if (state.mode === 'entry') renderEntryGroups();
+            updateHeaderSyncPill();
+            return;
+          } catch (ghErr) {
+            console.warn('Auto-connect GitHub failed, falling back:', ghErr);
+            state.ghError = ghErr.message || '自動連線失敗';
+          }
+        }
+
+        // Priority 2: Built-in Firebase fallback (if environment injects config)
+        await initFirebase();
+        if (state.mode === 'entry') renderEntryGroups();
+        updateHeaderSyncPill();
+      } catch (err) {
+        console.error('App bootstrap error:', err);
+        renderEntryView();
+        showToast('已啟用單機模式', 'warn');
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
