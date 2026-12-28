@@ -4,16 +4,20 @@
   "leaderName": "hi",
   "leaderUpdatedAt": "2026-12-28T16:10:12.027Z",
   "unlocked": {
-    "clothes": true
+    "clothes": true,
+    "food": true
   },
   "skipped": {
-    "clothes": false
+    "clothes": false,
+    "food": false
   },
   "unlockedAt": {
-    "clothes": "2026-12-28T16:10:27.747Z"
+    "clothes": "2026-12-28T16:10:27.747Z",
+    "food": "2026-12-28T16:11:41.038Z"
   },
   "skippedAt": {
-    "clothes": "2026-12-28T16:10:27.747Z"
+    "clothes": "2026-12-28T16:10:27.747Z",
+    "food": "2026-12-28T16:11:41.038Z"
   },
-  "updatedAt": "2026-12-28T16:10:27.747Z"
+  "updatedAt": "2026-12-28T16:11:41.038Z"
 }
