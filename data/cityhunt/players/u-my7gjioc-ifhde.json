@@ -1,0 +1,63 @@
+{
+  "userId": "u-my7gjioc-ifhde",
+  "name": "hi",
+  "groupId": "g1",
+  "isLeader": true,
+  "answers": {
+    "clothes": {
+      "top": "",
+      "bottom": "",
+      "shoes": "",
+      "bag": "",
+      "eco": false,
+      "reason": "",
+      "completed": false
+    },
+    "food": {
+      "shop": "",
+      "amount": "",
+      "style": "local",
+      "reason": "",
+      "completed": false
+    },
+    "housing": {
+      "districtId": "saikung",
+      "roomType": "2br",
+      "sqft": 480,
+      "reason": "",
+      "completed": false
+    },
+    "transport": {
+      "picks": {},
+      "reason": "",
+      "completed": false
+    },
+    "health": {
+      "lap1": false,
+      "lap2": false,
+      "durationMs": 0,
+      "reason": "",
+      "completed": false
+    },
+    "family": {
+      "hours": "6",
+      "note": "",
+      "reason": "",
+      "completed": false
+    },
+    "faith": {
+      "count": "3",
+      "prayer": "",
+      "reason": "",
+      "completed": false
+    }
+  },
+  "reflection": {
+    "q1": "",
+    "q2": "",
+    "q3": "",
+    "submittedAt": ""
+  },
+  "joinedAt": "2026-12-28T15:54:23.524Z",
+  "updatedAt": "2026-12-28T16:10:12.027Z"
+}
