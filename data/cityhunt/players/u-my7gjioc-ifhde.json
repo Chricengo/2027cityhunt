@@ -21,11 +21,11 @@
       "completed": false
     },
     "housing": {
-      "districtId": "saikung",
+      "districtId": "central",
       "roomType": "2br",
-      "sqft": 480,
-      "reason": "",
-      "completed": false
+      "sqft": 650,
+      "reason": "kanfaangung1",
+      "completed": true
     },
     "transport": {
       "picks": {},
@@ -59,5 +59,5 @@
     "submittedAt": ""
   },
   "joinedAt": "2026-12-28T15:54:23.524Z",
-  "updatedAt": "2026-12-28T16:10:12.027Z"
+  "updatedAt": "2026-12-28T16:12:23.705Z"
 }
