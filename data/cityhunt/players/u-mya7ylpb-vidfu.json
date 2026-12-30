@@ -1,0 +1,63 @@
+{
+  "userId": "u-mya7ylpb-vidfu",
+  "name": "rico",
+  "groupId": "g1",
+  "isLeader": true,
+  "answers": {
+    "clothes": {
+      "top": "",
+      "bottom": "",
+      "shoes": "",
+      "bag": "",
+      "eco": false,
+      "reason": "",
+      "completed": false
+    },
+    "food": {
+      "shop": "",
+      "amount": "",
+      "style": "local",
+      "reason": "",
+      "completed": false
+    },
+    "housing": {
+      "districtId": "saikung",
+      "roomType": "2br",
+      "sqft": 480,
+      "reason": "",
+      "completed": false
+    },
+    "transport": {
+      "picks": {},
+      "reason": "",
+      "completed": false
+    },
+    "health": {
+      "lap1": false,
+      "lap2": false,
+      "durationMs": 0,
+      "reason": "",
+      "completed": false
+    },
+    "family": {
+      "hours": "6",
+      "note": "",
+      "reason": "",
+      "completed": false
+    },
+    "faith": {
+      "count": "3",
+      "prayer": "",
+      "reason": "",
+      "completed": false
+    }
+  },
+  "reflection": {
+    "q1": "",
+    "q2": "",
+    "q3": "",
+    "submittedAt": ""
+  },
+  "joinedAt": "2026-12-30T14:19:43.835Z",
+  "updatedAt": "2026-12-30T14:19:43.835Z"
+}
