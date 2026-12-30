@@ -5,13 +5,13 @@
   "isLeader": true,
   "answers": {
     "clothes": {
-      "top": "",
-      "bottom": "",
-      "shoes": "",
-      "bag": "",
+      "top": "100",
+      "bottom": "200",
+      "shoes": "100",
+      "bag": "10",
       "eco": false,
-      "reason": "",
-      "completed": false
+      "reason": "i like brand",
+      "completed": true
     },
     "food": {
       "shop": "",
@@ -65,5 +65,5 @@
     "submittedAt": ""
   },
   "joinedAt": "2026-12-30T14:13:26.357Z",
-  "updatedAt": "2026-12-30T14:14:41.647Z"
+  "updatedAt": "2026-12-30T14:15:16.633Z"
 }
