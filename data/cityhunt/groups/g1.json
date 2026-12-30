@@ -1,8 +1,8 @@
 {
   "groupId": "g1",
-  "leaderId": "u-my7i353l-gwlia",
-  "leaderName": "franco",
-  "leaderUpdatedAt": "2026-12-30T14:13:26.358Z",
+  "leaderId": "",
+  "leaderName": "",
+  "leaderUpdatedAt": "2026-12-30T14:17:21.789Z",
   "unlocked": {
     "clothes": true,
     "food": true,
@@ -35,5 +35,5 @@
     "family": "2026-12-30T14:14:30.105Z",
     "health": "2026-12-30T14:15:46.742Z"
   },
-  "updatedAt": "2026-12-30T14:15:46.743Z"
+  "updatedAt": "2026-12-30T14:17:21.789Z"
 }
