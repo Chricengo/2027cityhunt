@@ -46,10 +46,10 @@
       "completed": false
     },
     "family": {
-      "hours": "6",
+      "hours": "22",
       "note": "",
-      "reason": "",
-      "completed": false
+      "reason": "miss them so much",
+      "completed": true
     },
     "faith": {
       "count": "3",
@@ -65,5 +65,5 @@
     "submittedAt": ""
   },
   "joinedAt": "2026-12-30T14:13:26.357Z",
-  "updatedAt": "2026-12-30T14:14:11.582Z"
+  "updatedAt": "2026-12-30T14:14:41.647Z"
 }
