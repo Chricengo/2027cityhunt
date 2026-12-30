@@ -8,28 +8,32 @@
     "food": true,
     "housing": true,
     "transport": true,
-    "family": true
+    "family": true,
+    "health": true
   },
   "skipped": {
     "clothes": false,
     "food": false,
     "housing": false,
     "transport": false,
-    "family": false
+    "family": false,
+    "health": false
   },
   "unlockedAt": {
     "clothes": "2026-12-28T16:10:27.747Z",
     "food": "2026-12-28T16:39:57.060Z",
     "housing": "2026-12-28T16:40:06.907Z",
     "transport": "2026-12-30T14:13:51.248Z",
-    "family": "2026-12-30T14:14:30.105Z"
+    "family": "2026-12-30T14:14:30.105Z",
+    "health": "2026-12-30T14:15:31.658Z"
   },
   "skippedAt": {
     "clothes": "2026-12-28T16:10:27.747Z",
     "food": "2026-12-28T16:39:57.060Z",
     "housing": "2026-12-28T16:40:06.907Z",
     "transport": "2026-12-30T14:13:51.248Z",
-    "family": "2026-12-30T14:14:30.105Z"
+    "family": "2026-12-30T14:14:30.105Z",
+    "health": "2026-12-30T14:15:31.658Z"
   },
-  "updatedAt": "2026-12-30T14:14:30.105Z"
+  "updatedAt": "2026-12-30T14:15:31.658Z"
 }
